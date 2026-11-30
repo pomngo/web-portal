@@ -25,6 +25,7 @@ export type ExploreActivity = {
   date?: string;
   price?: string | number;
   entry_fee?: string | number;
+  is_inactive?: boolean;
   [key: string]: any;
 };
 
@@ -33,6 +34,7 @@ type ExploreActivitiesCardProps = {
 };
 
 const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
+  const isInactive = activity?.is_inactive === true;
   const imageUrl = activity?.last_cover_image
     ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(activity.last_cover_image)
     : activity?.cover_image_s3key
@@ -122,11 +124,18 @@ const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
-          handleExternalRedirect(activity?.dynamic_url || activity?.invite_link);
+          if (!isInactive) {
+            handleExternalRedirect(activity?.dynamic_url || activity?.invite_link);
+          }
         }}
-        className="from-btn02 to-btn01 text-white font-semibold text-[11px] sm:text-xs h-7 sm:h-8 shrink-0 mt-1 w-full flex items-center justify-center cursor-pointer rounded-lg sm:rounded-xl bg-linear-to-tr to-75% px-2 transition-all duration-300 hover:scale-[1.02] active:scale-95 shadow-xs"
+        disabled={isInactive}
+        className={`text-white font-semibold text-[11px] sm:text-xs h-7 sm:h-8 shrink-0 mt-1 w-full flex items-center justify-center rounded-lg sm:rounded-xl px-2 transition-all duration-300 shadow-xs ${
+          isInactive
+            ? "bg-slate-400 cursor-default"
+            : "from-btn02 to-btn01 cursor-pointer bg-linear-to-tr to-75% hover:scale-[1.02] active:scale-95"
+        }`}
       >
-        Join Now
+        {isInactive ? "View Details" : "Join Now"}
       </button>
     </div>
   );
