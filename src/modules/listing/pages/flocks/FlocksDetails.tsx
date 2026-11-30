@@ -435,13 +435,12 @@ const FlocksDetails = () => {
             const { naturalWidth, naturalHeight } = e.currentTarget;
             setCoverAspect(naturalHeight > naturalWidth ? "vertical" : "horizontal");
           }}
-          className={`relative z-10 transition-all duration-300 ${
-            coverAspect === "vertical"
+          className={`relative z-10 transition-all duration-300 ${coverAspect === "vertical"
               ? "h-full w-auto max-w-full object-contain mx-auto"
               : coverAspect === "horizontal"
-              ? "w-full h-auto max-h-full object-contain my-auto"
-              : "max-h-full max-w-full object-contain"
-          }`}
+                ? "w-full h-auto max-h-full object-contain my-auto"
+                : "max-h-full max-w-full object-contain"
+            }`}
           onError={(e) => {
             e.currentTarget.onerror = null;
             (e.target as HTMLImageElement).src = images.default_flock_banner;
@@ -527,13 +526,12 @@ const FlocksDetails = () => {
                     const { naturalWidth, naturalHeight } = e.currentTarget;
                     setCoverAspect(naturalHeight > naturalWidth ? "vertical" : "horizontal");
                   }}
-                  className={`relative z-10 transition-all duration-300 drop-shadow-sm ${
-                    coverAspect === "vertical"
+                  className={`relative z-10 transition-all duration-300 drop-shadow-sm ${coverAspect === "vertical"
                       ? "h-full w-auto max-w-full object-contain mx-auto"
                       : coverAspect === "horizontal"
-                      ? "w-full h-auto max-h-full object-contain my-auto"
-                      : "max-h-full max-w-full object-contain"
-                  }`}
+                        ? "w-full h-auto max-h-full object-contain my-auto"
+                        : "max-h-full max-w-full object-contain"
+                    }`}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     (e.target as HTMLImageElement).src = images.default_flock_banner;
@@ -571,9 +569,6 @@ const FlocksDetails = () => {
                 <h1 className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-[#222222] tracking-tight leading-tight">
                   {flockName}
                 </h1>
-                <span className="inline-flex items-center justify-center h-5 w-5 rounded-full bg-orange-100 text-[#EF7F23] text-xs font-bold shrink-0" title="Verified Community">
-                  ✓
-                </span>
               </div>
 
               {/* Description with Expand/Collapse Text Protection */}
@@ -675,9 +670,6 @@ const FlocksDetails = () => {
 
         <div className="flex items-center gap-1.5">
           <h1 className="text-2xl font-bold text-[#222222] tracking-tight">{flockName}</h1>
-          <span className="inline-flex items-center justify-center h-4 w-4 rounded-full bg-orange-100 text-[#EF7F23] text-[10px] font-bold shrink-0" title="Verified Community">
-            ✓
-          </span>
         </div>
 
         <div className="space-y-1">
