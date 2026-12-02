@@ -64,9 +64,6 @@ const NearbyFlock = ({ flock }: NearbyFlockProps) => {
             >
               {flockName}
             </h2>
-            <span className="inline-flex items-center justify-center h-3.5 w-3.5 rounded-full bg-orange-100 text-[#EF7F23] text-[9px] font-bold shrink-0" title="Verified Flock">
-              ✓
-            </span>
           </div>
 
           <p className="mt-0.5 line-clamp-2 text-[10px] sm:text-[11px] text-slate-500 leading-snug break-words h-7 sm:h-8">
