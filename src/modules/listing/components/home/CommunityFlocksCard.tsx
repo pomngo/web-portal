@@ -96,9 +96,6 @@ const CommunityFlocksCard = ({ card, index = 1, isUniform = false }: CommunityFl
         <div className="flex flex-col w-full">
           <div className="flex items-center gap-1.5 mb-1 sm:mb-2">
             <h3 className="text-sm sm:text-xl lg:text-2xl leading-tight font-bold line-clamp-1">{card?.name || card?.title}</h3>
-            <span className="inline-flex items-center justify-center h-4 w-4 rounded-full bg-white/20 backdrop-blur-sm text-white text-[10px] font-bold shrink-0" title="Verified Community">
-              ✓
-            </span>
           </div>
 
           {description && (
