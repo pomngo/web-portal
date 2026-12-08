@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 
 html {
   scroll-behavior: auto;
   font-family: "Poppins", sans-serif;
-  font-weight: 300;
+  font-weight: 400;
   font-style: normal;
 }
 
@@ -31,27 +31,6 @@ html {
   --color-btn-biget03: #ffdabc;
 }
 
-.animated-text {
-  display: inline-block;
-  background: linear-gradient(90deg, #38bdf8, #a855f7, #f97316, #14b8a6);
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: text-shimmer 3s ease infinite;
-}
-
-@keyframes text-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
 
 /* Radix Tooltip Animations */
 .rt-TooltipContent {
@@ -252,4 +231,20 @@ html {
 
 .rdp-today-day .rdp-day_button {
   border: 1px solid #FF5B2E !important;
+}
+
+/* Visible keyboard focus everywhere, without affecting mouse clicks */
+:where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
