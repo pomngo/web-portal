@@ -32,13 +32,14 @@ export default function LabelBottomNavigation() {
       }
     };
 
-    // Small delay to ensure DOM dimensions are ready on initial load
-    const timer = setTimeout(updateSlider, 50);
-    window.addEventListener("resize", updateSlider);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("resize", updateSlider);
-    };
+    updateSlider();
+
+    // Re-measure whenever an item's size changes (font load, active styling, resize)
+    const observer = new ResizeObserver(updateSlider);
+    itemRefs.current.forEach((el) => el && observer.observe(el));
+    document.fonts?.ready.then(updateSlider);
+
+    return () => observer.disconnect();
   }, [location.pathname]);
 
   return (
@@ -74,7 +75,7 @@ export default function LabelBottomNavigation() {
                     ref={(el) => {
                       itemRefs.current[index] = el;
                     }}
-                    className="relative z-10 flex flex-1 flex-col items-center justify-center py-1 text-center transition-all duration-300 active:scale-95 cursor-pointer rounded-full"
+                    className="relative z-10 flex flex-1 flex-col items-center justify-center py-1 text-center transition-all duration-300 cursor-pointer rounded-full"
                   >
                     <div className="flex flex-col items-center gap-0.5">
                       {Icon && (
@@ -111,7 +112,7 @@ export default function LabelBottomNavigation() {
                   ref={(el) => {
                     itemRefs.current[index] = el;
                   }}
-                  className="relative z-10 flex flex-1 flex-col items-center justify-center py-1 text-center transition-all duration-300 active:scale-95 cursor-pointer rounded-full"
+                  className="relative z-10 flex flex-1 flex-col items-center justify-center py-1 text-center transition-all duration-300 cursor-pointer rounded-full"
                 >
                   <div className="flex flex-col items-center gap-0.5">
                     {Icon && (

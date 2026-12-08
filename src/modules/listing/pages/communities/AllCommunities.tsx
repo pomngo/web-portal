@@ -22,7 +22,7 @@ const getCommunitieslugMeta = (slug?: string) => {
   if (s === "nearby-communities" || s === "nearby") {
     return {
       title: "Group Activities Near Me | Community Groups & Communities | FlocknGo",
-      description: "Discover group activities near me and connect with nearby community communities. Find social activities and interest groups in your city.",
+      description: "Discover group activities near me and connect with nearby communities. Find social activities and interest groups in your city.",
       h1: "Group Activities & Communities Near Me",
     };
   }
@@ -31,7 +31,7 @@ const getCommunitieslugMeta = (slug?: string) => {
     : "Communities";
   return {
     title: `${formatted} - Communities & Group Activities | FlocknGo`,
-    description: `Discover ${formatted} community communities and group activities near you. Join interest clubs and social groups on FlocknGo.`,
+    description: `Discover ${formatted} communities and group activities near you. Join interest clubs and social groups on FlocknGo.`,
     h1: `${formatted} - Communities & Group Activities`,
   };
 };
@@ -91,26 +91,19 @@ const AllCommunities = () => {
       <section className="">
         <PageHeader slug={search_by} />
 
-        {/* Creator Callout Promo Banner */}
-        <div className="mb-6 rounded-2xl bg-gradient-to-r from-orange-50 via-white to-amber-50/40 p-4 sm:p-5 border border-orange-100/90 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        {/* Call to action for organisers */}
+        <div className="mb-8 flex flex-col items-start justify-between gap-3 border-y border-slate-200 py-5 sm:flex-row sm:items-center">
           <div>
-            <div className="flex items-center gap-1.5 text-[11px] font-bold text-btn01 uppercase tracking-wide">
-              <span>✨ Build Your Community</span>
-              <span className="text-slate-300">•</span>
-              <span className="text-slate-500 font-semibold normal-case">Zero platform fees for community gatherings</span>
-            </div>
-            <h2 className="text-slate-800 text-sm sm:text-base font-bold mt-0.5">
-              Love running, board games, or tech? Start your own Community
-            </h2>
-            <p className="text-slate-500 text-xs sm:text-sm mt-0.5 max-w-xl">
-              Host recurring meetups, manage member RSVPs, and cultivate your local passion circle.
+            <h2 className="text-base font-semibold text-primary-dark sm:text-lg">Run a group of your own?</h2>
+            <p className="mt-1 max-w-xl text-sm text-secondary/80">
+              Create a community on FlocknGo to schedule meetups and keep track of who is coming.
             </p>
           </div>
           <button
             onClick={() => handleExternalRedirect()}
-            className="from-btn02 to-btn01 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl bg-linear-to-tr shadow-xs hover:scale-105 active:scale-95 transition-all duration-300 shrink-0 cursor-pointer"
+            className="shrink-0 cursor-pointer rounded-xl from-btn02 to-btn01 bg-linear-to-tr to-75% px-4 py-2 text-sm font-semibold text-white"
           >
-            Start a Community →
+            Start a community
           </button>
         </div>
 

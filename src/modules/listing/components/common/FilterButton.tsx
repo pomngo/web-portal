@@ -11,7 +11,7 @@ const FilterButton = ({ Icon, label, selectedFilter, setSelectedFilter }: Filter
   return (
     <button
       onClick={() => setSelectedFilter(label === selectedFilter ? "" : label)}
-      className={`flex cursor-pointer items-center gap-2 rounded-3xl px-5 py-2 font-medium transition-all duration-300 hover:scale-105 active:scale-95 ${
+      className={`flex cursor-pointer items-center gap-2 rounded-3xl px-5 py-2 font-medium transition-all duration-300 ${
         selectedFilter === label
           ? "bg-primary-dark text-white"
           : "from-secondary/5 to-secondary/10 text-secondary bg-linear-to-tr to-75%"

@@ -5,7 +5,7 @@ import { handleExternalRedirect } from "../../../constants/urls";
 const DetailsTopNav = () => {
 
   return (
-    <div className="from-nav01  px-4 py-2 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+    <div className="px-4 py-2 sm:px-6 md:px-8 lg:px-12 xl:px-16">
       <div className="flex items-center justify-between">
         <Link to={"/"}>
           <img src={images.logo} alt="FlocknGo Events - Discover Local Activities & Events" className="h-16" />
@@ -14,7 +14,7 @@ const DetailsTopNav = () => {
         <div>
           <button
             onClick={() => handleExternalRedirect()}
-            className="from-btn02 to-btn01 text-white cursor-pointer rounded-full bg-linear-to-tr to-75% px-3.5 py-1.5 text-xs sm:px-5 sm:py-2 text-nowrap transition-all duration-300 hover:scale-105 active:scale-95 sm:text-[13px] md:text-[14px] lg:text-[15px] xl:text-[17px] font-semibold"
+            className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white cursor-pointer rounded-full px-3.5 py-1.5 text-xs sm:px-5 sm:py-2 text-nowrap transition-all duration-300 sm:text-[13px] md:text-[14px] lg:text-[15px] xl:text-[17px] font-semibold"
           >
             Start a Community
           </button>

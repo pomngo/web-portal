@@ -254,7 +254,7 @@ const Activities = () => {
           </div>
           <Link
             to="/activities/location/mumbai"
-            className="from-btn02 to-btn01 inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-tr px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all duration-300 hover:scale-105 active:scale-95 w-fit"
+            className="from-btn02 to-btn01 bg-linear-to-tr to-75% inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all duration-300 w-fit"
           >
             <span>Explore Activities in Mumbai</span>
             <Icons.rightArrow className="h-4 w-4 text-white" />

@@ -23,7 +23,7 @@ const NotFound = () => {
       />
 
       <div className="max-w-md text-center space-y-6">
-        <p className="text-sm font-bold tracking-widest text-[#E75B28] uppercase">404 error</p>
+        <p className="text-sm font-semibold text-[#E75B28]">404 error</p>
         <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
           Page not found
         </h1>
