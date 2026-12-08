@@ -6,7 +6,7 @@ import { images } from "../../../../constants/images";
 import { handleExternalRedirect } from "../../../../constants/urls";
 import { encodeId } from "../../../../utils/idEncoder";
 
-type CommunityFlocksCardProps = {
+type CommunitiesCardProps = {
   card: {
     id: number;
     name?: string;
@@ -57,7 +57,7 @@ const cardClasses = {
     h-[270px] sm:h-[355px] lg:h-[370px]
   `,
 };
-const CommunityFlocksCard = ({ card, index = 1, isUniform = false }: CommunityFlocksCardProps) => {
+const CommunitiesCard = ({ card, index = 1, isUniform = false }: CommunitiesCardProps) => {
   const classKey = ((index % 5) + 1) as 1 | 2 | 3 | 4 | 5;
   const classes = isUniform
     ? "col-span-12 md:col-span-6 lg:col-span-4 h-[270px] sm:h-[355px] lg:h-[370px]"
@@ -65,21 +65,21 @@ const CommunityFlocksCard = ({ card, index = 1, isUniform = false }: CommunityFl
   const description = card.description?.toString() ?? "";
   return (
     <Link
-      to={`/flocks/${encodeId(card.id)}/detail`}
+      to={`/communities/${encodeId(card.id)}/detail`}
       className={`group relative block w-full cursor-pointer overflow-hidden rounded-2xl sm:rounded-3xl transition-all duration-300 hover:z-auto hover:scale-105 active:scale-95 ${classes} `}
     >
       <img
         src={
           card.cover_image_s3key
             ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(card.cover_image_s3key)
-            : images.default_flock_banner
+            : images.default_community_banner
         }
-        alt={card.name || "FlocknGo Community Flock"}
+        alt={card.name || "FlocknGo Community"}
         loading="lazy"
         decoding="async"
         onError={(e) => {
           e.currentTarget.onerror = null;
-          (e.target as HTMLImageElement).src = images.default_flock_banner;
+          (e.target as HTMLImageElement).src = images.default_community_banner;
         }}
         className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
       />
@@ -121,4 +121,4 @@ const CommunityFlocksCard = ({ card, index = 1, isUniform = false }: CommunityFl
   );
 };
 
-export default memo(CommunityFlocksCard);
+export default memo(CommunitiesCard);

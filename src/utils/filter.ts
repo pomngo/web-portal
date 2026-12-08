@@ -41,23 +41,23 @@ export const matchFilter = (item: any, filter: string): boolean => {
   );
 };
 
-export const filterFlock = (flock: any, searchParams: URLSearchParams, selectedFilter = "") => {
+export const filterCommunity = (community: any, searchParams: URLSearchParams, selectedFilter = "") => {
   const location = searchParams.get("location");
   const interest = selectedFilter || searchParams.get("interest");
   const date = searchParams.get("created_date");
 
   if (location) {
     const locLower = location.toLowerCase().trim();
-    const flockLoc = (flock.location || "").toLowerCase();
-    if (!flockLoc.includes(locLower)) return false;
+    const communityLoc = (community.location || "").toLowerCase();
+    if (!communityLoc.includes(locLower)) return false;
   }
 
   if (interest) {
-    if (!matchFilter(flock, interest)) return false;
+    if (!matchFilter(community, interest)) return false;
   }
 
   if (date) {
-    const itemDate = (flock.created_at || "").substring(0, 10);
+    const itemDate = (community.created_at || "").substring(0, 10);
     if (itemDate && itemDate !== date) return false;
   }
 
@@ -94,7 +94,7 @@ export const evictFilterFromCache = (queryClient: QueryClient, paramName: string
   const queries = queryClient.getQueryCache().getAll();
   queries.forEach((query) => {
     const key = query.queryKey;
-    if (key[0] === "activities" || key[0] === "flocks") {
+    if (key[0] === "activities" || key[0] === "communities") {
       const filterStr = key.find(k => typeof k === "string" && k.includes(`${paramName}=`));
       if (filterStr) {
         queryClient.removeQueries({ queryKey: key });

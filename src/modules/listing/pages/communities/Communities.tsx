@@ -1,33 +1,33 @@
 import { Link, useSearchParams } from "react-router-dom";
 import InterestChips from "../../components/common/InterestChips";
 import { useState } from "react";
-import { ResponsiveCardListSkeleton, ResponsiveBentoFlockListSkeleton } from "../../../../components/common/HomeLoader";
+import { ResponsiveCardListSkeleton, ResponsiveBentoCommunityListSkeleton } from "../../../../components/common/HomeLoader";
 import { Icons } from "../../../../constants/icons";
-import CommunityFlocksCard from "../../components/home/CommunityFlocksCard";
+import CommunitiesCard from "../../components/home/CommunitiesCard";
 import TitleText from "../../../../components/common/TitleText";
 import GradientLinkButton from "../../../../components/common/GradientLinkButton";
-import NearbyFlock from "../../components/home/NearbyFlock";
+import NearbyCommunity from "../../components/home/NearbyCommunity";
 import ErrorState from "../../../../components/common/ErrorState";
 import EmptyState from "../../../../components/common/EmptyState";
 import SEOHead from "../../../../components/common/SEOHead";
-import { useFlocks } from "../../../../hooks/useFlocksQuery";
+import { useCommunities } from "../../../../hooks/useCommunitiesQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSyncFilters, evictFilterFromCache } from "../../../../utils/filter";
 import { encodeId } from "../../../../utils/idEncoder";
 
-const Flocks = () => {
+const Communities = () => {
   useSyncFilters();
   const queryClient = useQueryClient();
-  const [selectedFilter, setSelectedFilter] = useState(() => sessionStorage.getItem("flocks_page_filter") || "");
+  const [selectedFilter, setSelectedFilter] = useState(() => sessionStorage.getItem("communities_page_filter") || "");
   const [searchParams] = useSearchParams();
 
   const handleSetSelectedFilter = (value: React.SetStateAction<string>) => {
     setSelectedFilter((prev) => {
       const next = typeof value === "function" ? value(prev) : value;
       if (next) {
-        sessionStorage.setItem("flocks_page_filter", next);
+        sessionStorage.setItem("communities_page_filter", next);
       } else {
-        sessionStorage.removeItem("flocks_page_filter");
+        sessionStorage.removeItem("communities_page_filter");
         if (prev) {
           evictFilterFromCache(queryClient, "interest", prev);
         }
@@ -37,7 +37,7 @@ const Flocks = () => {
   };
 
   // Combine query parameters for React Query key-based caching
-  const flockQueryString = (() => {
+  const communityQueryString = (() => {
     const params = new URLSearchParams();
     const loc = searchParams.get("location");
     const interest = selectedFilter || searchParams.get("interest");
@@ -48,22 +48,22 @@ const Flocks = () => {
     return params.toString() ? `?${params.toString()}` : "";
   })();
 
-  // Fetch flocks (Query Keys include the query strings for caching)
+  // Fetch communities (Query Keys include the query strings for caching)
   const {
-    data: nearbyFlockList = [],
+    data: nearbyCommunityList = [],
     isLoading: nearbyLoading,
     error: nearbyError,
     refetch: refetchNearby,
-  } = useFlocks(flockQueryString);
+  } = useCommunities(communityQueryString);
 
-  const communityFlockQueryString = flockQueryString;
+  const allCommunitiesQueryString = communityQueryString;
 
   const {
-    data: communityFlockList = [],
+    data: allCommunitiesList = [],
     isLoading: communityLoading,
     error: communityError,
     refetch: refetchCommunity,
-  } = useFlocks(communityFlockQueryString);
+  } = useCommunities(allCommunitiesQueryString);
 
   const handleRetry = () => {
     refetchNearby();
@@ -71,45 +71,45 @@ const Flocks = () => {
   };
 
   const error = nearbyError || communityError;
-  const flockList = nearbyFlockList; // placeholder for initial length check
+  const communityList = nearbyCommunityList; // placeholder for initial length check
 
 
 
-  if (error && flockList.length === 0) {
+  if (error && communityList.length === 0) {
     return (
       <div className="flex min-h-screen items-center justify-center px-16 py-10">
-        <ErrorState title="Unable to load Flocks" message={error.message} onRetry={handleRetry} />
+        <ErrorState title="Unable to load Communities" message={error.message} onRetry={handleRetry} />
       </div>
     );
   }
 
   // Fallback Logic
-  const isNearbyFlocksFallback = nearbyFlockList.some((flock: any) => flock.is_fallback);
-  const filteredNearbyFlocks = nearbyFlockList;
+  const isNearbyCommunitiesFallback = nearbyCommunityList.some((community: any) => community.is_fallback);
+  const filteredNearbyCommunities = nearbyCommunityList;
 
-  const isCommunityFlocksFallback = communityFlockList.some((flock: any) => flock.is_fallback);
-  const filteredCommunityFlocks = communityFlockList;
+  const isCommunitiesFallback = allCommunitiesList.some((community: any) => community.is_fallback);
+  const filteredCommunities = allCommunitiesList;
 
-  const isFlockFiltered = !!selectedFilter || !!searchParams.get("interest") || !!searchParams.get("location") || !!searchParams.get("created_date");
+  const isCommunityFiltered = !!selectedFilter || !!searchParams.get("interest") || !!searchParams.get("location") || !!searchParams.get("created_date");
   const activeInterest = selectedFilter || searchParams.get("interest") || "";
   const activeLocation = searchParams.get("location") || "";
-  let pageTitle = "Community Flocks & Social Groups in India | FlocknGo";
-  let pageDescription = "Discover active community flocks, interest-based clubs, and social groups across India. Connect with like-minded people and attend gatherings on FlocknGo.";
-  let pageH1 = "Community Flocks & Social Groups";
+  let pageTitle = "Communities & Social Groups in India | FlocknGo";
+  let pageDescription = "Discover active community communities, interest-based clubs, and social groups across India. Connect with like-minded people and attend gatherings on FlocknGo.";
+  let pageH1 = "Communities & Social Groups";
 
   if (activeLocation && activeInterest) {
     const formattedInterest = activeInterest.charAt(0).toUpperCase() + activeInterest.slice(1);
     pageTitle = `${formattedInterest} Communities & Groups in ${activeLocation} | FlocknGo`;
-    pageDescription = `Connect with ${activeInterest} community flocks and social clubs in ${activeLocation}. Join local groups and attend gatherings on FlocknGo.`;
+    pageDescription = `Connect with ${activeInterest} community communities and social clubs in ${activeLocation}. Join local groups and attend gatherings on FlocknGo.`;
     pageH1 = `${formattedInterest} Communities & Groups in ${activeLocation}`;
   } else if (activeLocation) {
-    pageTitle = `Community Groups & Flocks in ${activeLocation} | FlocknGo`;
-    pageDescription = `Discover local community flocks, social clubs, and hobby groups in ${activeLocation}. Connect with organizers and members on FlocknGo.`;
-    pageH1 = `Community Groups & Flocks in ${activeLocation}`;
+    pageTitle = `Community Groups & Communities in ${activeLocation} | FlocknGo`;
+    pageDescription = `Discover local community communities, social clubs, and hobby groups in ${activeLocation}. Connect with organizers and members on FlocknGo.`;
+    pageH1 = `Community Groups & Communities in ${activeLocation}`;
   } else if (activeInterest) {
     const formattedInterest = activeInterest.charAt(0).toUpperCase() + activeInterest.slice(1);
     pageTitle = `${formattedInterest} Communities & Social Groups | FlocknGo`;
-    pageDescription = `Find ${activeInterest} community flocks and interest groups across India. Connect with clubs and participate in activities on FlocknGo.`;
+    pageDescription = `Find ${activeInterest} community communities and interest groups across India. Connect with clubs and participate in activities on FlocknGo.`;
     pageH1 = `${formattedInterest} Communities & Social Groups`;
   }
 
@@ -118,47 +118,47 @@ const Flocks = () => {
       <SEOHead
         title={pageTitle}
         description={pageDescription}
-        canonicalPath="/flocks"
+        canonicalPath="/communities"
         domain="events"
         schemaType="ItemList"
         schemaData={{
-          items: filteredNearbyFlocks.map((f: any) => ({
-            name: f.name || f.flock_name || f.title || "Flock",
-            url: `https://events.flockngo.com/flocks/${encodeId(f.id || f.flock_id)}/detail`,
+          items: filteredNearbyCommunities.map((f: any) => ({
+            name: f.name || f.flock_name || f.title || "Community",
+            url: `https://events.flockngo.com/communities/${encodeId(f.id || f.flock_id)}/detail`,
           })),
         }}
       />
       <h1 className="sr-only">{pageH1}</h1>
-      {/* Nearby Flocks */}
+      {/* Nearby Communities */}
       <section className="">
         {/* Heading */}
         <div className="mb-4 flex justify-between">
           <div className="">
-            <TitleText title={isFlockFiltered ? "Filtered Communities" : "Communities"} />
+            <TitleText title={isCommunityFiltered ? "Filtered Communities" : "Communities"} />
             <p className="text-secondary text-base">Enable your location to get personalized results.</p>
           </div>
           <div className="">
-            <GradientLinkButton to="/flocks/nearby-flocks" />
+            <GradientLinkButton to="/communities/nearby-communities" />
           </div>
         </div>
 
-        {isNearbyFlocksFallback && (
+        {isNearbyCommunitiesFallback && (
           <p className="text-btn01 text-xs font-semibold mb-4 bg-orange-50/50 border border-orange-100 rounded-xl px-4 py-2.5 w-fit">
-            No flocks match your current search/location. Showing recommendations:
+            No communities match your current search/location. Showing recommendations:
           </p>
         )}
 
         {nearbyLoading ? (
           <ResponsiveCardListSkeleton />
-        ) : filteredNearbyFlocks.length === 0 ? (
-          <EmptyState message="No nearby flocks found" />
+        ) : filteredNearbyCommunities.length === 0 ? (
+          <EmptyState message="No nearby communities found" />
         ) : (
           <>
             <div className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:hidden">
-              {filteredNearbyFlocks.slice(0, 5).map((flock) => (
-                <div key={flock.id} className="w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
-                  <Link to={`/flocks/${encodeId(flock.id)}/detail`} className="block h-full">
-                    <NearbyFlock flock={flock} />
+              {filteredNearbyCommunities.slice(0, 5).map((community) => (
+                <div key={community.id} className="w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
+                  <Link to={`/communities/${encodeId(community.id)}/detail`} className="block h-full">
+                    <NearbyCommunity community={community} />
                   </Link>
                 </div>
               ))}
@@ -166,9 +166,9 @@ const Flocks = () => {
 
             {/* Activities List */}
             <div className="hidden gap-8 md:gap-4 lg:grid lg:grid-cols-5">
-              {filteredNearbyFlocks.slice(0, 5).map((flock) => (
-                <Link key={flock.id} to={`/flocks/${encodeId(flock.id)}/detail`}>
-                  <NearbyFlock flock={flock} />
+              {filteredNearbyCommunities.slice(0, 5).map((community) => (
+                <Link key={community.id} to={`/communities/${encodeId(community.id)}/detail`}>
+                  <NearbyCommunity community={community} />
                 </Link>
               ))}
             </div>
@@ -182,43 +182,43 @@ const Flocks = () => {
         />
       </section>
 
-      {/* Community Flocks */}
+      {/* Communities */}
       <section>
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <TitleText title={isFlockFiltered ? "Filtered Communities" : "Communities"} />
+            <TitleText title={isCommunityFiltered ? "Filtered Communities" : "Communities"} />
           </div>
 
           <div>
-            <GradientLinkButton to="/flocks/community-flocks" />
+            <GradientLinkButton to="/communities/all-communities" />
           </div>
         </div>
 
-        {isCommunityFlocksFallback && (
+        {isCommunitiesFallback && (
           <p className="text-btn01 text-xs font-semibold mb-4 bg-orange-50/50 border border-orange-100 rounded-xl px-4 py-2.5 w-fit">
-            No flocks match your current search/location. Showing recommendations:
+            No communities match your current search/location. Showing recommendations:
           </p>
         )}
 
         {communityLoading ? (
-          <ResponsiveBentoFlockListSkeleton />
-        ) : filteredCommunityFlocks.length === 0 ? (
-          <EmptyState message="No flocks found" />
+          <ResponsiveBentoCommunityListSkeleton />
+        ) : filteredCommunities.length === 0 ? (
+          <EmptyState message="No communities found" />
         ) : (
           <>
             {/* Mobile Carousel */}
             <div className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:hidden">
-              {filteredCommunityFlocks.slice(0, 5).map((flock, index) => (
-                <div key={flock.id} className="w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
-                  <CommunityFlocksCard card={flock} index={index} isUniform={filteredCommunityFlocks.length < 5} />
+              {filteredCommunities.slice(0, 5).map((community, index) => (
+                <div key={community.id} className="w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
+                  <CommunitiesCard card={community} index={index} isUniform={filteredCommunities.length < 5} />
                 </div>
               ))}
             </div>
 
             {/* Desktop Grid */}
             <div className="hidden auto-rows-auto grid-cols-1 gap-4 md:grid md:grid-cols-12">
-              {filteredCommunityFlocks.slice(0, 5).map((flock, index) => (
-                <CommunityFlocksCard key={flock.id} card={flock} index={index} isUniform={filteredCommunityFlocks.length < 5} />
+              {filteredCommunities.slice(0, 5).map((community, index) => (
+                <CommunitiesCard key={community.id} card={community} index={index} isUniform={filteredCommunities.length < 5} />
               ))}
             </div>
           </>
@@ -233,11 +233,11 @@ const Flocks = () => {
               Looking for local communities?
             </h2>
             <p className="text-secondary/70 text-xs sm:text-sm">
-              Discover active community groups and flocks by city.
+              Discover active community groups and communities by city.
             </p>
           </div>
           <Link
-            to="/flocks/location/pune"
+            to="/communities/location/pune"
             className="from-btn02 to-btn01 inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-tr px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all duration-300 hover:scale-105 active:scale-95 w-fit"
           >
             <span>Explore Communities in Pune</span>
@@ -249,4 +249,4 @@ const Flocks = () => {
   );
 };
 
-export default Flocks;
+export default Communities;

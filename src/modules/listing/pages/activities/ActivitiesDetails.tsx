@@ -56,8 +56,8 @@ const ActivitiesDetails = () => {
 
   const actData = selected_activities?.activity_details || selected_activities?.result || selected_activities?.data || selected_activities;
   const actName = actData?.name || actData?.title || actData?.activity_name || getItemName(actData, "Community Activity");
-  const flockName = selected_activities?.flock_name || actData?.flock_name || actData?.flock?.name || "Community Flock";
-  const flockId = selected_activities?.flock_id || actData?.flock_id || actData?.flock?.id;
+  const communityName = selected_activities?.flock_name || actData?.flock_name || actData?.flock?.name || "Community";
+  const communityId = selected_activities?.flock_id || actData?.flock_id || actData?.flock?.id;
   const actDesc =
     actData?.description ||
     "Join us for an exciting local community activity. Connect with members and enjoy the experience!";
@@ -146,9 +146,9 @@ const ActivitiesDetails = () => {
     (selected_activities?.status || "").toLowerCase() === "draft" ||
     selected_activities?.is_private === true;
 
-  const eventCanonicalPath = `/flocks/${encodeId(selected_activities?.flock_id || flockId || 1)}/activities/${encodeId(activityId)}/detail`;
+  const eventCanonicalPath = `/communities/${encodeId(selected_activities?.flock_id || communityId || 1)}/activities/${encodeId(activityId)}/detail`;
   const eventSeoTitle = `${actName} in ${actLocation} | FlocknGo`;
-  const eventSeoDesc = `${actName} in ${actLocation} by ${flockName}. ${actDesc.slice(0, 130).trim()}... Explore schedule, venue details, and participation info on FlocknGo.`;
+  const eventSeoDesc = `${actName} in ${actLocation} by ${communityName}. ${actDesc.slice(0, 130).trim()}... Explore schedule, venue details, and participation info on FlocknGo.`;
 
   const rawMaxParticipants = selected_activities?.max_participants ?? actData?.max_participants ?? selected_activities?.max_size ?? actData?.max_size;
   const isUnlimitedParticipants = !rawMaxParticipants || Number(rawMaxParticipants) >= 99999 || String(rawMaxParticipants).trim() === "999999" || String(rawMaxParticipants).toLowerCase() === "open to all";
@@ -172,7 +172,7 @@ const ActivitiesDetails = () => {
           startDate: selected_activities?.start_date || selected_activities?.created_at || actData?.start_date || actData?.created_at,
           endDate: selected_activities?.end_date || actData?.end_date,
           price: actData?.price || actData?.entry_fee || "0",
-          organizerName: flockName || "FlocknGo Events",
+          organizerName: communityName || "FlocknGo Events",
           eventUrl: `https://events.flockngo.com${eventCanonicalPath}`,
         }}
       />
@@ -183,7 +183,7 @@ const ActivitiesDetails = () => {
       <div className="relative flex items-center justify-center w-full h-64 sm:h-80 overflow-hidden bg-slate-900/10 lg:hidden">
         {/* Ambient Blur Backdrop */}
         <img
-          src={coverImageUrl || images.default_flock_banner}
+          src={coverImageUrl || images.default_community_banner}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover blur-2xl opacity-40 scale-125 select-none"
@@ -203,7 +203,7 @@ const ActivitiesDetails = () => {
 
         {/* Main Cover Image */}
         <img
-          src={coverImageUrl || images.default_flock_banner}
+          src={coverImageUrl || images.default_community_banner}
           alt={actName}
           onLoad={(e) => {
             const { naturalWidth, naturalHeight } = e.currentTarget;
@@ -218,7 +218,7 @@ const ActivitiesDetails = () => {
           }`}
           onError={(e) => {
             e.currentTarget.onerror = null;
-            (e.target as HTMLImageElement).src = images.default_flock_banner;
+            (e.target as HTMLImageElement).src = images.default_community_banner;
           }}
         />
       </div>
@@ -232,15 +232,15 @@ const ActivitiesDetails = () => {
               <Link to="/" className="hover:text-btn01 transition">Home</Link>
               <span>/</span>
               <Link to="/activities" className="hover:text-btn01 transition">Activities</Link>
-              {flockName && (
+              {communityName && (
                 <>
                   <span>/</span>
-                  {flockId ? (
-                    <Link to={`/flocks/${encodeId(flockId)}/detail`} className="hover:text-btn01 transition truncate max-w-[180px]">
-                      {flockName}
+                  {communityId ? (
+                    <Link to={`/communities/${encodeId(communityId)}/detail`} className="hover:text-btn01 transition truncate max-w-[180px]">
+                      {communityName}
                     </Link>
                   ) : (
-                    <span className="truncate max-w-[180px]">{flockName}</span>
+                    <span className="truncate max-w-[180px]">{communityName}</span>
                   )}
                 </>
               )}
@@ -265,7 +265,7 @@ const ActivitiesDetails = () => {
               <div className="relative flex items-center justify-center rounded-[28px] overflow-hidden shadow-sm aspect-[1.4] sm:aspect-[1.5] w-full bg-slate-900/5">
                 {/* Ambient Blur Backdrop */}
                 <img
-                  src={coverImageUrl || images.default_flock_banner}
+                  src={coverImageUrl || images.default_community_banner}
                   alt=""
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 h-full w-full object-cover blur-2xl opacity-40 scale-125 select-none"
@@ -273,7 +273,7 @@ const ActivitiesDetails = () => {
                 <div className="pointer-events-none absolute inset-0 bg-black/5" />
 
                 <img
-                  src={coverImageUrl || images.default_flock_banner}
+                  src={coverImageUrl || images.default_community_banner}
                   alt={actName}
                   onLoad={(e) => {
                     const { naturalWidth, naturalHeight } = e.currentTarget;
@@ -288,7 +288,7 @@ const ActivitiesDetails = () => {
                   }`}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    (e.target as HTMLImageElement).src = images.default_flock_banner;
+                    (e.target as HTMLImageElement).src = images.default_community_banner;
                   }}
                 />
               </div>
@@ -296,17 +296,17 @@ const ActivitiesDetails = () => {
 
             {/* Right Info Details */}
             <div className="lg:col-span-6 xl:col-span-6 space-y-4">
-              {/* Flock Name Context Badge Link & Price Tag */}
+              {/* Community Name Context Badge Link & Price Tag */}
               <div className="flex flex-wrap items-center gap-2">
-                {flockName && (
+                {communityName && (
                   <div className="flex items-center gap-2 text-xs font-bold text-[#E75B28] bg-orange-50/90 px-3 py-1 rounded-full w-fit border border-[#FEEBD9]">
                     <Users className="h-3.5 w-3.5 shrink-0 text-[#E75B28]" />
-                    {flockId ? (
-                      <Link to={`/flocks/${encodeId(flockId)}/detail`} className="hover:underline flex items-center gap-1">
-                        <span className="font-extrabold text-[#E75B28]">{flockName}</span>
+                    {communityId ? (
+                      <Link to={`/communities/${encodeId(communityId)}/detail`} className="hover:underline flex items-center gap-1">
+                        <span className="font-extrabold text-[#E75B28]">{communityName}</span>
                       </Link>
                     ) : (
-                      <span>{flockName}</span>
+                      <span>{communityName}</span>
                     )}
                   </div>
                 )}
@@ -405,15 +405,15 @@ const ActivitiesDetails = () => {
       {/* MOBILE INFO & METADATA SECTION (< lg) */}
       <div className="lg:hidden px-4 py-5 space-y-4 bg-white border-b border-slate-100">
         <div className="flex flex-wrap items-center gap-2">
-          {flockName && (
+          {communityName && (
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#E75B28] bg-orange-50/90 px-2.5 py-0.5 rounded-full border border-[#FEEBD9]">
               <Users className="h-3 w-3 shrink-0 text-[#E75B28]" />
-              {flockId ? (
-                <Link to={`/flocks/${encodeId(flockId)}/detail`} className="hover:underline">
-                  <span className="font-bold text-[#E75B28]">{flockName}</span>
+              {communityId ? (
+                <Link to={`/communities/${encodeId(communityId)}/detail`} className="hover:underline">
+                  <span className="font-bold text-[#E75B28]">{communityName}</span>
                 </Link>
               ) : (
-                <span>{flockName}</span>
+                <span>{communityName}</span>
               )}
             </div>
           )}

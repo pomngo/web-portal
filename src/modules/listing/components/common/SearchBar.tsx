@@ -96,7 +96,7 @@ const SearchBar = () => {
     setSearchParams(newParams);
 
     const path = window.location.pathname;
-    const isListingPage = path === "/" || path === "/flocks" || path === "/activities" || path.includes("/flocks/") || path.includes("/activities/");
+    const isListingPage = path === "/" || path === "/communities" || path === "/activities" || path.includes("/communities/") || path.includes("/activities/");
     if (!isListingPage || path.includes("/detail")) {
       navigate(`/?${newParams.toString()}`);
     }
@@ -247,7 +247,7 @@ const SearchBar = () => {
                 onClick={(e) => {
                   e.stopPropagation();
                   setInterestInput("");
-                  sessionStorage.removeItem("flocks_page_filter");
+                  sessionStorage.removeItem("communities_page_filter");
                   const newParams = new URLSearchParams(searchParams);
                   newParams.delete("interest");
                   setSearchParams(newParams);
@@ -332,7 +332,7 @@ const SearchBar = () => {
                     Search & Filter
                   </Dialog.Title>
                   <Dialog.Description className="sr-only">
-                    Filter events and flocks by location and interest
+                    Filter events and communities by location and interest
                   </Dialog.Description>
                   <p className="text-secondary/60 text-[11px] font-medium">Find experiences near you</p>
                 </div>
@@ -439,7 +439,7 @@ const SearchBar = () => {
                       type="button"
                       onClick={() => {
                         setInterestInput("");
-                        sessionStorage.removeItem("flocks_page_filter");
+                        sessionStorage.removeItem("communities_page_filter");
                         const newParams = new URLSearchParams(searchParams);
                         newParams.delete("interest");
                         setSearchParams(newParams);
