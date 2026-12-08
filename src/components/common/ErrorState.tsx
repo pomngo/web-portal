@@ -48,7 +48,7 @@ const ErrorState: React.FC<ErrorStateProps> = ({
       {onRetry && (
         <button
           onClick={onRetry}
-          className="from-btn02 to-btn01 flex cursor-pointer items-center gap-2 rounded-2xl bg-linear-to-tr px-6 py-3 font-semibold text-white shadow-md shadow-orange-500/10 transition-all duration-300 hover:scale-105 active:scale-95"
+          className="from-btn02 to-btn01 bg-linear-to-tr to-75% flex cursor-pointer items-center gap-2 rounded-2xl px-6 py-3 font-semibold text-white shadow-md transition-all duration-300"
         >
           <Icons.refresh size={16} />
           Retry
