@@ -11,7 +11,7 @@ type DetailBannerProps = {
 const DetailBanner = ({
   coverImage,
   altText = "Banner",
-  defaultImage = images.default_flock_banner,
+  defaultImage = images.default_community_banner,
 }: DetailBannerProps) => {
   const [isCoverFallback, setIsCoverFallback] = useState(false);
 
@@ -21,28 +21,28 @@ const DetailBanner = ({
       : ENDPOINTS.BASE_URL.BASE_IMAGE_URL(coverImage)
     : defaultImage;
 
-  const isDefaultFlockBanner = srcUrl === images.default_flock_banner || isCoverFallback;
+  const isDefaultCommunityBanner = srcUrl === images.default_community_banner || isCoverFallback;
 
   return (
     <div
-      className={`relative ${isDefaultFlockBanner ? "h-64 lg:h-96" : "h-96"} flex items-center justify-center overflow-hidden bg-cover bg-center`}
-      style={isDefaultFlockBanner ? { backgroundColor: "#7e4af4" } : undefined}
+      className={`relative ${isDefaultCommunityBanner ? "h-64 lg:h-96" : "h-96"} flex items-center justify-center overflow-hidden bg-cover bg-center`}
+      style={isDefaultCommunityBanner ? { backgroundColor: "#7e4af4" } : undefined}
     >
       <img
         src={srcUrl}
         alt={altText}
         onError={(e) => {
           e.currentTarget.onerror = null;
-          (e.target as HTMLImageElement).src = images.default_flock_banner;
+          (e.target as HTMLImageElement).src = images.default_community_banner;
           setIsCoverFallback(true);
         }}
         className={
-          isDefaultFlockBanner
+          isDefaultCommunityBanner
             ? "h-full w-full object-contain object-center"
             : "h-full w-full object-cover object-center"
         }
       />
-      {!isDefaultFlockBanner && (
+      {!isDefaultCommunityBanner && (
         <div className="from-primary-dark/90 via-primary-dark/60 absolute inset-0 bg-linear-to-r to-transparent" />
       )}
     </div>

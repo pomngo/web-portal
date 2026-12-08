@@ -18,7 +18,7 @@ export type ExploreActivity = {
   last_cover_image?: string | null;
   image?: string;
   flock_name?: string;
-  flock?: { name?: string };
+  community?: { name?: string };
   start_date?: string;
   start_date_time?: string;
   activity_date?: string;
@@ -39,13 +39,13 @@ const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
     ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(activity.last_cover_image)
     : activity?.cover_image_s3key
       ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(activity.cover_image_s3key)
-      : activity?.image || images.default_flock_banner;
+      : activity?.image || images.default_community_banner;
 
   const activityName = getItemName(activity, "Community Activity");
   const location = getLocation(activity, "Location N/A");
   const members = getMemberCount(activity);
   const description = (activity?.description || activity?.about || "").trim();
-  const flockName = activity?.flock_name || activity?.flock?.name;
+  const communityName = activity?.flock_name || activity?.flock?.name;
 
   const dateStr = activity?.start_date_time || activity?.start_date || activity?.activity_date || activity?.date;
   const formattedDate = dateStr && dayjs(dateStr).isValid() ? dayjs(dateStr).format("D MMM") : null;
@@ -68,7 +68,7 @@ const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
           decoding="async"
           onError={(e) => {
             e.currentTarget.onerror = null;
-            (e.target as HTMLImageElement).src = images.default_flock_banner;
+            (e.target as HTMLImageElement).src = images.default_community_banner;
           }}
           className="h-full w-full object-cover rounded-xl sm:rounded-2xl transition-transform duration-500 group-hover:scale-105"
         />
@@ -91,7 +91,7 @@ const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
       <div className="flex flex-1 flex-col justify-between overflow-hidden pt-1.5">
         <div>
           <span className="text-[10px] font-semibold text-[#EF7F23] truncate block max-w-full leading-none h-3">
-            {flockName || "\u00A0"}
+            {communityName || "\u00A0"}
           </span>
 
           <h2

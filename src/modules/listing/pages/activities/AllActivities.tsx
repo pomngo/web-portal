@@ -114,13 +114,13 @@ const AllActivities = () => {
         domain="events"
       />
       <h1 className="sr-only">{slugMeta.h1}</h1>
-      {/* Nearby Flocks */}
+      {/* Nearby Communities */}
       <section className="">
         <PageHeader slug={search_by} />
 
         {/* Discovery Subtitle & Counter */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 text-xs sm:text-sm text-slate-500">
-          <p>Discover spontaneous meetups, workshops, fitness runs, and gatherings hosted by trusted local flocks.</p>
+          <p>Discover spontaneous meetups, workshops, fitness runs, and gatherings hosted by trusted local communities.</p>
           {filteredActivityList.length > 0 && (
             <span className="font-semibold text-btn01 bg-orange-50 px-2.5 py-1 rounded-full text-xs">
               {filteredActivityList.length}+ gatherings
@@ -149,7 +149,7 @@ const AllActivities = () => {
               {filteredActivityList.map((activity) => (
                 <Link
                   key={activity.id}
-                  to={`/flocks/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}
+                  to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}
                   className="block h-full"
                 >
                   <NearbyActivities activity={activity} />

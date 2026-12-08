@@ -1,7 +1,7 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import api from "../../../services/api/axios";
 import { ENDPOINTS } from "../../../services/api/endpoints";
-import type { FlockItem, ActivityItem } from "../../../types";
+import type { CommunityItem, ActivityItem } from "../../../types";
 
 export interface LocationQueryResult<T> {
   items: T[];
@@ -41,13 +41,13 @@ const extractResults = <T>(
 };
 
 /**
- * Infinite query for fetching discoverable flocks filtered by location.
+ * Infinite query for fetching discoverable communities filtered by location.
  */
-export const useLocationFlocks = (locationQuery: string, offset = 6) => {
+export const useLocationCommunities = (locationQuery: string, offset = 6) => {
   const cleanLoc = locationQuery.trim();
 
-  return useInfiniteQuery<LocationQueryResult<FlockItem>, Error>({
-    queryKey: ["location-search", "flocks", cleanLoc.toLowerCase(), offset],
+  return useInfiniteQuery<LocationQueryResult<CommunityItem>, Error>({
+    queryKey: ["location-search", "communities", cleanLoc.toLowerCase(), offset],
     queryFn: async ({ pageParam = 1, signal }) => {
       const pageNum = Number(pageParam) || 1;
       const params = new URLSearchParams();
@@ -59,7 +59,7 @@ export const useLocationFlocks = (locationQuery: string, offset = 6) => {
       const url = `${ENDPOINTS.CAMPAIGN.LIST}${separator}${params.toString()}`;
 
       const res = await api.get(url, { signal });
-      const { items, isFallback, totalCount } = extractResults<FlockItem>(res.data);
+      const { items, isFallback, totalCount } = extractResults<CommunityItem>(res.data);
 
       return {
         items,

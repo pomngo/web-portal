@@ -1,6 +1,6 @@
 import Skeleton from "@mui/material/Skeleton";
 
-const FlockDetailsLoader = () => {
+const CommunityDetailsLoader = () => {
   return (
     <section className="w-full">
       <div className="relative flex h-96 w-full items-center justify-center bg-[#F9F9F9]">
@@ -92,4 +92,4 @@ const FlockDetailsLoader = () => {
   );
 };
 
-export default FlockDetailsLoader;
+export default CommunityDetailsLoader;

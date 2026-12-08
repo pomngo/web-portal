@@ -21,14 +21,14 @@ import {
   PartyPopper,
 } from "lucide-react";
 import DetailsTopNav from "../../components/DetailsTopNav";
-import SidebarCalendar from "../../components/flocks/SidebarCalendar";
-import FlockDetailsLoader from "../../../../components/common/FlockDetailsLoader";
+import SidebarCalendar from "../../components/communities/SidebarCalendar";
+import CommunityDetailsLoader from "../../../../components/common/CommunityDetailsLoader";
 import ErrorState from "../../../../components/common/ErrorState";
 import { images } from "../../../../constants/images";
 import type { ActivityItem } from "../../../../types";
 import { ENDPOINTS } from "../../../../services/api/endpoints";
 import SEOHead from "../../../../components/common/SEOHead";
-import { useFlockDetails } from "../../../../hooks/useFlocksQuery";
+import { useCommunityDetails } from "../../../../hooks/useCommunitiesQuery";
 import JoinPromptPopup from "../../components/common/JoinPromptPopup";
 import { handleExternalRedirect } from "../../../../constants/urls";
 import { encodeId, decodeId } from "../../../../utils/idEncoder";
@@ -65,13 +65,13 @@ const getScheduledEventDateStr = (act: ActivityItem): string | undefined => {
 // 1. If today has an activity -> today
 // 2. Else latest activity before today (most recent past activity)
 // 3. Else nearest upcoming activity
-// 4. If no activity at all in flock -> fallback to today so calendar keeps current date selected & highlighted
+// 4. If no activity at all in community -> fallback to today so calendar keeps current date selected & highlighted
 const getSmartDefaultActivityDate = (activities: ActivityItem[]): Date => {
   const today = dayjs().startOf("day");
   const todayFormat = today.format("YYYY-MM-DD");
 
   if (!activities || activities.length === 0) {
-    return new Date(); // If flock has NO activities, fallback to current date
+    return new Date(); // If community has NO activities, fallback to current date
   }
 
   // Filter items with valid date (include all statuses)
@@ -123,7 +123,7 @@ const getSmartDefaultActivityDate = (activities: ActivityItem[]): Date => {
   return dayjs(getActivityDateStr(validItems[0])).toDate();
 };
 
-// Helper to check if flock has any activities
+// Helper to check if community has any activities
 const getTrueLatestActivityDate = (activities: ActivityItem[]): Date | undefined => {
   if (!activities || activities.length === 0) return undefined;
   const validItems = activities.filter((act) => {
@@ -134,9 +134,9 @@ const getTrueLatestActivityDate = (activities: ActivityItem[]): Date | undefined
   return getSmartDefaultActivityDate(activities);
 };
 
-const FlocksDetails = () => {
+const CommunitiesDetails = () => {
   const { id } = useParams();
-  const flockId = decodeId(id);
+  const communityId = decodeId(id);
   const navigate = useNavigate();
 
   // State management
@@ -158,11 +158,11 @@ const FlocksDetails = () => {
   // Date = user clicked a specific date
   const [manualSelectedDate, setManualSelectedDate] = useState<Date | null | undefined>(null);
   const [manualMonth, setManualMonth] = useState<Date | null>(null);
-  const [prevFlockId, setPrevFlockId] = useState(flockId);
+  const [prevCommunityId, setPrevCommunityId] = useState(communityId);
 
-  // Reset manual selection when switching to a different flock
-  if (flockId !== prevFlockId) {
-    setPrevFlockId(flockId);
+  // Reset manual selection when switching to a different community
+  if (communityId !== prevCommunityId) {
+    setPrevCommunityId(communityId);
     setManualSelectedDate(null);
     setManualMonth(null);
   }
@@ -170,7 +170,7 @@ const FlocksDetails = () => {
   // Show join prompt popup before any external redirect
   const handleActionClick = (label: string) => {
     if (label.toLowerCase().includes("join")) {
-      setJoinPopupMessage(`Join ${flockName} to connect with members and participate in exclusive activities.`);
+      setJoinPopupMessage(`Join ${communityName} to connect with members and participate in exclusive activities.`);
     } else {
       setJoinPopupMessage(`Join us first then you can see ${label.toLowerCase()} and all things`);
     }
@@ -181,33 +181,33 @@ const FlocksDetails = () => {
     if (window.history.length > 1) {
       navigate(-1);
     } else {
-      navigate("/flocks");
+      navigate("/communities");
     }
   };
 
   const {
-    data: selected_flock,
-    isLoading: selected_flock_loading,
+    data: selected_community,
+    isLoading: selected_community_loading,
     error,
     refetch,
-  } = useFlockDetails(flockId);
+  } = useCommunityDetails(communityId);
 
-  // Real flock data from backend API
-  const flockData = selected_flock?.flock_details || selected_flock?.result || selected_flock?.data || selected_flock;
-  const flockName = getItemName(flockData, "Community Flock");
-  const flockDescription = flockData?.description || "Welcome to our community flock! Connect with members and explore our activities.";
-  const MAX_FLOCK_DESC_CHARS = 240;
-  const isLongFlockDesc = flockDescription.length > MAX_FLOCK_DESC_CHARS;
-  const displayFlockDesc = isDescExpanded || !isLongFlockDesc
-    ? flockDescription
-    : `${flockDescription.slice(0, MAX_FLOCK_DESC_CHARS).trim()}...`;
-  const flockLocation = getLocation(flockData, "Pune");
-  const memberCount = getMemberCount(flockData);
+  // Real community data from backend API
+  const communityData = selected_community?.flock_details || selected_community?.result || selected_community?.data || selected_community;
+  const communityName = getItemName(communityData, "Community");
+  const communityDescription = communityData?.description || "Welcome to our community community! Connect with members and explore our activities.";
+  const MAX_COMMUNITY_DESC_CHARS = 240;
+  const isLongCommunityDesc = communityDescription.length > MAX_COMMUNITY_DESC_CHARS;
+  const displayCommunityDesc = isDescExpanded || !isLongCommunityDesc
+    ? communityDescription
+    : `${communityDescription.slice(0, MAX_COMMUNITY_DESC_CHARS).trim()}...`;
+  const communityLocation = getLocation(communityData, "Pune");
+  const memberCount = getMemberCount(communityData);
 
   // Derive Interests Hashtags from real backend data (standard + custom_interests)
-  const flockInterests = useMemo(() => {
-    const rawInterests = flockData?.interests;
-    const customInterests = flockData?.custom_interests?.child_interests;
+  const communityInterests = useMemo(() => {
+    const rawInterests = communityData?.interests;
+    const customInterests = communityData?.custom_interests?.child_interests;
     const result: string[] = [];
 
     if (Array.isArray(rawInterests)) {
@@ -231,7 +231,7 @@ const FlocksDetails = () => {
     }
 
     return Array.from(new Set(result.filter(Boolean)));
-  }, [flockData]);
+  }, [communityData]);
 
   // Quick Action Links list (Updates, Polls, Gallery, Files)
   const quickLinks = [
@@ -256,15 +256,15 @@ const FlocksDetails = () => {
   // Real backend public activities from any possible API response path
   const realActivities: ActivityItem[] = useMemo(() => {
     const list =
-      selected_flock?.public_activities ||
-      selected_flock?.activities ||
-      selected_flock?.data?.public_activities ||
-      selected_flock?.result?.public_activities ||
-      flockData?.public_activities ||
-      flockData?.activities ||
+      selected_community?.public_activities ||
+      selected_community?.activities ||
+      selected_community?.data?.public_activities ||
+      selected_community?.result?.public_activities ||
+      communityData?.public_activities ||
+      communityData?.activities ||
       [];
     return Array.isArray(list) ? list : [];
-  }, [selected_flock, flockData]);
+  }, [selected_community, communityData]);
 
   const smartDefaultDate = useMemo(() => {
     return getSmartDefaultActivityDate(realActivities);
@@ -335,11 +335,11 @@ const FlocksDetails = () => {
     return groups;
   }, [filteredRealActivities]);
 
-  if (selected_flock_loading) {
-    return <FlockDetailsLoader />;
+  if (selected_community_loading) {
+    return <CommunityDetailsLoader />;
   }
 
-  if (error && !selected_flock) {
+  if (error && !selected_community) {
     const axiosError = error as any;
     const errorStatus = axiosError?.response?.status;
     const errorMsg = axiosError?.response?.data?.message || axiosError?.message || "";
@@ -358,15 +358,15 @@ const FlocksDetails = () => {
               <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-orange-50 text-[#E75B28]">
                 <Search size={32} />
               </div>
-              <h3 className="mb-2 text-xl font-bold text-slate-800">Flock Not Found</h3>
+              <h3 className="mb-2 text-xl font-bold text-slate-800">Community Not Found</h3>
               <p className="mb-8 max-w-xs text-sm leading-relaxed text-slate-500">
-                This flock may have been deleted, or the URL link you followed might be incorrect.
+                This community may have been deleted, or the URL link you followed might be incorrect.
               </p>
               <Link
-                to="/flocks"
+                to="/communities"
                 className="from-btn02 to-btn01 flex cursor-pointer items-center gap-2 rounded-2xl bg-gradient-to-tr px-6 py-3 font-semibold text-white shadow-md shadow-orange-500/10 transition-all duration-300 hover:scale-105 active:scale-95"
               >
-                Go to Flocks
+                Go to Communities
               </Link>
             </div>
           </div>
@@ -376,34 +376,34 @@ const FlocksDetails = () => {
 
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
-        <ErrorState title="Flock Details Unavailable" message={errorMsg} onRetry={refetch} />
+        <ErrorState title="Community Details Unavailable" message={errorMsg} onRetry={refetch} />
       </div>
     );
   }
 
-  const coverImageUrl = flockData?.cover_image_s3key
-    ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(flockData.cover_image_s3key)
+  const coverImageUrl = communityData?.cover_image_s3key
+    ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(communityData.cover_image_s3key)
     : undefined;
 
-  const isFlockPrivate = flockData?.is_private === true || flockData?.visibility === "private";
-  const flockCanonicalPath = `/flocks/${encodeId(flockId)}/detail`;
-  const flockSeoTitle = `${flockName} - Community Group in ${flockLocation} | FlocknGo`;
-  const flockSeoDesc = `${flockDescription.slice(0, 140).trim()}... Connect with like-minded people and join local community activities in ${flockLocation} on FlocknGo.`;
+  const isCommunityPrivate = communityData?.is_private === true || communityData?.visibility === "private";
+  const communityCanonicalPath = `/communities/${encodeId(communityId)}/detail`;
+  const communitieseoTitle = `${communityName} - Community Group in ${communityLocation} | FlocknGo`;
+  const communitieseoDesc = `${communityDescription.slice(0, 140).trim()}... Connect with like-minded people and join local community activities in ${communityLocation} on FlocknGo.`;
 
   return (
     <div className="min-h-screen text-slate-800 flex flex-col font-sans pb-24 bg-[#F8FAFC]">
       <SEOHead
-        title={flockSeoTitle}
-        description={flockSeoDesc}
-        canonicalPath={flockCanonicalPath}
+        title={communitieseoTitle}
+        description={communitieseoDesc}
+        canonicalPath={communityCanonicalPath}
         domain="events"
         ogImage={coverImageUrl}
-        robots={isFlockPrivate ? "noindex, nofollow" : undefined}
+        robots={isCommunityPrivate ? "noindex, nofollow" : undefined}
         schemaType="SocialGroup"
         schemaData={{
-          name: flockName,
-          url: `https://events.flockngo.com${flockCanonicalPath}`,
-          location: flockLocation,
+          name: communityName,
+          url: `https://events.flockngo.com${communityCanonicalPath}`,
+          location: communityLocation,
         }}
       />
       {/* Top Header Navbar */}
@@ -414,9 +414,9 @@ const FlocksDetails = () => {
         {/* Ambient Blur Backdrop */}
         <img
           src={
-            flockData?.cover_image_s3key
-              ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(flockData.cover_image_s3key)
-              : images.default_flock_banner
+            communityData?.cover_image_s3key
+              ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(communityData.cover_image_s3key)
+              : images.default_community_banner
           }
           alt=""
           aria-hidden="true"
@@ -426,11 +426,11 @@ const FlocksDetails = () => {
 
         <img
           src={
-            flockData?.cover_image_s3key
-              ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(flockData.cover_image_s3key)
-              : images.default_flock_banner
+            communityData?.cover_image_s3key
+              ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(communityData.cover_image_s3key)
+              : images.default_community_banner
           }
-          alt={flockName}
+          alt={communityName}
           onLoad={(e) => {
             const { naturalWidth, naturalHeight } = e.currentTarget;
             setCoverAspect(naturalHeight > naturalWidth ? "vertical" : "horizontal");
@@ -443,7 +443,7 @@ const FlocksDetails = () => {
             }`}
           onError={(e) => {
             e.currentTarget.onerror = null;
-            (e.target as HTMLImageElement).src = images.default_flock_banner;
+            (e.target as HTMLImageElement).src = images.default_community_banner;
           }}
         />
 
@@ -472,16 +472,16 @@ const FlocksDetails = () => {
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium">
               <Link to="/" className="hover:text-btn01 transition">Home</Link>
               <span>/</span>
-              <Link to="/flocks" className="hover:text-btn01 transition">Flocks</Link>
+              <Link to="/communities" className="hover:text-btn01 transition">Communities</Link>
               <span>/</span>
-              <span className="text-slate-800 font-semibold truncate max-w-[260px]">{flockName}</span>
+              <span className="text-slate-800 font-semibold truncate max-w-[260px]">{communityName}</span>
             </nav>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={handleBack}
                 className="h-9 px-3.5 rounded-full bg-[#EFECE8] hover:bg-[#E2DFDA] flex items-center gap-1 text-xs font-semibold text-slate-700 transition cursor-pointer"
-                title="Back to Flocks"
+                title="Back to Communities"
               >
                 <ChevronLeft className="h-4 w-4 stroke-[2.5]" />
                 <span>Back</span>
@@ -505,9 +505,9 @@ const FlocksDetails = () => {
                 {/* Ambient Blur Backdrop */}
                 <img
                   src={
-                    flockData?.cover_image_s3key
-                      ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(flockData.cover_image_s3key)
-                      : images.default_flock_banner
+                    communityData?.cover_image_s3key
+                      ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(communityData.cover_image_s3key)
+                      : images.default_community_banner
                   }
                   alt=""
                   aria-hidden="true"
@@ -517,11 +517,11 @@ const FlocksDetails = () => {
 
                 <img
                   src={
-                    flockData?.cover_image_s3key
-                      ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(flockData.cover_image_s3key)
-                      : images.default_flock_banner
+                    communityData?.cover_image_s3key
+                      ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(communityData.cover_image_s3key)
+                      : images.default_community_banner
                   }
-                  alt={flockName}
+                  alt={communityName}
                   onLoad={(e) => {
                     const { naturalWidth, naturalHeight } = e.currentTarget;
                     setCoverAspect(naturalHeight > naturalWidth ? "vertical" : "horizontal");
@@ -534,7 +534,7 @@ const FlocksDetails = () => {
                     }`}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    (e.target as HTMLImageElement).src = images.default_flock_banner;
+                    (e.target as HTMLImageElement).src = images.default_community_banner;
                   }}
                 />
               </div>
@@ -543,9 +543,9 @@ const FlocksDetails = () => {
             {/* Right Info Details */}
             <div className="lg:col-span-6 xl:col-span-6 space-y-4">
               {/* Hashtag / Interest List */}
-              {flockInterests.length > 0 && (
+              {communityInterests.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-[#555555]">
-                  {flockInterests.slice(0, 4).map((interest, idx) => (
+                  {communityInterests.slice(0, 4).map((interest, idx) => (
                     <span
                       key={idx}
                       className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-orange-50 text-[#E75B28] text-xs font-bold border border-[#FEEBD9]"
@@ -553,12 +553,12 @@ const FlocksDetails = () => {
                       #{interest}
                     </span>
                   ))}
-                  {flockInterests.length > 4 && (
+                  {communityInterests.length > 4 && (
                     <button
                       onClick={() => setIsInterestsModalOpen(true)}
                       className="text-[#E75B28] font-bold text-xs cursor-pointer hover:underline ml-1"
                     >
-                      +{flockInterests.length - 4} more
+                      +{communityInterests.length - 4} more
                     </button>
                   )}
                 </div>
@@ -567,16 +567,16 @@ const FlocksDetails = () => {
               {/* Title */}
               <div className="flex items-center gap-2">
                 <h1 className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-[#222222] tracking-tight leading-tight">
-                  {flockName}
+                  {communityName}
                 </h1>
               </div>
 
               {/* Description with Expand/Collapse Text Protection */}
               <div className="space-y-1.5 max-w-xl">
                 <p className="text-[#555555] text-sm sm:text-base font-medium leading-relaxed break-words">
-                  {displayFlockDesc}
+                  {displayCommunityDesc}
                 </p>
-                {isLongFlockDesc && (
+                {isLongCommunityDesc && (
                   <button
                     onClick={() => setIsDescExpanded(!isDescExpanded)}
                     className="text-[#E75B28] text-xs sm:text-sm font-bold hover:underline cursor-pointer transition inline-block pt-0.5"
@@ -610,7 +610,7 @@ const FlocksDetails = () => {
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2">
                     <MapPin className="h-4.5 w-4.5 text-[#555555] shrink-0" />
-                    <span>{flockLocation}</span>
+                    <span>{communityLocation}</span>
                   </div>
                   <button
                     onClick={() => handleActionClick("Edit Location")}
@@ -635,11 +635,11 @@ const FlocksDetails = () => {
               {/* Action Buttons Row */}
               <div className="flex items-center gap-4 pt-4 border-t border-slate-100/60">
                 <button
-                  onClick={() => handleActionClick("Join Flock")}
+                  onClick={() => handleActionClick("Join Community")}
                   className="from-btn01 to-btn02 bg-gradient-to-r text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-md shadow-orange-500/10 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
                 >
                   <Plus className="h-4 w-4 stroke-[3]" />
-                  <span>Join Flock</span>
+                  <span>Join Community</span>
                 </button>
               </div>
             </div>
@@ -650,9 +650,9 @@ const FlocksDetails = () => {
       {/* MOBILE INFO & METADATA SECTION (< lg) */}
       <div className="lg:hidden px-4 py-5 space-y-4 bg-white border-b border-slate-100">
         {/* Mobile Interest Badges */}
-        {flockInterests.length > 0 && (
+        {communityInterests.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#E75B28]">
-            {flockInterests.slice(0, 3).map((interest, idx) => (
+            {communityInterests.slice(0, 3).map((interest, idx) => (
               <span
                 key={idx}
                 className="inline-flex items-center px-2 py-0.5 rounded-full bg-orange-50 text-[#E75B28] text-[11px] font-bold border border-[#FEEBD9]"
@@ -660,21 +660,21 @@ const FlocksDetails = () => {
                 #{interest}
               </span>
             ))}
-            {flockInterests.length > 3 && (
+            {communityInterests.length > 3 && (
               <button onClick={() => setIsInterestsModalOpen(true)} className="ml-1 text-xs text-[#E75B28] font-extrabold underline cursor-pointer">
-                +{flockInterests.length - 3}
+                +{communityInterests.length - 3}
               </button>
             )}
           </div>
         )}
 
         <div className="flex items-center gap-1.5">
-          <h1 className="text-2xl font-bold text-[#222222] tracking-tight">{flockName}</h1>
+          <h1 className="text-2xl font-bold text-[#222222] tracking-tight">{communityName}</h1>
         </div>
 
         <div className="space-y-1">
-          <p className="text-slate-600 text-xs leading-relaxed break-words">{displayFlockDesc}</p>
-          {isLongFlockDesc && (
+          <p className="text-slate-600 text-xs leading-relaxed break-words">{displayCommunityDesc}</p>
+          {isLongCommunityDesc && (
             <button
               onClick={() => setIsDescExpanded(!isDescExpanded)}
               className="text-[#E75B28] text-xs font-bold hover:underline cursor-pointer transition inline-block pt-0.5"
@@ -699,7 +699,7 @@ const FlocksDetails = () => {
 
           <div className="flex items-center gap-2">
             <MapPin className="h-4 w-4 text-[#E75B28] shrink-0" />
-            <span>{flockLocation}</span>
+            <span>{communityLocation}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -713,11 +713,11 @@ const FlocksDetails = () => {
         {/* Action Button for Mobile (< lg) */}
         <div className="pt-2 border-t border-slate-100">
           <button
-            onClick={() => handleActionClick("Join Flock")}
+            onClick={() => handleActionClick("Join Community")}
             className="from-btn01 to-btn02 bg-gradient-to-r text-white font-bold text-xs w-full py-3 rounded-2xl shadow-md cursor-pointer text-center flex items-center justify-center gap-2 active:scale-95 transition-all"
           >
             <Plus className="h-4 w-4 stroke-[3]" />
-            <span>Join Flock</span>
+            <span>Join Community</span>
           </button>
         </div>
 
@@ -805,7 +805,7 @@ const FlocksDetails = () => {
                 monthDate={calendarMonth}
                 onMonthChange={handleMonthChange}
                 onActionClick={handleActionClick}
-                onActivityClick={(actId) => navigate(`/flocks/${encodeId(flockId)}/activities/${encodeId(actId)}/detail`)}
+                onActivityClick={(actId) => navigate(`/communities/${encodeId(communityId)}/activities/${encodeId(actId)}/detail`)}
               />
             </div>
           </div>
@@ -913,20 +913,20 @@ const FlocksDetails = () => {
 
                           {/* Activity Card Container (Calls handleActionClick on click) */}
                           <div
-                            onClick={() => navigate(`/flocks/${encodeId(flockId)}/activities/${encodeId(act.id)}/detail`)}
+                            onClick={() => navigate(`/communities/${encodeId(communityId)}/activities/${encodeId(act.id)}/detail`)}
                             className="bg-white border border-slate-100 hover:border-[#E75B28]/40 rounded-2xl p-3 shadow-2xs hover:shadow-xs transition flex items-center gap-3 cursor-pointer select-none group"
                           >
                             <img
                               src={
                                 act.last_cover_image
                                   ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(act.last_cover_image)
-                                  : act.cover_image?.[0] || images.default_flock_banner
+                                  : act.cover_image?.[0] || images.default_community_banner
                               }
                               alt={act.name}
                               className="h-16 w-16 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform"
                               onError={(e) => {
                                 e.currentTarget.onerror = null;
-                                (e.target as HTMLImageElement).src = images.default_flock_banner;
+                                (e.target as HTMLImageElement).src = images.default_community_banner;
                               }}
                             />
 
@@ -963,13 +963,13 @@ const FlocksDetails = () => {
                 <p className="text-sm font-semibold text-slate-700">No activities found</p>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
                   {realActivities.length === 0
-                    ? "This flock has no activities scheduled yet. Today's date is selected on the calendar so you can stay updated when new activities are posted!"
+                    ? "This community has no activities scheduled yet. Today's date is selected on the calendar so you can stay updated when new activities are posted!"
                     : selectedDate
                       ? `No activities scheduled on ${dayjs(selectedDate).format("MMM D, YYYY")}${dayjs(selectedDate).isSame(dayjs(), "day") ? " (Today)" : ""
                       }.`
                       : activitySearchQuery || selectedStatusFilter !== "ALL"
                         ? "No activities match your current filter settings."
-                        : "No public activities available in this flock yet."}
+                        : "No public activities available in this community yet."}
                 </p>
 
                 {/* Helpful Action Buttons */}
@@ -1105,7 +1105,7 @@ const FlocksDetails = () => {
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <span className="text-lg">✨</span>
-                <h3 className="text-base font-bold text-slate-900">Flock Interests</h3>
+                <h3 className="text-base font-bold text-slate-900">Community Interests</h3>
               </div>
               <button
                 onClick={() => setIsInterestsModalOpen(false)}
@@ -1116,7 +1116,7 @@ const FlocksDetails = () => {
             </div>
 
             <div className="flex flex-wrap gap-2 py-2 max-h-60 overflow-y-auto">
-              {flockInterests.map((interest, idx) => (
+              {communityInterests.map((interest, idx) => (
                 <span
                   key={idx}
                   className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-orange-50 text-[#E75B28] text-xs font-bold border border-[#FEEBD9] shadow-2xs"
@@ -1143,10 +1143,10 @@ const FlocksDetails = () => {
         isOpen={isJoinPopupOpen}
         onClose={() => setIsJoinPopupOpen(false)}
         message={joinPopupMessage}
-        onJoin={() => handleExternalRedirect(flockData?.dynamic_url || flockData?.invite_link)}
+        onJoin={() => handleExternalRedirect(communityData?.dynamic_url || communityData?.invite_link)}
       />
     </div>
   );
 };
 
-export default FlocksDetails;
+export default CommunitiesDetails;

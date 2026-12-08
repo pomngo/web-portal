@@ -73,8 +73,8 @@ export const navItems = [
   },
   {
     name: "Communities",
-    path: "/flocks",
-    matchPaths: ["/flock"],
+    path: "/communities",
+    matchPaths: ["/communities"],
     icon: CompassIcon,
   },
   {
@@ -175,7 +175,7 @@ export const nearbyActivities = [
   },
 ];
 
-export const communityFlocks: { id: number; title: string; description: string; image: string; type: CardType }[] = [
+export const communitys: { id: number; title: string; description: string; image: string; type: CardType }[] = [
   {
     id: 1,
     title: "Road Trip Organizers",
@@ -286,7 +286,7 @@ export const exploreActivities = [
   },
 ];
 
-export const flockDetail = {
+export const communityDetail = {
   id: 1,
   name: "Road Trip Organizers",
   description:
@@ -319,10 +319,10 @@ export const flockDetail = {
   createdAt: "2026-01-10",
 };
 
-export const flockActivities = [
+export const communityActivities = [
   {
     id: 1,
-    flockId: 1,
+    communityId: 1,
 
     title: "Diwali Ride Meetup",
 
@@ -348,7 +348,7 @@ export const flockActivities = [
 
   {
     id: 2,
-    flockId: 1,
+    communityId: 1,
 
     title: "Monsoon Highway Ride",
 
@@ -374,7 +374,7 @@ export const flockActivities = [
 
   {
     id: 3,
-    flockId: 1,
+    communityId: 1,
 
     title: "Royal Enfield Breakfast Ride",
 
@@ -400,7 +400,7 @@ export const flockActivities = [
 
   {
     id: 4,
-    flockId: 1,
+    communityId: 1,
 
     title: "Sunset Coastal Ride",
 
@@ -426,7 +426,7 @@ export const flockActivities = [
 
   {
     id: 5,
-    flockId: 1,
+    communityId: 1,
 
     title: "Night City Ride",
 
@@ -452,7 +452,7 @@ export const flockActivities = [
 
   {
     id: 6,
-    flockId: 1,
+    communityId: 1,
 
     title: "Weekend Camping Adventure",
 
@@ -478,7 +478,7 @@ export const flockActivities = [
 
   {
     id: 7,
-    flockId: 1,
+    communityId: 1,
 
     title: "Street Food Ride",
 
@@ -504,7 +504,7 @@ export const flockActivities = [
 
   {
     id: 8,
-    flockId: 1,
+    communityId: 1,
 
     title: "Morning Yoga Ride",
 
@@ -530,7 +530,7 @@ export const flockActivities = [
 
   {
     id: 9,
-    flockId: 1,
+    communityId: 1,
 
     title: "Photography Ride Tour",
 
@@ -556,7 +556,7 @@ export const flockActivities = [
 
   {
     id: 10,
-    flockId: 1,
+    communityId: 1,
 
     title: "Bike Maintenance Workshop",
 

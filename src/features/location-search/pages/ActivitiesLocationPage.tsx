@@ -83,7 +83,7 @@ const ActivitiesLocationPage: React.FC = () => {
         schemaData={{
           items: activityList.map((act) => ({
             name: act.name || act.title || "Activity",
-            url: `https://events.flockngo.com/flocks/${encodeId(act.flock_id || act.id)}/activities/${encodeId(act.id)}/detail`,
+            url: `https://events.flockngo.com/communities/${encodeId(act.flock_id || act.id)}/activities/${encodeId(act.id)}/detail`,
           })),
         }}
       />
@@ -121,10 +121,10 @@ const ActivitiesLocationPage: React.FC = () => {
                 ⚡ Activities ({activityList.length})
               </span>
               <Link
-                to={`/flocks/location/${norm.canonicalSlug}`}
+                to={`/communities/location/${norm.canonicalSlug}`}
                 className="text-slate-500 hover:text-slate-800 font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl transition"
               >
-                👥 Flocks
+                👥 Communities
               </Link>
             </div>
           </div>
@@ -174,7 +174,7 @@ const ActivitiesLocationPage: React.FC = () => {
               {activityList.map((activity) => (
                 <Link
                   key={activity.id}
-                  to={`/flocks/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}
+                  to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}
                   className="block h-full"
                 >
                   <NearbyActivities activity={activity} />
