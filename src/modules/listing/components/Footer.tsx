@@ -79,13 +79,13 @@ const Footer = () => {
               FlocknGo is an event and community discovery platform connecting people with local clubs, workshops, and social gatherings across India.
             </p>
             <div className="text-xs text-secondary/60">
-              <span>Experience Together • India</span>
+              <span>Experience together</span>
             </div>
 
             {/* Social Media Links with Rich Hover Animation */}
             <div className="pt-2">
-              <span className="block text-xs font-bold uppercase tracking-wider text-primary-dark mb-3">
-                Follow Us
+              <span className="block text-sm font-semibold text-primary-dark mb-3">
+                Follow us
               </span>
               <div className="flex items-center gap-2.5 flex-wrap">
                 {SOCIAL_LINKS.map((item) => (
@@ -95,9 +95,9 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.ariaLabel}
-                    className={`group relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-105 hover:shadow-md active:scale-95 ${item.hoverClasses}`}
+                    className={`group relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-xs transition-all duration-300 ease-out hover:shadow-md ${item.hoverClasses}`}
                   >
-                    <div className="transition-transform duration-300 group-hover:scale-110">
+                    <div className="transition-transform duration-300">
                       {item.icon}
                     </div>
 
@@ -114,7 +114,7 @@ const Footer = () => {
 
           {/* Discover Links */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-primary-dark">
+            <h3 className="text-xs font-bold text-primary-dark">
               Discover
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm">
@@ -143,7 +143,7 @@ const Footer = () => {
 
           {/* Featured City Hubs */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-primary-dark">
+            <h3 className="text-xs font-bold text-primary-dark">
               City Hubs
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm">
@@ -167,7 +167,7 @@ const Footer = () => {
 
           {/* For Organizers & Brand */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-primary-dark">
+            <h3 className="text-xs font-bold text-primary-dark">
               For Organizers
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm">
@@ -237,9 +237,6 @@ const Footer = () => {
               </a>
             ))}
           </div>
-          <p className="text-center sm:text-right">
-            Turn WhatsApp chaos into structured community experiences.
-          </p>
         </div>
       </div>
     </footer>

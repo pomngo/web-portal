@@ -49,7 +49,7 @@ const ActivitiesLocationPage: React.FC = () => {
           <EmptyState message="Please specify a valid city or location name to view activities." />
           <Link
             to="/activities"
-            className="from-btn02 to-btn01 mt-6 rounded-full bg-linear-to-tr px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:scale-105 active:scale-95"
+            className="from-btn02 to-btn01 bg-linear-to-tr to-75% mt-6 rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all"
           >
             Explore All Activities
           </Link>
@@ -99,19 +99,10 @@ const ActivitiesLocationPage: React.FC = () => {
 
         {/* City Location Hero Showcase */}
         {!isFallback && (
-          <div className="rounded-3xl bg-gradient-to-r from-orange-50 via-white to-amber-50/50 p-6 sm:p-8 border border-orange-100 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="border-b border-slate-200 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-btn01 uppercase tracking-wider bg-orange-100/70 px-2.5 py-0.5 rounded-full">
-                  City Hub
-                </span>
-                <span className="text-xs font-semibold text-slate-500">📍 {norm.displayName}</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">
-                Activities & Gatherings in {norm.displayName}
-              </h2>
               <p className="text-slate-600 text-xs sm:text-sm max-w-xl">
-                Discover spontaneous meetups, fitness runs, workshops, and gatherings hosted by local communities in {norm.displayName}.
+                Meetups, runs, workshops and gatherings hosted by local communities in {norm.displayName}.
               </p>
             </div>
 
