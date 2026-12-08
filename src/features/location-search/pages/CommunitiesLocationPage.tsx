@@ -2,16 +2,16 @@ import React from "react";
 import { Link, useParams } from "react-router-dom";
 import InfiniteScroll from "react-infinite-scroll-component";
 import PageHeader from "../../../components/common/PageHeader";
-import NearbyFlock from "../../../modules/listing/components/home/NearbyFlock";
+import NearbyCommunity from "../../../modules/listing/components/home/NearbyCommunity";
 import HomeLoader, { CardSkeleton } from "../../../components/common/HomeLoader";
 import ErrorState from "../../../components/common/ErrorState";
 import EmptyState from "../../../components/common/EmptyState";
 import SEOHead from "../../../components/common/SEOHead";
-import { useLocationFlocks } from "../hooks/useLocationSearchQuery";
+import { useLocationCommunities } from "../hooks/useLocationSearchQuery";
 import { normalizeLocationSlug } from "../utils/locationNormalizer";
 import { encodeId } from "../../../utils/idEncoder";
 
-const FlocksLocationPage: React.FC = () => {
+const CommunitiesLocationPage: React.FC = () => {
   const { location: rawLocation } = useParams<{ location: string }>();
   const norm = normalizeLocationSlug(rawLocation);
 
@@ -23,21 +23,21 @@ const FlocksLocationPage: React.FC = () => {
     fetchNextPage,
     hasNextPage,
     refetch,
-  } = useLocationFlocks(norm.query, 10);
+  } = useLocationCommunities(norm.query, 10);
 
-  const flockList = data?.pages.flatMap((page) => page.items) || [];
+  const communityList = data?.pages.flatMap((page) => page.items) || [];
   const isFallback = data?.pages.some((page) => page.isFallback) ?? false;
 
   // SEO metadata calculation
   const seoTitle = isFallback
-    ? `Community Flocks & Groups | FlocknGo`
-    : `Community Flocks & Groups in ${norm.displayName} | FlocknGo`;
+    ? `Communities & Groups | FlocknGo`
+    : `Communities & Groups in ${norm.displayName} | FlocknGo`;
 
   const seoDescription = isFallback
-    ? `Discover popular community flocks and social groups on FlocknGo. Connect with like-minded people across India.`
-    : `Join local community flocks, social groups, and meetup clubs in ${norm.displayName}. Connect with like-minded people on FlocknGo.`;
+    ? `Discover popular community communities and social groups on FlocknGo. Connect with like-minded people across India.`
+    : `Join local community communities, social groups, and meetup clubs in ${norm.displayName}. Connect with like-minded people on FlocknGo.`;
 
-  const canonicalPath = `/flocks/location/${norm.canonicalSlug}`;
+  const canonicalPath = `/communities/location/${norm.canonicalSlug}`;
   const robotsSetting = isFallback ? "noindex, follow" : "index, follow, max-image-preview:large";
 
   // Invalid location format check
@@ -46,9 +46,9 @@ const FlocksLocationPage: React.FC = () => {
       <main className="flex min-h-screen flex-col gap-10 px-4 py-10 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         <PageHeader title="Discover Communities" />
         <div className="flex flex-col items-center justify-center py-16">
-          <EmptyState message="Please specify a valid city or location name to view community flocks." />
+          <EmptyState message="Please specify a valid city or location name to view community communities." />
           <Link
-            to="/flocks"
+            to="/communities"
             className="from-btn02 to-btn01 mt-6 rounded-full bg-linear-to-tr px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:scale-105 active:scale-95"
           >
             Explore All Communities
@@ -59,12 +59,12 @@ const FlocksLocationPage: React.FC = () => {
   }
 
   // Error state
-  if (error && flockList.length === 0) {
+  if (error && communityList.length === 0) {
     return (
       <div className="flex min-h-screen items-center justify-center px-4 py-10 sm:px-6 md:px-8">
         <ErrorState
           title="Unable to load Communities"
-          message={error.message || "Failed to retrieve flocks for this location."}
+          message={error.message || "Failed to retrieve communities for this location."}
           onRetry={() => refetch()}
         />
       </div>
@@ -81,15 +81,15 @@ const FlocksLocationPage: React.FC = () => {
         robots={robotsSetting}
         schemaType="ItemList"
         schemaData={{
-          items: flockList.map((f) => ({
-            name: f.name || f.flock_name || "Community Flock",
-            url: `https://events.flockngo.com/flocks/${encodeId(f.id)}/detail`,
+          items: communityList.map((f) => ({
+            name: f.name || f.flock_name || "Community",
+            url: `https://events.flockngo.com/communities/${encodeId(f.id)}/detail`,
           })),
         }}
       />
 
       <h1 className="sr-only">
-        {isFallback ? `Community Flocks and Groups` : `Community Flocks in ${norm.displayName}`}
+        {isFallback ? `Communities and Groups` : `Communities in ${norm.displayName}`}
       </h1>
 
       <section className="space-y-6">
@@ -108,7 +108,7 @@ const FlocksLocationPage: React.FC = () => {
                 <span className="text-xs font-semibold text-slate-500">📍 {norm.displayName}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">
-                Community Flocks in {norm.displayName}
+                Communities in {norm.displayName}
               </h2>
               <p className="text-slate-600 text-xs sm:text-sm max-w-xl">
                 Join active passion circles, hobby groups, and sports clubs meeting regularly across {norm.displayName}.
@@ -124,7 +124,7 @@ const FlocksLocationPage: React.FC = () => {
                 ⚡ Activities
               </Link>
               <span className="bg-white text-slate-800 shadow-xs font-bold text-xs sm:text-sm px-4 py-2 rounded-xl">
-                👥 Flocks ({flockList.length})
+                👥 Communities ({communityList.length})
               </span>
             </div>
           </div>
@@ -145,15 +145,15 @@ const FlocksLocationPage: React.FC = () => {
         )}
 
         {/* Loading Skeleton */}
-        {isLoading && flockList.length === 0 ? (
-          <HomeLoader type="all-flocks" />
-        ) : flockList.length === 0 ? (
+        {isLoading && communityList.length === 0 ? (
+          <HomeLoader type="all-communities" />
+        ) : communityList.length === 0 ? (
           <div className="py-12">
             <EmptyState message={`No communities currently available for ${norm.displayName}.`} />
           </div>
         ) : (
           <InfiniteScroll
-            dataLength={flockList.length}
+            dataLength={communityList.length}
             next={fetchNextPage}
             hasMore={Boolean(hasNextPage)}
             scrollThreshold={0.8}
@@ -171,9 +171,9 @@ const FlocksLocationPage: React.FC = () => {
             }
           >
             <div className="grid grid-cols-2 gap-2.5 gap-y-8 sm:grid-cols-2 sm:gap-4 sm:gap-y-12 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-              {flockList.map((flock) => (
-                <Link key={flock.id} to={`/flocks/${encodeId(flock.id)}/detail`} className="block h-full">
-                  <NearbyFlock flock={flock} />
+              {communityList.map((community) => (
+                <Link key={community.id} to={`/communities/${encodeId(community.id)}/detail`} className="block h-full">
+                  <NearbyCommunity community={community} />
                 </Link>
               ))}
               {isFetchingNextPage &&
@@ -188,4 +188,4 @@ const FlocksLocationPage: React.FC = () => {
   );
 };
 
-export default FlocksLocationPage;
+export default CommunitiesLocationPage;

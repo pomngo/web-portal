@@ -29,7 +29,7 @@ const LocationPermissionPopup = ({ isOpen, onClose, onAllow }: LocationPermissio
           </Dialog.Title>
 
           <Dialog.Description className="mb-6 text-xs sm:text-sm leading-relaxed text-slate-500 max-w-xs mx-auto">
-            FlocknGo needs your location permission to discover and connect you with local community groups, flocks, and activities happening near you.
+            FlocknGo needs your location permission to discover and connect you with local community groups, communities, and activities happening near you.
           </Dialog.Description>
 
           {/* Buttons */}

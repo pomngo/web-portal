@@ -5,8 +5,8 @@ import { ENDPOINTS } from "../../../../services/api/endpoints";
 import { handleExternalRedirect } from "../../../../constants/urls";
 import { getMemberCount, getLocation, getItemName } from "../../../../utils/dataHelper";
 
-type NearbyFlockProps = {
-  flock: {
+type NearbyCommunityProps = {
+  community: {
     id: number;
     name?: string;
     location: string;
@@ -18,15 +18,15 @@ type NearbyFlockProps = {
   };
 };
 
-const NearbyFlock = ({ flock }: NearbyFlockProps) => {
-  const imageUrl = flock.cover_image_s3key
-    ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(flock?.cover_image_s3key)
-    : images.default_flock_banner;
+const NearbyCommunity = ({ community }: NearbyCommunityProps) => {
+  const imageUrl = community.cover_image_s3key
+    ? ENDPOINTS.BASE_URL.BASE_IMAGE_URL(community?.cover_image_s3key)
+    : images.default_community_banner;
 
-  const flockName = getItemName(flock, "Community Flock");
-  const location = getLocation(flock, "Pune");
-  const members = getMemberCount(flock);
-  const description = (flock?.description || flock?.about || "").trim();
+  const communityName = getItemName(community, "Community");
+  const location = getLocation(community, "Pune");
+  const members = getMemberCount(community);
+  const description = (community?.description || community?.about || "").trim();
 
   return (
     <div className="group flex h-[270px] sm:h-[355px] w-full cursor-pointer flex-col justify-between rounded-2xl bg-white p-2.5 sm:p-3 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 active:scale-98 border border-slate-100/90">
@@ -34,12 +34,12 @@ const NearbyFlock = ({ flock }: NearbyFlockProps) => {
       <div className="relative h-28 sm:h-44 w-full shrink-0 overflow-hidden rounded-xl sm:rounded-2xl bg-slate-100">
         <img
           src={imageUrl}
-          alt={flockName}
+          alt={communityName}
           loading="lazy"
           decoding="async"
           onError={(e) => {
             e.currentTarget.onerror = null;
-            (e.target as HTMLImageElement).src = images.default_flock_banner;
+            (e.target as HTMLImageElement).src = images.default_community_banner;
           }}
           className="h-full w-full object-cover rounded-xl sm:rounded-2xl transition-transform duration-500 group-hover:scale-105"
         />
@@ -60,9 +60,9 @@ const NearbyFlock = ({ flock }: NearbyFlockProps) => {
           <div className="flex items-center gap-1.5 h-4.5 sm:h-5 mt-0.5">
             <h2
               className="line-clamp-1 text-xs sm:text-[14px] font-bold text-slate-800 transition-colors group-hover:text-btn01 leading-snug"
-              title={flockName}
+              title={communityName}
             >
-              {flockName}
+              {communityName}
             </h2>
           </div>
 
@@ -89,7 +89,7 @@ const NearbyFlock = ({ flock }: NearbyFlockProps) => {
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
-          handleExternalRedirect(flock?.dynamic_url || flock?.invite_link);
+          handleExternalRedirect(community?.dynamic_url || community?.invite_link);
         }}
         className="from-btn02 to-btn01 text-white font-semibold text-[11px] sm:text-xs h-7 sm:h-8 shrink-0 mt-1 w-full flex items-center justify-center cursor-pointer rounded-lg sm:rounded-xl bg-linear-to-tr to-75% px-2 transition-all duration-300 hover:scale-[1.02] active:scale-95 shadow-xs"
       >
@@ -99,4 +99,4 @@ const NearbyFlock = ({ flock }: NearbyFlockProps) => {
   );
 };
 
-export default memo(NearbyFlock);
+export default memo(NearbyCommunity);

@@ -2,18 +2,18 @@ import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import ListingScreen from "../components/ListingScreen";
 import HomeLoader from "../../../components/common/HomeLoader";
-import FlockDetailsLoader from "../../../components/common/FlockDetailsLoader";
+import CommunityDetailsLoader from "../../../components/common/CommunityDetailsLoader";
 import ActivityDetailsLoader from "../../../components/common/ActivityDetailsLoader";
 
 const Home = lazy(() => import("../pages/home/Home"));
-const Flocks = lazy(() => import("../pages/flocks/Flocks"));
+const Communities = lazy(() => import("../pages/communities/Communities"));
 const Activities = lazy(() => import("../pages/activities/Activities"));
-const AllFlocks = lazy(() => import("../pages/flocks/AllFlocks"));
+const AllCommunities = lazy(() => import("../pages/communities/AllCommunities"));
 const AllActivities = lazy(() => import("../pages/activities/AllActivities"));
-const FlocksDetails = lazy(() => import("../pages/flocks/FlocksDetails"));
+const CommunitiesDetails = lazy(() => import("../pages/communities/CommunitiesDetails"));
 const ActivitiesDetails = lazy(() => import("../pages/activities/ActivitiesDetails"));
 const NotFound = lazy(() => import("../pages/NotFound"));
-const FlocksLocationPage = lazy(() => import("../../../features/location-search/pages/FlocksLocationPage"));
+const CommunitiesLocationPage = lazy(() => import("../../../features/location-search/pages/CommunitiesLocationPage"));
 const ActivitiesLocationPage = lazy(() => import("../../../features/location-search/pages/ActivitiesLocationPage"));
 
 const ExternalRedirect = ({ url }: { url: string }) => {
@@ -36,10 +36,10 @@ const ListingRoute = () => {
           }
         />
         <Route
-          path="flocks"
+          path="communities"
           element={
-            <Suspense fallback={<HomeLoader type="flocks" />}>
-              <Flocks />
+            <Suspense fallback={<HomeLoader type="communities" />}>
+              <Communities />
             </Suspense>
           }
         />
@@ -52,14 +52,14 @@ const ListingRoute = () => {
           }
         />
         <Route
-          path="flocks/location/:location"
+          path="communities/location/:location"
           element={
-            <Suspense fallback={<HomeLoader type="all-flocks" />}>
-              <FlocksLocationPage />
+            <Suspense fallback={<HomeLoader type="all-communities" />}>
+              <CommunitiesLocationPage />
             </Suspense>
           }
         />
-        <Route path="flocks/location" element={<Navigate to="/flocks" replace />} />
+        <Route path="communities/location" element={<Navigate to="/communities" replace />} />
         <Route
           path="activities/location/:location"
           element={
@@ -70,10 +70,10 @@ const ListingRoute = () => {
         />
         <Route path="activities/location" element={<Navigate to="/activities" replace />} />
         <Route
-          path="flocks/:search_by"
+          path="communities/:search_by"
           element={
-            <Suspense fallback={<HomeLoader type="all-flocks" />}>
-              <AllFlocks />
+            <Suspense fallback={<HomeLoader type="all-communities" />}>
+              <AllCommunities />
             </Suspense>
           }
         />
@@ -109,15 +109,15 @@ const ListingRoute = () => {
         />
       </Route>
       <Route
-        path="/flocks/:id/detail"
+        path="/communities/:id/detail"
         element={
-          <Suspense fallback={<FlockDetailsLoader />}>
-            <FlocksDetails />
+          <Suspense fallback={<CommunityDetailsLoader />}>
+            <CommunitiesDetails />
           </Suspense>
         }
       />
       <Route
-        path="/flocks/:id/activities/:id/detail"
+        path="/communities/:id/activities/:id/detail"
         element={
           <Suspense fallback={<ActivityDetailsLoader />}>
             <ActivitiesDetails />

@@ -1,7 +1,7 @@
 import Skeleton from "@mui/material/Skeleton";
 
 type HomeLoaderProps = {
-  type?: "home" | "flocks" | "activities" | "all-flocks" | "all-activities";
+  type?: "home" | "communities" | "activities" | "all-communities" | "all-activities";
 };
 
 export const CardSkeleton = () => (
@@ -24,7 +24,7 @@ export const CardSkeleton = () => (
   </div>
 );
 
-const BentoFlockCardSkeleton = ({ index }: { index: number }) => {
+const BentoCommunityCardSkeleton = ({ index }: { index: number }) => {
   const cardClasses = {
     1: "col-span-1 sm:col-span-2 lg:col-span-4 lg:row-span-2 h-[270px] sm:h-[355px] lg:h-[370px]",
     2: "col-span-1 lg:col-span-3 h-[270px] sm:h-[355px] lg:h-[170px]",
@@ -85,26 +85,26 @@ export const ResponsiveCardListSkeleton = () => (
   </>
 );
 
-export const ResponsiveBentoFlockListSkeleton = () => (
+export const ResponsiveBentoCommunityListSkeleton = () => (
   <>
     <div className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:hidden">
       {Array.from({ length: 5 }).map((_, index) => (
         <div key={index} className="h-[270px] sm:h-[355px] w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
-          <BentoFlockCardSkeleton index={index} />
+          <BentoCommunityCardSkeleton index={index} />
         </div>
       ))}
     </div>
 
     <div className="hidden auto-rows-auto grid-cols-1 gap-4 lg:grid lg:grid-cols-12">
       {Array.from({ length: 5 }).map((_, index) => (
-        <BentoFlockCardSkeleton key={index} index={index} />
+        <BentoCommunityCardSkeleton key={index} index={index} />
       ))}
     </div>
   </>
 );
 
 const HomeLoader = ({ type = "home" }: HomeLoaderProps) => {
-  if (type === "all-activities" || type === "all-flocks") {
+  if (type === "all-activities" || type === "all-communities") {
     return (
       <section className="w-full">
         <div className="mb-6 flex items-center justify-between">
@@ -121,7 +121,7 @@ const HomeLoader = ({ type = "home" }: HomeLoaderProps) => {
     );
   }
 
-  if (type === "flocks") {
+  if (type === "communities") {
     return (
       <div className="flex w-full flex-col gap-16">
         <section>
@@ -134,7 +134,7 @@ const HomeLoader = ({ type = "home" }: HomeLoaderProps) => {
 
         <section>
           <SectionHeaderSkeleton hasSubtitle={false} />
-          <ResponsiveBentoFlockListSkeleton />
+          <ResponsiveBentoCommunityListSkeleton />
         </section>
       </div>
     );
@@ -171,7 +171,7 @@ const HomeLoader = ({ type = "home" }: HomeLoaderProps) => {
 
       <section>
         <SectionHeaderSkeleton hasSubtitle={false} />
-        <ResponsiveBentoFlockListSkeleton />
+        <ResponsiveBentoCommunityListSkeleton />
       </section>
 
       <section>

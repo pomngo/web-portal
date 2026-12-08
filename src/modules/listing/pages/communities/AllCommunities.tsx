@@ -1,47 +1,47 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import PageHeader from "../../../../components/common/PageHeader";
-import NearbyFlock from "../../components/home/NearbyFlock";
+import NearbyCommunity from "../../components/home/NearbyCommunity";
 import InfiniteScroll from "react-infinite-scroll-component";
 import ErrorState from "../../../../components/common/ErrorState";
 import HomeLoader, { CardSkeleton } from "../../../../components/common/HomeLoader";
 import SEOHead from "../../../../components/common/SEOHead";
-import { useInfiniteFlocks } from "../../../../hooks/useFlocksQuery";
+import { useInfiniteCommunities } from "../../../../hooks/useCommunitiesQuery";
 import { useSyncFilters } from "../../../../utils/filter";
 import { encodeId } from "../../../../utils/idEncoder";
 import { handleExternalRedirect } from "../../../../constants/urls";
 
-const getFlockSlugMeta = (slug?: string) => {
+const getCommunitieslugMeta = (slug?: string) => {
   const s = (slug || "").toLowerCase();
-  if (s === "community-flocks" || s === "community") {
+  if (s === "all-communities" || s === "community") {
     return {
       title: "Local Community Activities & Social Groups Near Me | FlocknGo",
-      description: "Join local community activities, meetup groups, and social flocks near you. Connect with like-minded local communities on FlocknGo.",
+      description: "Join local community activities, meetup groups, and social communities near you. Connect with like-minded local communities on FlocknGo.",
       h1: "Local Community Activities & Social Groups Near Me",
     };
   }
-  if (s === "nearby-flocks" || s === "nearby") {
+  if (s === "nearby-communities" || s === "nearby") {
     return {
-      title: "Group Activities Near Me | Community Groups & Flocks | FlocknGo",
-      description: "Discover group activities near me and connect with nearby community flocks. Find social activities and interest groups in your city.",
-      h1: "Group Activities & Community Flocks Near Me",
+      title: "Group Activities Near Me | Community Groups & Communities | FlocknGo",
+      description: "Discover group activities near me and connect with nearby community communities. Find social activities and interest groups in your city.",
+      h1: "Group Activities & Communities Near Me",
     };
   }
   const formatted = slug
     ? slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(" ")
-    : "Community Flocks";
+    : "Communities";
   return {
-    title: `${formatted} - Community Flocks & Group Activities | FlocknGo`,
-    description: `Discover ${formatted} community flocks and group activities near you. Join interest clubs and social groups on FlocknGo.`,
-    h1: `${formatted} - Community Flocks & Group Activities`,
+    title: `${formatted} - Communities & Group Activities | FlocknGo`,
+    description: `Discover ${formatted} community communities and group activities near you. Join interest clubs and social groups on FlocknGo.`,
+    h1: `${formatted} - Communities & Group Activities`,
   };
 };
 
-const AllFlocks = () => {
+const AllCommunities = () => {
   useSyncFilters();
   const { search_by } = useParams();
-  const slugMeta = getFlockSlugMeta(search_by);
+  const slugMeta = getCommunitieslugMeta(search_by);
   const [searchParams] = useSearchParams();
-  const flockQueryString = (() => {
+  const communityQueryString = (() => {
     const params = new URLSearchParams();
     const loc = searchParams.get("location");
     const interest = searchParams.get("interest");
@@ -60,20 +60,20 @@ const AllFlocks = () => {
     fetchNextPage,
     hasNextPage,
     refetch,
-  } = useInfiniteFlocks(flockQueryString, 10);
+  } = useInfiniteCommunities(communityQueryString, 10);
 
-  const flockList = data?.pages.flatMap((page) => page.items) || [];
+  const communityList = data?.pages.flatMap((page) => page.items) || [];
 
-  const filteredFlockList = flockList;
+  const filteredCommunityList = communityList;
 
   const handleRetry = () => {
     refetch();
   };
 
-  if (error && flockList.length === 0) {
+  if (error && communityList.length === 0) {
     return (
       <div className="flex min-h-screen items-center justify-center px-16 py-10">
-        <ErrorState title="Unable to load Flocks" message={error.message} onRetry={handleRetry} />
+        <ErrorState title="Unable to load Communities" message={error.message} onRetry={handleRetry} />
       </div>
     );
   }
@@ -83,11 +83,11 @@ const AllFlocks = () => {
       <SEOHead
         title={slugMeta.title}
         description={slugMeta.description}
-        canonicalPath={`/flocks/${search_by || "community-flocks"}`}
+        canonicalPath={`/communities/${search_by || "all-communities"}`}
         domain="events"
       />
       <h1 className="sr-only">{slugMeta.h1}</h1>
-      {/* Nearby Flocks */}
+      {/* Nearby Communities */}
       <section className="">
         <PageHeader slug={search_by} />
 
@@ -100,7 +100,7 @@ const AllFlocks = () => {
               <span className="text-slate-500 font-semibold normal-case">Zero platform fees for community gatherings</span>
             </div>
             <h2 className="text-slate-800 text-sm sm:text-base font-bold mt-0.5">
-              Love running, board games, or tech? Start your own Flock
+              Love running, board games, or tech? Start your own Community
             </h2>
             <p className="text-slate-500 text-xs sm:text-sm mt-0.5 max-w-xl">
               Host recurring meetups, manage member RSVPs, and cultivate your local passion circle.
@@ -110,15 +110,15 @@ const AllFlocks = () => {
             onClick={() => handleExternalRedirect()}
             className="from-btn02 to-btn01 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl bg-linear-to-tr shadow-xs hover:scale-105 active:scale-95 transition-all duration-300 shrink-0 cursor-pointer"
           >
-            Start a Flock →
+            Start a Community →
           </button>
         </div>
 
-        {loading && flockList.length === 0 ? (
-          <HomeLoader type="all-flocks" />
+        {loading && communityList.length === 0 ? (
+          <HomeLoader type="all-communities" />
         ) : (
           <InfiniteScroll
-            dataLength={filteredFlockList.length}
+            dataLength={filteredCommunityList.length}
             next={fetchNextPage}
             hasMore={Boolean(hasNextPage)}
             scrollThreshold={0.8}
@@ -128,13 +128,13 @@ const AllFlocks = () => {
               </div>
             }
             endMessage={
-              <p className="text-secondary my-6 py-4 text-center text-sm font-medium">No more flocks are there.</p>
+              <p className="text-secondary my-6 py-4 text-center text-sm font-medium">No more communities are there.</p>
             }
           >
             <div className="grid grid-cols-2 gap-2.5 gap-y-8 sm:gap-4 sm:gap-y-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-              {filteredFlockList.map((flock) => (
-                <Link key={flock.id} to={`/flocks/${encodeId(flock.id)}/detail`} className="block h-full">
-                  <NearbyFlock flock={flock} />
+              {filteredCommunityList.map((community) => (
+                <Link key={community.id} to={`/communities/${encodeId(community.id)}/detail`} className="block h-full">
+                  <NearbyCommunity community={community} />
                 </Link>
               ))}
               {isFetchingNextPage &&
@@ -149,4 +149,4 @@ const AllFlocks = () => {
   );
 };
 
-export default AllFlocks;
+export default AllCommunities;
