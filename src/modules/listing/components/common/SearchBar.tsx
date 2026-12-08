@@ -150,7 +150,7 @@ const SearchBar = () => {
       {/* Location */}
       <div
         onClick={handleLocationClick}
-        className="flex cursor-pointer gap-2 px-4 py-1.5 transition-all duration-300 hover:scale-105 items-center flex-1 min-w-0"
+        className="flex cursor-pointer gap-2 px-4 py-1.5 transition-all duration-300 items-center flex-1 min-w-0"
       >
         <LocationIcon className="text-btn01 h-5 w-5 flex-shrink-0" />
         <div className="flex flex-col flex-1 min-w-0">
@@ -215,7 +215,7 @@ const SearchBar = () => {
         onClick={(e) => {
           setInterestAnchorEl(e.currentTarget);
         }}
-        className="flex cursor-pointer gap-2 border-l border-slate-200/80 pl-4 sm:pl-5 px-4 py-1.5 transition-all duration-300 hover:scale-105 items-center flex-1 min-w-0"
+        className="flex cursor-pointer gap-2 border-l border-slate-200/80 pl-4 sm:pl-5 px-4 py-1.5 transition-all duration-300 items-center flex-1 min-w-0"
       >
         <HeartIcon className="text-btn01 h-5 w-5 flex-shrink-0" />
         <div className="flex flex-col flex-1 min-w-0">
@@ -265,7 +265,7 @@ const SearchBar = () => {
       {/* Search Button */}
       <button
         onClick={handleSearch}
-        className="from-btn02 to-btn01 text-white flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-linear-to-tr to-75% p-3 shadow-md transition-all duration-200 active:scale-95 cursor-pointer hover:scale-105 flex-shrink-0"
+        className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full p-3 shadow-md transition-all duration-200 cursor-pointer flex-shrink-0"
         aria-label="Search"
       >
         <SearchIcon className="text-white h-5 w-5 flex-shrink-0" />
@@ -281,7 +281,7 @@ const SearchBar = () => {
       <div className="sm:hidden w-full">
         <div
           onClick={() => setIsMobileSearchOpen(true)}
-          className="from-btn01/10 to-btn02/10 bg-linear-to-r p-0.5 rounded-full shadow-md cursor-pointer hover:shadow-lg transition-all duration-300 active:scale-[0.98]"
+          className="from-btn01/10 to-btn02/10 bg-linear-to-r p-0.5 rounded-full shadow-md cursor-pointer hover:shadow-lg transition-all duration-300"
         >
           <div className="bg-primary flex items-center justify-between rounded-full px-4 py-2.5 gap-3">
             <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -307,7 +307,7 @@ const SearchBar = () => {
                 </span>
               </div>
             </div>
-            <div className="from-btn02 to-btn01 text-white flex h-8 w-8 items-center justify-center rounded-full bg-linear-to-tr shadow-xs flex-shrink-0">
+            <div className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white flex h-8 w-8 items-center justify-center rounded-full shadow-xs flex-shrink-0">
               <SearchIcon className="text-white h-4 w-4" />
             </div>
           </div>
@@ -315,7 +315,7 @@ const SearchBar = () => {
       </div>
 
       {/* Desktop/Tablet Expanded Search Bar (>= sm) */}
-      <div className="hidden sm:flex from-btn01/10 to-btn02/10 w-full items-center justify-center rounded-full bg-linear-to-r p-0.5 shadow-md md:w-fit flex-1 max-w-4xl">
+      <div className="hidden sm:flex from-btn01/10 to-btn02/10 bg-linear-to-r w-full items-center justify-center rounded-full p-0.5 shadow-md md:w-fit flex-1 max-w-4xl">
         {searchBarContent}
       </div>
 
@@ -346,7 +346,7 @@ const SearchBar = () => {
             <div className="flex-1 overflow-y-auto py-4 space-y-5 pr-1">
               {/* Location Input Section */}
               <div className="space-y-2">
-                <label className="text-primary-dark text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-primary-dark text-xs font-bold flex items-center gap-1.5">
                   <LocationIcon className="text-btn01 h-4 w-4" />
                   <span>Location</span>
                 </label>
@@ -381,7 +381,7 @@ const SearchBar = () => {
                   type="button"
                   onClick={openPermissionPopup}
                   disabled={locLoading}
-                  className="w-full flex items-center justify-between p-2.5 bg-orange-50/80 border border-orange-200/60 rounded-xl text-left active:scale-[0.99] transition-all cursor-pointer"
+                  className="w-full flex items-center justify-between p-2.5 bg-orange-50/80 border border-orange-200/60 rounded-xl text-left transition-all cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <LocationIcon className="text-btn01 h-4.5 w-4.5" />
@@ -390,7 +390,7 @@ const SearchBar = () => {
                       <p className="text-[10px] text-secondary/60">GPS automatic location detection</p>
                     </div>
                   </div>
-                  <span className="text-btn01 text-xs font-bold">Detect →</span>
+                  <span className="text-btn01 text-xs font-bold">Detect</span>
                 </button>
 
                 {/* Popular Cities Quick Select Chips */}
@@ -406,7 +406,7 @@ const SearchBar = () => {
                           key={city}
                           type="button"
                           onClick={() => setLocInput(city)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
+                          className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                             isSelected
                               ? "bg-btn01 text-white shadow-xs"
                               : "bg-slate-100 text-secondary hover:bg-slate-200"
@@ -422,7 +422,7 @@ const SearchBar = () => {
 
               {/* Interest Input Section */}
               <div className="space-y-2 pt-2 border-t border-slate-100">
-                <label className="text-primary-dark text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-primary-dark text-xs font-bold flex items-center gap-1.5">
                   <HeartIcon className="text-btn01 h-4 w-4" />
                   <span>Interest</span>
                 </label>
@@ -469,7 +469,7 @@ const SearchBar = () => {
                           key={category.value}
                           type="button"
                           onClick={() => setInterestInput(category.label)}
-                          className={`flex items-center gap-2 p-2 rounded-xl text-left transition-all cursor-pointer active:scale-95 border ${
+                          className={`flex items-center gap-2 p-2 rounded-xl text-left transition-all cursor-pointer border ${
                             isSelected
                               ? "bg-orange-50 border-btn01 text-btn01 font-bold shadow-xs"
                               : "bg-slate-50 border-slate-100 text-secondary hover:bg-slate-100"
@@ -497,7 +497,7 @@ const SearchBar = () => {
                     setInterestInput("");
                     localStorage.removeItem("user_location");
                   }}
-                  className="px-4 py-3 rounded-xl border border-slate-200 text-secondary font-semibold text-xs hover:bg-slate-50 active:scale-95 transition-all"
+                  className="px-4 py-3 rounded-xl border border-slate-200 text-secondary font-semibold text-xs hover:bg-slate-50 transition-all"
                 >
                   Reset
                 </button>
@@ -508,7 +508,7 @@ const SearchBar = () => {
                   handleSearch();
                   setIsMobileSearchOpen(false);
                 }}
-                className="flex-1 from-btn02 to-btn01 text-white font-bold text-sm py-3 px-4 rounded-xl bg-linear-to-tr shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="from-btn02 to-btn01 bg-linear-to-tr to-75% flex-1 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <SearchIcon className="text-white h-4 w-4" />
                 <span>Search Now</span>
@@ -552,7 +552,7 @@ const SearchBar = () => {
           <button
             onClick={openPermissionPopup}
             disabled={locLoading}
-            className="hover:bg-slate-50 flex w-full cursor-pointer items-center gap-3.5 rounded-xl px-3.5 py-3 text-left transition-all duration-200 hover:scale-[1.01] active:scale-98 border-b border-slate-100"
+            className="hover:bg-slate-50 flex w-full cursor-pointer items-center gap-3.5 rounded-xl px-3.5 py-3 text-left transition-all duration-200 border-b border-slate-100"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-50 text-xl shadow-xs">
               {locLoading ? (
@@ -571,7 +571,7 @@ const SearchBar = () => {
             </div>
           </button>
 
-          <p className="text-secondary/60 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider">
+          <p className="text-secondary/60 px-3 py-2 text-[10px] font-semibold">
             Popular Locations
           </p>
 
@@ -596,7 +596,7 @@ const SearchBar = () => {
                   setLocInput(city);
                   setLocationAnchorEl(null);
                 }}
-                className="hover:bg-slate-50 flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-2 text-left text-xs font-semibold text-primary-dark transition-all duration-200 active:scale-98"
+                className="hover:bg-slate-50 flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-2 text-left text-xs font-semibold text-primary-dark transition-all duration-200"
               >
                 {city}
               </button>
@@ -636,7 +636,7 @@ const SearchBar = () => {
         disableEnforceFocus={true}
       >
         <div className="scrollbar-hide overflow-y-auto p-2">
-          <p className="text-secondary/60 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider">
+          <p className="text-secondary/60 px-3 py-1.5 text-[10px] font-semibold">
             Select or Search Interest
           </p>
           {(() => {
@@ -664,7 +664,7 @@ const SearchBar = () => {
                   setInterestInput(category.label);
                   setInterestAnchorEl(null);
                 }}
-                className="hover:bg-slate-50 flex w-full cursor-pointer items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-left transition-all duration-200 hover:scale-[1.01] active:scale-98"
+                className="hover:bg-slate-50 flex w-full cursor-pointer items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-left transition-all duration-200"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 shadow-xs flex-shrink-0">
                   <HeartIcon className="text-btn01 h-4 w-4" />

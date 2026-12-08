@@ -58,7 +58,7 @@ const InterestDropdown = ({ selectedFilter, setSelectedFilter }: InterestDropdow
       <div className="relative">
         <button
           onClick={handleClick}
-          className={`flex items-center gap-3.5 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 shadow-sm border outline-hidden cursor-pointer backdrop-blur-md hover:scale-[1.03] active:scale-[0.98] ${
+          className={`flex items-center gap-3.5 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 shadow-sm border outline-hidden cursor-pointer backdrop-blur-md ${
             selectedFilter
               ? "bg-primary-dark text-white border-primary-dark/30 shadow-md"
               : "bg-white/80 text-secondary border-slate-200/60 hover:bg-slate-50/90"
@@ -69,9 +69,7 @@ const InterestDropdown = ({ selectedFilter, setSelectedFilter }: InterestDropdow
               <span className={`flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-xs`}>
                 {selectedCategory ? (
                   <selectedCategory.icon size={14} className="text-white" />
-                ) : (
-                  "✨"
-                )}
+                ) : null}
               </span>
               <span className="tracking-wide">{selectedCategory ? selectedCategory.label : selectedFilter}</span>
               <span
@@ -84,9 +82,6 @@ const InterestDropdown = ({ selectedFilter, setSelectedFilter }: InterestDropdow
             </>
           ) : (
             <>
-              <span className="text-secondary/50 flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-xs">
-                ✨
-              </span>
               <span className="tracking-wide text-primary-dark">All Interests</span>
               <ChevronDown
                 size={16}
@@ -127,7 +122,7 @@ const InterestDropdown = ({ selectedFilter, setSelectedFilter }: InterestDropdow
         >
           <div>
             <div className="mb-2 flex items-center justify-between px-2.5 py-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-bold text-slate-400">
                 Filter by Category
               </span>
               {selectedFilter && (
@@ -148,14 +143,14 @@ const InterestDropdown = ({ selectedFilter, setSelectedFilter }: InterestDropdow
                   <button
                     key={category.value}
                     onClick={() => handleSelect(category.label)}
-                    className={`flex items-center gap-3.5 rounded-2xl p-2.5 text-left border transition-all duration-200 cursor-pointer group hover:scale-[1.01] active:scale-98 ${
+                    className={`flex items-center gap-3.5 rounded-2xl p-2.5 text-left border transition-all duration-200 cursor-pointer group ${
                       isSelected
                         ? "bg-slate-50 border-slate-200/80 shadow-xs"
                         : "bg-transparent border-transparent hover:bg-slate-50/50 hover:border-slate-100"
                     }`}
                   >
                     <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border shadow-xs transition-transform duration-300 group-hover:scale-105 ${category.color} ${
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border shadow-xs transition-transform duration-300 ${category.color} ${
                         isSelected ? "scale-105" : ""
                       }`}
                     >

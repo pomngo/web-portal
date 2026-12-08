@@ -45,7 +45,7 @@ const JoinPromptPopup = ({ isOpen, onClose, message, onJoin, redirectUrl }: Join
                 }
                 onClose();
               }}
-              className="from-btn01 to-btn02 w-full cursor-pointer rounded-xl bg-linear-to-tl to-75% py-3 sm:py-3.5 font-semibold text-white shadow-md shadow-orange-500/10 transition-all duration-300 hover:scale-[1.01] active:scale-95 text-xs sm:text-sm"
+              className="from-btn02 to-btn01 bg-linear-to-tr to-75% w-full cursor-pointer rounded-xl py-3 sm:py-3.5 font-semibold text-white shadow-md transition-all duration-300 text-xs sm:text-sm"
             >
               Join Now
             </button>

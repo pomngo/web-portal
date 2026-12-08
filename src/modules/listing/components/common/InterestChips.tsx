@@ -2,7 +2,7 @@ import { useRef, memo } from "react";
 
 // List of categories matching the keys in keywordMap
 const CATEGORIES = [
-  { value: "", label: "All Interests", icon: "✨" },
+  { value: "", label: "All Interests", icon: "" },
   { value: "adventure", label: "Adventure", icon: "🚵" },
   { value: "social", label: "Social", icon: "🎉" },
   { value: "creative", label: "Creative", icon: "🎨" },
@@ -35,8 +35,8 @@ const InterestChips = ({ selectedFilter, setSelectedFilter }: InterestChipsProps
 
   return (
     <div className="mt-8 flex w-full flex-col px-1">
-      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3 ml-2">
-        Filter by Interest
+      <span className="text-sm font-medium text-slate-500 mb-3 ml-1">
+        Filter by interest
       </span>
       {/* Horizontal Scrollable Container */}
       <div
@@ -52,13 +52,13 @@ const InterestChips = ({ selectedFilter, setSelectedFilter }: InterestChipsProps
             <button
               key={category.label}
               onClick={() => handleSelect(category.label)}
-              className={`flex snap-center items-center gap-2 rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold tracking-wide border transition-all duration-300 outline-hidden cursor-pointer select-none whitespace-nowrap active:scale-95 ${
+              className={`flex snap-center items-center gap-2 rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-medium border transition-all duration-300 outline-hidden cursor-pointer select-none whitespace-nowrap ${
                 isSelected
-                  ? "bg-btn01 text-white border-btn01 shadow-md shadow-orange-500/20 transform scale-[1.03]"
-                  : "bg-white text-slate-700 border-slate-200/80 hover:bg-orange-50/50 hover:border-orange-200 backdrop-blur-md"
+                  ? "bg-btn01 text-white border-btn01 shadow-md shadow-orange-500/20"
+                  : "bg-white text-slate-700 border-slate-200/80 hover:border-slate-400"
               }`}
             >
-              <span className="text-sm">{category.icon}</span>
+              {category.icon && <span className="text-sm" aria-hidden="true">{category.icon}</span>}
               <span>{category.label}</span>
             </button>
           );

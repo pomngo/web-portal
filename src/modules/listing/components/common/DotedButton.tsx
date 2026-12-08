@@ -7,7 +7,7 @@ type DotedButtonProps = {
 
 const DotedButton = ({ Icon, Label, value, day = "" }: DotedButtonProps) => {
   return (
-    <div className="border-secondary/20 flex cursor-pointer items-center gap-3 rounded-full border-2 border-dashed px-5 py-2 transition-all duration-300 hover:scale-105">
+    <div className="border-secondary/20 flex cursor-pointer items-center gap-3 rounded-full border-2 border-dashed px-5 py-2 transition-all duration-300">
       <div className="bg-secondary/5 flex h-12 w-12 items-center justify-center rounded-full py-2">
         {Icon && <Icon className="text-btn01" />}
       </div>

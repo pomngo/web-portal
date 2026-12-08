@@ -110,7 +110,7 @@ const ActivitiesDetails = () => {
               </p>
               <Link
                 to="/activities"
-                className="from-btn02 to-btn01 flex cursor-pointer items-center gap-2 rounded-2xl bg-gradient-to-tr px-6 py-3 font-semibold text-white shadow-md shadow-orange-500/10 transition-all duration-300 hover:scale-105 active:scale-95"
+                className="from-btn02 to-btn01 bg-linear-to-tr to-75% flex cursor-pointer items-center gap-2 rounded-2xl px-6 py-3 font-semibold text-white shadow-md transition-all duration-300"
               >
                 Go to Activities
               </Link>
@@ -350,7 +350,7 @@ const ActivitiesDetails = () => {
                   <Clock className="h-4.5 w-4.5 text-[#E75B28] shrink-0" />
                   <span>
                     {selected_activities?.end_date_time
-                      ? dayjs(selected_activities.end_date_time).format("D ddd, MMM YYYY • h:mm A")
+                      ? dayjs(selected_activities.end_date_time).format("ddd D MMM YYYY, h:mm A")
                       : selected_activities?.end_date
                         ? dayjs(selected_activities.end_date).format("D ddd, MMM YYYY")
                         : dayjs(selected_activities?.created_at).format("D ddd, MMM YYYY")}
@@ -373,7 +373,7 @@ const ActivitiesDetails = () => {
               <div className="flex justify-between items-center gap-4 pt-4">
                 <button
                   onClick={() => handleActionClick("Join Activity")}
-                  className="from-btn01 to-btn02 bg-gradient-to-r text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-md shadow-orange-500/10 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
+                  className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-md transition-all duration-300 cursor-pointer flex items-center gap-2"
                 >
                   <Plus className="h-4 w-4 stroke-[3]" />
                   <span>Join Activity</span>
@@ -384,7 +384,7 @@ const ActivitiesDetails = () => {
                     <button
                       key={item.label}
                       onClick={() => handleActionClick(item.label)}
-                      className="transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                      className="transition-all duration-200 cursor-pointer"
                       title={item.label}
                     >
                       <div className="flex flex-col justify-center items-center gap-1 px-2 py-1">
@@ -465,7 +465,7 @@ const ActivitiesDetails = () => {
         <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
           <button
             onClick={() => handleActionClick("Join Activity")}
-            className="from-btn01 to-btn02 bg-gradient-to-r text-white font-bold text-xs flex-1 py-3 rounded-2xl shadow-md cursor-pointer text-center"
+            className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-xs flex-1 py-3 rounded-2xl shadow-md cursor-pointer text-center"
           >
             Join Activity
           </button>
@@ -473,7 +473,7 @@ const ActivitiesDetails = () => {
             <button
               key={item.label}
               onClick={() => handleActionClick(item.label)}
-              className="flex flex-col items-center justify-center p-2.5 rounded-2xl bg-slate-50 shadow-2xs active:scale-95 transition cursor-pointer border border-[#FEEBD9]"
+              className="flex flex-col items-center justify-center p-2.5 rounded-2xl bg-slate-50 shadow-2xs transition cursor-pointer border border-[#FEEBD9]"
               title={item.label}
             >
               {item.icon}
@@ -484,7 +484,7 @@ const ActivitiesDetails = () => {
 
       {/* Activity Highlights / Metrics Section */}
       <div className="max-w-[1440px] mx-auto px-4 py-8 sm:px-6 md:px-8 lg:px-12 xl:px-16 w-full space-y-6">
-        <h3 className="text-base font-bold text-[#E75B28] tracking-wide uppercase">
+        <h3 className="text-lg font-semibold text-primary-dark">
           Activity Highlights
         </h3>
 

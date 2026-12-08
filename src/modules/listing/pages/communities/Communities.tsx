@@ -94,22 +94,22 @@ const Communities = () => {
   const activeInterest = selectedFilter || searchParams.get("interest") || "";
   const activeLocation = searchParams.get("location") || "";
   let pageTitle = "Communities & Social Groups in India | FlocknGo";
-  let pageDescription = "Discover active community communities, interest-based clubs, and social groups across India. Connect with like-minded people and attend gatherings on FlocknGo.";
+  let pageDescription = "Discover active communities, interest-based clubs, and social groups across India. Connect with like-minded people and attend gatherings on FlocknGo.";
   let pageH1 = "Communities & Social Groups";
 
   if (activeLocation && activeInterest) {
     const formattedInterest = activeInterest.charAt(0).toUpperCase() + activeInterest.slice(1);
     pageTitle = `${formattedInterest} Communities & Groups in ${activeLocation} | FlocknGo`;
-    pageDescription = `Connect with ${activeInterest} community communities and social clubs in ${activeLocation}. Join local groups and attend gatherings on FlocknGo.`;
+    pageDescription = `Connect with ${activeInterest} communities and social clubs in ${activeLocation}. Join local groups and attend gatherings on FlocknGo.`;
     pageH1 = `${formattedInterest} Communities & Groups in ${activeLocation}`;
   } else if (activeLocation) {
     pageTitle = `Community Groups & Communities in ${activeLocation} | FlocknGo`;
-    pageDescription = `Discover local community communities, social clubs, and hobby groups in ${activeLocation}. Connect with organizers and members on FlocknGo.`;
+    pageDescription = `Discover local communities, social clubs, and hobby groups in ${activeLocation}. Connect with organizers and members on FlocknGo.`;
     pageH1 = `Community Groups & Communities in ${activeLocation}`;
   } else if (activeInterest) {
     const formattedInterest = activeInterest.charAt(0).toUpperCase() + activeInterest.slice(1);
     pageTitle = `${formattedInterest} Communities & Social Groups | FlocknGo`;
-    pageDescription = `Find ${activeInterest} community communities and interest groups across India. Connect with clubs and participate in activities on FlocknGo.`;
+    pageDescription = `Find ${activeInterest} communities and interest groups across India. Connect with clubs and participate in activities on FlocknGo.`;
     pageH1 = `${formattedInterest} Communities & Social Groups`;
   }
 
@@ -238,7 +238,7 @@ const Communities = () => {
           </div>
           <Link
             to="/communities/location/pune"
-            className="from-btn02 to-btn01 inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-tr px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all duration-300 hover:scale-105 active:scale-95 w-fit"
+            className="from-btn02 to-btn01 bg-linear-to-tr to-75% inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all duration-300 w-fit"
           >
             <span>Explore Communities in Pune</span>
             <Icons.rightArrow className="h-4 w-4 text-white" />

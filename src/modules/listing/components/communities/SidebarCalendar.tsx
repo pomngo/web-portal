@@ -178,7 +178,7 @@ const SidebarCalendar = ({
         <div className="flex items-center gap-2">
           <button
             onClick={() => handleMonthChange(new Date(month.getFullYear(), month.getMonth() - 1))}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-all duration-200 hover:bg-slate-100 text-slate-600 active:scale-95"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-all duration-200 hover:bg-slate-100 text-slate-600"
             title="Previous Month"
           >
             <ChevronLeft className="h-5 w-5 stroke-[2]" />
@@ -186,7 +186,7 @@ const SidebarCalendar = ({
 
           <button
             onClick={() => handleMonthChange(new Date(month.getFullYear(), month.getMonth() + 1))}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-all duration-200 hover:bg-slate-100 text-slate-600 active:scale-95"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-all duration-200 hover:bg-slate-100 text-slate-600"
             title="Next Month"
           >
             <ChevronRight className="h-5 w-5 stroke-[2]" />
