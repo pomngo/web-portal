@@ -58,7 +58,7 @@ const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
         : null;
 
   return (
-    <div className="group flex h-[270px] sm:h-[355px] w-full cursor-pointer flex-col justify-between rounded-2xl bg-white p-2.5 sm:p-3 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 active:scale-98 border border-slate-100/90">
+    <div className="group flex h-full gap-2 w-full cursor-pointer flex-col justify-between ">
       {/* Full Size Image on Card - Strictly Uniform */}
       <div className="relative h-28 sm:h-44 w-full shrink-0 overflow-hidden rounded-xl sm:rounded-2xl bg-slate-100">
         <img
@@ -70,7 +70,7 @@ const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
             e.currentTarget.onerror = null;
             (e.target as HTMLImageElement).src = images.default_community_banner;
           }}
-          className="h-full w-full object-cover rounded-xl sm:rounded-2xl transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover rounded-xl sm:rounded-2xl transition-transform duration-500"
         />
 
         {/* Floating Badges */}
@@ -129,10 +129,10 @@ const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
           }
         }}
         disabled={isInactive}
-        className={`text-white font-semibold text-[11px] sm:text-xs h-7 sm:h-8 shrink-0 mt-1 w-full flex items-center justify-center rounded-lg sm:rounded-xl px-2 transition-all duration-300 shadow-xs ${
+        className={`font-semibold text-[11px] sm:text-xs h-7 sm:h-8 shrink-0 mt-1 w-full flex items-center justify-center rounded-lg sm:rounded-xl px-2 transition-all duration-300 shadow-xs ${
           isInactive
-            ? "bg-slate-400 cursor-default"
-            : "from-btn02 to-btn01 cursor-pointer bg-linear-to-tr to-75% hover:scale-[1.02] active:scale-95"
+            ? "bg-slate-100 text-slate-500 cursor-default"
+            : "text-white from-btn02 to-btn01 bg-linear-to-tr to-75% cursor-pointer"
         }`}
       >
         {isInactive ? "View Details" : "Join Now"}
