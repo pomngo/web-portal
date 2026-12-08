@@ -29,13 +29,25 @@ const TopNav = () => {
     });
 
     const activeItem = activeIndex >= 0 ? navRefs.current[activeIndex] : null;
+    if (!activeItem) return;
 
-    if (activeItem) {
+    const updateSlider = () => {
       setSliderStyle({
         width: activeItem.offsetWidth,
         left: activeItem.offsetLeft,
       });
-    }
+    };
+
+    updateSlider();
+
+    // Nav item sizes change after the first paint on a direct page load
+    // (web font finishes loading, active item turns bold, window resizes),
+    // so re-measure whenever any nav item's size changes.
+    const observer = new ResizeObserver(updateSlider);
+    navRefs.current.forEach((el) => el && observer.observe(el));
+    document.fonts?.ready.then(updateSlider);
+
+    return () => observer.disconnect();
   }, [location.pathname]);
 
   return (
@@ -113,7 +125,7 @@ const TopNav = () => {
                       <span
                         className={`text-[12px] transition-all duration-300 sm:text-[13px] md:text-[14px] lg:text-[15px] xl:text-[16px] ${
                           isActive
-                            ? "from-btn01 to-btn02 bg-linear-to-tr bg-clip-text font-semibold text-transparent"
+                            ? "from-btn01 to-btn02 bg-linear-to-tr bg-clip-text text-transparent font-semibold"
                             : "text-secondary/70 text-[15px] font-medium group-hover:text-black"
                         }`}
                       >
@@ -131,7 +143,7 @@ const TopNav = () => {
         <div className="relative flex-shrink-0">
           <button
             onClick={() => handleExternalRedirect()}
-            className="from-btn02 to-btn01 text-white cursor-pointer rounded-full bg-linear-to-tr to-75% px-3.5 py-1.5 text-xs sm:px-5 sm:py-2 text-nowrap transition-all duration-300 hover:scale-105 active:scale-95 sm:text-[13px] md:text-[14px] lg:text-[15px] xl:text-[17px] font-semibold"
+            className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white cursor-pointer rounded-full px-3.5 py-1.5 text-xs sm:px-5 sm:py-2 text-nowrap transition-all duration-300 sm:text-[13px] md:text-[14px] lg:text-[15px] xl:text-[17px] font-semibold"
           >
             Start a Community
           </button>

@@ -31,7 +31,7 @@ const LoginPopup = ({ isOpen, onClose }: LoginPopupProps) => {
           {/* Sign In */}
           <button
             onClick={() => handleExternalRedirect()}
-            className="hover:text-secondary/90 flex items-center justify-center h-12 sm:h-14 w-full rounded-2xl border border-gray-300 font-semibold transition duration-300 cursor-pointer active:scale-98"
+            className="hover:text-secondary/90 flex items-center justify-center h-12 sm:h-14 w-full rounded-2xl border border-gray-300 font-semibold transition duration-300 cursor-pointer"
           >
             Sign In
           </button>
@@ -39,7 +39,7 @@ const LoginPopup = ({ isOpen, onClose }: LoginPopupProps) => {
           {/* Create Account */}
           <button
             onClick={() => handleExternalRedirect()}
-            className="text-white from-btn02 to-btn01 mt-4 flex items-center justify-center h-12 sm:h-14 w-full rounded-2xl bg-linear-to-r to-65% font-semibold shadow-md transition duration-300 hover:opacity-90 cursor-pointer active:scale-98"
+            className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white mt-4 flex items-center justify-center h-12 sm:h-14 w-full rounded-2xl font-semibold shadow-md transition duration-300 hover:opacity-90 cursor-pointer"
           >
             Create Account
           </button>
@@ -54,7 +54,7 @@ const LoginPopup = ({ isOpen, onClose }: LoginPopupProps) => {
           {/* Google */}
           <button
             onClick={() => handleExternalRedirect()}
-            className="border-secondary/20 flex h-12 sm:h-14 w-full items-center justify-center gap-3 rounded-2xl border transition duration-300 hover:bg-gray-50 cursor-pointer active:scale-98"
+            className="border-secondary/20 flex h-12 sm:h-14 w-full items-center justify-center gap-3 rounded-2xl border transition duration-300 hover:bg-gray-50 cursor-pointer"
           >
             <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="google" className="h-5 w-5" />
             <span className="font-medium text-slate-700 text-xs sm:text-sm">Continue With Google</span>
@@ -63,7 +63,7 @@ const LoginPopup = ({ isOpen, onClose }: LoginPopupProps) => {
           {/* Apple */}
           <button
             onClick={() => handleExternalRedirect()}
-            className="border-secondary/20 mt-3 flex h-12 sm:h-14 w-full items-center justify-center gap-3 rounded-2xl border transition duration-300 hover:bg-gray-50 cursor-pointer active:scale-98"
+            className="border-secondary/20 mt-3 flex h-12 sm:h-14 w-full items-center justify-center gap-3 rounded-2xl border transition duration-300 hover:bg-gray-50 cursor-pointer"
           >
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg"

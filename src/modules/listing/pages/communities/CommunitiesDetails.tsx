@@ -195,7 +195,7 @@ const CommunitiesDetails = () => {
   // Real community data from backend API
   const communityData = selected_community?.flock_details || selected_community?.result || selected_community?.data || selected_community;
   const communityName = getItemName(communityData, "Community");
-  const communityDescription = communityData?.description || "Welcome to our community community! Connect with members and explore our activities.";
+  const communityDescription = communityData?.description || "Welcome to our community! Connect with members and explore our activities.";
   const MAX_COMMUNITY_DESC_CHARS = 240;
   const isLongCommunityDesc = communityDescription.length > MAX_COMMUNITY_DESC_CHARS;
   const displayCommunityDesc = isDescExpanded || !isLongCommunityDesc
@@ -364,7 +364,7 @@ const CommunitiesDetails = () => {
               </p>
               <Link
                 to="/communities"
-                className="from-btn02 to-btn01 flex cursor-pointer items-center gap-2 rounded-2xl bg-gradient-to-tr px-6 py-3 font-semibold text-white shadow-md shadow-orange-500/10 transition-all duration-300 hover:scale-105 active:scale-95"
+                className="from-btn02 to-btn01 bg-linear-to-tr to-75% flex cursor-pointer items-center gap-2 rounded-2xl px-6 py-3 font-semibold text-white shadow-md transition-all duration-300"
               >
                 Go to Communities
               </Link>
@@ -636,7 +636,7 @@ const CommunitiesDetails = () => {
               <div className="flex items-center gap-4 pt-4 border-t border-slate-100/60">
                 <button
                   onClick={() => handleActionClick("Join Community")}
-                  className="from-btn01 to-btn02 bg-gradient-to-r text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-md shadow-orange-500/10 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
+                  className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-md transition-all duration-300 cursor-pointer flex items-center gap-2"
                 >
                   <Plus className="h-4 w-4 stroke-[3]" />
                   <span>Join Community</span>
@@ -714,7 +714,7 @@ const CommunitiesDetails = () => {
         <div className="pt-2 border-t border-slate-100">
           <button
             onClick={() => handleActionClick("Join Community")}
-            className="from-btn01 to-btn02 bg-gradient-to-r text-white font-bold text-xs w-full py-3 rounded-2xl shadow-md cursor-pointer text-center flex items-center justify-center gap-2 active:scale-95 transition-all"
+            className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-xs w-full py-3 rounded-2xl shadow-md cursor-pointer text-center flex items-center justify-center gap-2 transition-all"
           >
             <Plus className="h-4 w-4 stroke-[3]" />
             <span>Join Community</span>
@@ -727,7 +727,7 @@ const CommunitiesDetails = () => {
             <button
               key={item.label}
               onClick={() => handleActionClick(item.label)}
-              className="flex flex-col items-center justify-center p-2.5 rounded-2xl bg-slate-50 shadow-2xs active:scale-95 transition cursor-pointer gap-1.5 border border-[#FEEBD9] hover:border-[#E75B28]"
+              className="flex flex-col items-center justify-center p-2.5 rounded-2xl bg-slate-50 shadow-2xs transition cursor-pointer gap-1.5 border border-[#FEEBD9] hover:border-[#E75B28]"
             >
               <div className="bg-orange-50 p-2 rounded-full flex items-center justify-center">
                 {item.icon}
@@ -889,7 +889,7 @@ const CommunitiesDetails = () => {
               Object.entries(groupedActivities).map(([monthYear, activities]) => (
                 <div key={monthYear} className="space-y-4">
                   {/* Month Section Header */}
-                  <h4 className="text-sm font-bold text-[#E75B28] tracking-wide uppercase border-b border-slate-100 pb-1">
+                  <h4 className="text-sm font-semibold text-primary-dark border-b border-slate-100 pb-1">
                     {monthYear}
                   </h4>
 
@@ -923,7 +923,7 @@ const CommunitiesDetails = () => {
                                   : act.cover_image?.[0] || images.default_community_banner
                               }
                               alt={act.name}
-                              className="h-16 w-16 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform"
+                              className="h-16 w-16 rounded-xl object-cover shrink-0 transition-transform"
                               onError={(e) => {
                                 e.currentTarget.onerror = null;
                                 (e.target as HTMLImageElement).src = images.default_community_banner;
@@ -1104,7 +1104,6 @@ const CommunitiesDetails = () => {
           <div className="relative w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 space-y-5 z-10">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <span className="text-lg">✨</span>
                 <h3 className="text-base font-bold text-slate-900">Community Interests</h3>
               </div>
               <button

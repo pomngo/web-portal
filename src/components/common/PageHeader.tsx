@@ -39,7 +39,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, slug }) => {
         <button
           type="button"
           onClick={handleBack}
-          className="from-btn02 to-btn01 flex cursor-pointer items-center gap-1.5 rounded-full bg-linear-to-tr px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all duration-300 hover:scale-105 active:scale-95"
+          className="from-btn02 to-btn01 bg-linear-to-tr to-75% flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all duration-300"
         >
           <Icons.leftArrow className="text-white h-3.5 w-3.5 sm:h-4 sm:w-4" />
           <span>Back</span>

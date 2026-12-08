@@ -28,7 +28,7 @@ const getSlugMeta = (slug?: string) => {
   if (s === "community-events" || s === "community-activities" || s === "group-activities") {
     return {
       title: "Community Events Near Me | Local Community Activities | FlocknGo",
-      description: "Join vibrant community events near me, group activities, and local social gatherings. Connect with people in your city on FlocknGo.",
+      description: "Join community events near me, group activities, and local social gatherings. Connect with people in your city on FlocknGo.",
       h1: "Community Events & Local Group Activities Near Me",
     };
   }

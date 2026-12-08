@@ -7,7 +7,7 @@ type TitleTextProps = {
 
 const TitleText = ({ title, className = "" }: TitleTextProps) => {
   return (
-    <h2 className={`text-[18px] font-semibold uppercase sm:text-[20px] md:text-[22px] lg:text-[24px] ${className} `}>
+    <h2 className={`text-primary-dark text-xl font-semibold tracking-tight sm:text-2xl lg:text-[1.75rem] ${className}`}>
       {title}
     </h2>
   );
