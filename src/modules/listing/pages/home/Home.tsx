@@ -20,17 +20,17 @@ const HOME_FAQS = [
   {
     question: "What is FlocknGo and how does it work?",
     answer:
-      "FlocknGo is a community and event discovery platform in India. It connects people with local community communities (interest-based clubs and social groups) and scheduled activities ranging from weekend treks and creative workshops to fitness runs and cultural gatherings.",
+      "FlocknGo is a community and event discovery platform in India. It connects people with local communities (interest-based clubs and social groups) and scheduled activities such as weekend treks and creative workshops to fitness runs and cultural gatherings.",
   },
   {
     question: "How do I discover communities and events near me?",
     answer:
-      "You can explore activities and communities directly on FlocknGo by selecting your city or using location-based search (such as Pune or Mumbai). You can also filter by interests like Adventure, Fitness, Social, Tech, Wellness, and Culinary to find experiences that match your passions.",
+      "You can explore activities and communities directly on FlocknGo by selecting your city or using location-based search (such as Pune or Mumbai). You can also filter by interests like Adventure, Fitness, Social, Tech, Wellness, and Culinary to narrow the list to what you care about.",
   },
   {
     question: "Which cities in India are supported on FlocknGo?",
     answer:
-      "FlocknGo features discoverable communities and activities across India, with active groups in major hubs including Pune, Mumbai, Bangalore, and Delhi NCR, as well as emerging outdoor and cultural destinations.",
+      "FlocknGo features discoverable communities and activities across India, with most listings currently in Pune and Mumbai. Bangalore and Delhi NCR are coming soon.",
   },
   {
     question: "How can I join a community or attend an activity?",
@@ -40,7 +40,7 @@ const HOME_FAQS = [
   {
     question: "How can visitors discover events on FlocknGo?",
     answer:
-      "Discovering local community communities, browsing upcoming public activities, and exploring event schedules on FlocknGo is open to everyone without any subscription.",
+      "Discovering local communities, browsing upcoming public activities, and exploring event schedules on FlocknGo is open to everyone without any subscription.",
   },
 ];
 
@@ -161,7 +161,7 @@ const Home = () => {
           <div>
             <TitleText title={isCommunityFiltered ? "Filtered Communities" : "Communities"} />
             <p className="text-secondary text-xs sm:text-sm md:text-base mt-0.5">
-              Discover and join interest-based micro-communities meeting regularly.
+              Groups built around a shared interest, meeting on a regular schedule.
             </p>
           </div>
 
@@ -207,7 +207,7 @@ const Home = () => {
         <div className="mb-4 flex justify-between">
           <div className="">
             <TitleText title={isActivityFiltered ? "Filtered Activities" : "Nearby Activities"} />
-            <p className="text-secondary text-xs sm:text-sm md:text-base mt-0.5">Instant RSVP gatherings and activities happening near you.</p>
+            <p className="text-secondary text-xs sm:text-sm md:text-base mt-0.5">Upcoming activities close to where you are.</p>
           </div>
           <div className="">
             <GradientLinkButton to="/activities/nearby-activities" />
@@ -260,7 +260,7 @@ const Home = () => {
           <div className="">
             <TitleText title="Explore Activities" />
             <p className="text-secondary text-xs sm:text-sm md:text-base mt-0.5">
-              Explore diverse experiences and find activities matching your passions.
+              Everything coming up on FlocknGo, across all cities.
             </p>
           </div>
           <div className="">
@@ -335,7 +335,6 @@ const Home = () => {
           >
             Communities in Pune
           </Link>
-          <span>•</span>
           <Link
             to="/activities/location/mumbai"
             className="text-btn01 hover:underline font-medium"
