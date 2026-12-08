@@ -4,7 +4,7 @@
  */
 
 /**
- * Safely extracts total member / participant count from any flock or activity payload.
+ * Safely extracts total member / participant count from any community or activity payload.
  * Handles all backend property variants (numbers, numeric strings, or member arrays).
  */
 export const getMemberCount = (item: any): number => {
@@ -43,7 +43,7 @@ export const getMemberCount = (item: any): number => {
 };
 
 /**
- * Safely extracts location string from flock or activity object.
+ * Safely extracts location string from community or activity object.
  */
 export const getLocation = (item: any, fallback = "Location N/A"): string => {
   if (!item || typeof item !== "object") return fallback;
@@ -58,7 +58,7 @@ export const getLocation = (item: any, fallback = "Location N/A"): string => {
 };
 
 /**
- * Safely extracts title/name string from flock or activity object.
+ * Safely extracts title/name string from community or activity object.
  */
 export const getItemName = (item: any, fallback = "Community Item"): string => {
   if (!item || typeof item !== "object") return fallback;
@@ -72,7 +72,7 @@ export const getItemName = (item: any, fallback = "Community Item"): string => {
 };
 
 /**
- * Safely extracts image URL or S3 key from flock or activity object.
+ * Safely extracts image URL or S3 key from community or activity object.
  */
 export const getImageUrl = (item: any, getS3Url?: (key: string) => string): string | undefined => {
   if (!item || typeof item !== "object") return undefined;

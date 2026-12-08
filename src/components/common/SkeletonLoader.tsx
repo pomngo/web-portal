@@ -48,7 +48,7 @@ const SkeletonLoader = () => {
         </div>
       </div>
 
-      {/* Community Flocks */}
+      {/* Communities */}
       <section>
         {/* Heading */}
         <div className="mb-6 flex items-center justify-between">

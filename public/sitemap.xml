@@ -25,19 +25,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://events.flockngo.com/flocks</loc>
+    <loc>https://events.flockngo.com/communities</loc>
     <lastmod>2026-10-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://events.flockngo.com/flocks/community-flocks</loc>
+    <loc>https://events.flockngo.com/communities/all-communities</loc>
     <lastmod>2026-10-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://events.flockngo.com/flocks/location/pune</loc>
+    <loc>https://events.flockngo.com/communities/location/pune</loc>
     <lastmod>2026-10-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>

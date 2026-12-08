@@ -1,6 +1,6 @@
 export type CardType = "large" | "small" | "wide" | "tall";
 
-export interface FlockItem {
+export interface CommunityItem {
   id: number;
   name?: string;
   flock_name?: string;

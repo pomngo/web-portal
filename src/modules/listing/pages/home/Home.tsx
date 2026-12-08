@@ -1,16 +1,16 @@
 import { Link, useSearchParams } from "react-router-dom";
 import NearbyActivities from "../../components/home/NearbyActivities";
 import InterestChips from "../../components/common/InterestChips";
-import CommunityFlocksCard from "../../components/home/CommunityFlocksCard";
+import CommunitiesCard from "../../components/home/CommunitiesCard";
 import ExploreActivitiesCard from "../../components/home/ExploreActivitiesCard";
 import { useState, useCallback, useMemo } from "react";
-import { ResponsiveCardListSkeleton, ResponsiveBentoFlockListSkeleton } from "../../../../components/common/HomeLoader";
+import { ResponsiveCardListSkeleton, ResponsiveBentoCommunityListSkeleton } from "../../../../components/common/HomeLoader";
 import TitleText from "../../../../components/common/TitleText";
 import GradientLinkButton from "../../../../components/common/GradientLinkButton";
 import ErrorState from "../../../../components/common/ErrorState";
 import EmptyState from "../../../../components/common/EmptyState";
 import SEOHead from "../../../../components/common/SEOHead";
-import { useFlocks } from "../../../../hooks/useFlocksQuery";
+import { useCommunities } from "../../../../hooks/useCommunitiesQuery";
 import { useActivities } from "../../../../hooks/useActivitiesQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSyncFilters, evictFilterFromCache } from "../../../../utils/filter";
@@ -20,7 +20,7 @@ const HOME_FAQS = [
   {
     question: "What is FlocknGo and how does it work?",
     answer:
-      "FlocknGo is a community and event discovery platform in India. It connects people with local community flocks (interest-based clubs and social groups) and scheduled activities ranging from weekend treks and creative workshops to fitness runs and cultural gatherings.",
+      "FlocknGo is a community and event discovery platform in India. It connects people with local community communities (interest-based clubs and social groups) and scheduled activities ranging from weekend treks and creative workshops to fitness runs and cultural gatherings.",
   },
   {
     question: "How do I discover communities and events near me?",
@@ -40,7 +40,7 @@ const HOME_FAQS = [
   {
     question: "How can visitors discover events on FlocknGo?",
     answer:
-      "Discovering local community flocks, browsing upcoming public activities, and exploring event schedules on FlocknGo is open to everyone without any subscription.",
+      "Discovering local community communities, browsing upcoming public activities, and exploring event schedules on FlocknGo is open to everyone without any subscription.",
   },
 ];
 
@@ -65,7 +65,7 @@ const Home = () => {
     });
   }, [queryClient]);
 
-  const flockQueryString = useMemo(() => {
+  const communityQueryString = useMemo(() => {
     const params = new URLSearchParams();
     const loc = searchParams.get("location");
     const interest = selectedFilter || searchParams.get("interest");
@@ -87,13 +87,13 @@ const Home = () => {
     return params.toString() ? `?${params.toString()}` : "";
   }, [searchParams, selectedFilter]);
 
-  // Fetch flocks and activities (Query Key includes flockQueryString/activityQueryString for caching)
+  // Fetch communities and activities (Query Key includes communityQueryString/activityQueryString for caching)
   const {
-    data: flockList = [],
-    isLoading: flockLoading,
-    error: flockError,
-    refetch: refetchFlocks,
-  } = useFlocks(flockQueryString);
+    data: communityList = [],
+    isLoading: communityLoading,
+    error: communityError,
+    refetch: refetchCommunities,
+  } = useCommunities(communityQueryString);
 
   const {
     data: nearbyActivities = [],
@@ -110,7 +110,7 @@ const Home = () => {
   } = useActivities("");
 
   const handleRetry = () => {
-    refetchFlocks();
+    refetchCommunities();
     refetchNearbyActivities();
     refetchExploreActivities();
   };
@@ -119,12 +119,12 @@ const Home = () => {
 
 
 
-  if ((flockError || activityError) && flockList.length === 0 && nearbyActivities.length === 0 && exploreActivities.length === 0) {
+  if ((communityError || activityError) && communityList.length === 0 && nearbyActivities.length === 0 && exploreActivities.length === 0) {
     return (
       <div className="flex min-h-screen items-center justify-center px-16 py-10">
         <ErrorState
           title="Unable to load Home Feed"
-          message={flockError?.message || activityError?.message || "An error occurred while fetching the feed."}
+          message={communityError?.message || activityError?.message || "An error occurred while fetching the feed."}
           onRetry={handleRetry}
         />
       </div>
@@ -133,14 +133,14 @@ const Home = () => {
 
   // Determine filtering status for headers based on context-specific filters
   const isActivityFiltered = !!selectedFilter || !!searchParams.get("interest") || !!searchParams.get("location") || !!searchParams.get("created_date");
-  const isFlockFiltered = !!selectedFilter || !!searchParams.get("interest") || !!searchParams.get("location") || !!searchParams.get("created_date");
+  const isCommunityFiltered = !!selectedFilter || !!searchParams.get("interest") || !!searchParams.get("location") || !!searchParams.get("created_date");
 
   // Fallback Logic
   const isNearbyActivitiesFallback = nearbyActivities.some((act: any) => act.is_fallback);
   const filteredNearbyActivities = nearbyActivities;
 
-  const isCommunityFlocksFallback = flockList.some((flock: any) => flock.is_fallback);
-  const filteredCommunityFlocks = flockList;
+  const isCommunitiesFallback = communityList.some((community: any) => community.is_fallback);
+  const filteredCommunities = communityList;
 
   const filteredExploreActivities = exploreActivities;
 
@@ -155,46 +155,46 @@ const Home = () => {
         schemaData={{ faqs: HOME_FAQS }}
       />
       <h1 className="sr-only">FlocknGo Events</h1>
-      {/* Community Flocks */}
+      {/* Communities */}
       <section>
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <TitleText title={isFlockFiltered ? "Filtered Communities" : "Communities"} />
+            <TitleText title={isCommunityFiltered ? "Filtered Communities" : "Communities"} />
             <p className="text-secondary text-xs sm:text-sm md:text-base mt-0.5">
               Discover and join interest-based micro-communities meeting regularly.
             </p>
           </div>
 
           <div>
-            <GradientLinkButton to="/flocks/community-flocks" />
+            <GradientLinkButton to="/communities/all-communities" />
           </div>
         </div>
 
-        {isCommunityFlocksFallback && (
+        {isCommunitiesFallback && (
           <p className="text-btn01 text-xs font-semibold mb-4 bg-orange-50/50 border border-orange-100 rounded-xl px-4 py-2.5 w-fit">
-            No flocks match your current search/location. Showing recommendations:
+            No communities match your current search/location. Showing recommendations:
           </p>
         )}
 
-        {flockLoading ? (
-          <ResponsiveBentoFlockListSkeleton />
-        ) : filteredCommunityFlocks.length === 0 ? (
-          <EmptyState message="No flocks found" />
+        {communityLoading ? (
+          <ResponsiveBentoCommunityListSkeleton />
+        ) : filteredCommunities.length === 0 ? (
+          <EmptyState message="No communities found" />
         ) : (
           <>
             {/* Mobile Carousel */}
             <div className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:hidden">
-              {filteredCommunityFlocks.slice(0, 5).map((flock, index) => (
-                <div key={flock.id} className="w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
-                  <CommunityFlocksCard card={flock} index={index} isUniform={filteredCommunityFlocks.length < 5} />
+              {filteredCommunities.slice(0, 5).map((community, index) => (
+                <div key={community.id} className="w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
+                  <CommunitiesCard card={community} index={index} isUniform={filteredCommunities.length < 5} />
                 </div>
               ))}
             </div>
 
             {/* Desktop Grid */}
             <div className="hidden auto-rows-auto grid-cols-1 gap-4 lg:grid lg:grid-cols-12">
-              {filteredCommunityFlocks.slice(0, 5).map((flock, index) => (
-                <CommunityFlocksCard key={flock.id} card={flock} index={index} isUniform={filteredCommunityFlocks.length < 5} />
+              {filteredCommunities.slice(0, 5).map((community, index) => (
+                <CommunitiesCard key={community.id} card={community} index={index} isUniform={filteredCommunities.length < 5} />
               ))}
             </div>
           </>
@@ -229,7 +229,7 @@ const Home = () => {
             <div className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:hidden">
               {filteredNearbyActivities.map((activity) => (
                 <div key={activity.id} className="w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
-                  <Link to={`/flocks/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`} className="block h-full">
+                  <Link to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`} className="block h-full">
                     <NearbyActivities activity={activity} />
                   </Link>
                 </div>
@@ -239,7 +239,7 @@ const Home = () => {
             {/* Activities List */}
             <div className="hidden gap-8 md:gap-4 lg:grid lg:grid-cols-5">
               {filteredNearbyActivities.slice(0, 5).map((activity) => (
-                <Link key={activity.id} to={`/flocks/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}>
+                <Link key={activity.id} to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}>
                   <NearbyActivities activity={activity} />
                 </Link>
               ))}
@@ -277,7 +277,7 @@ const Home = () => {
             <div className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:hidden">
               {filteredExploreActivities.slice(0, 5).map((activity) => (
                 <div key={activity.id} className="w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
-                  <Link to={`/flocks/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`} className="block h-full">
+                  <Link to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`} className="block h-full">
                     <ExploreActivitiesCard activity={activity} />
                   </Link>
                 </div>
@@ -287,7 +287,7 @@ const Home = () => {
             {/* Desktop Grid */}
             <div className="hidden gap-8 md:gap-4 lg:grid lg:grid-cols-5">
               {filteredExploreActivities.slice(0, 5).map((activity) => (
-                <Link key={activity.id} to={`/flocks/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}>
+                <Link key={activity.id} to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}>
                   <ExploreActivitiesCard activity={activity} />
                 </Link>
               ))}
@@ -330,7 +330,7 @@ const Home = () => {
         <div className="mt-8 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-secondary/70">
           <span className="font-semibold text-primary-dark">Popular City Hubs:</span>
           <Link
-            to="/flocks/location/pune"
+            to="/communities/location/pune"
             className="text-btn01 hover:underline font-medium"
           >
             Communities in Pune

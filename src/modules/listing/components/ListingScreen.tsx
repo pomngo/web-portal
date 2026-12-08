@@ -7,7 +7,7 @@ const ListingScreen = () => {
   const location = useLocation();
   const hideFooter =
     location.pathname.startsWith("/activities") ||
-    location.pathname.startsWith("/flocks");
+    location.pathname.startsWith("/communities");
 
   return (
     <div className="min-h-screen relative flex flex-col justify-between">

@@ -124,8 +124,8 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/flocks" className="text-secondary/80 hover:text-btn01 transition-colors">
-                  Community Flocks
+                <Link to="/communities" className="text-secondary/80 hover:text-btn01 transition-colors">
+                  Communities
                 </Link>
               </li>
               <li>
@@ -134,7 +134,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/flocks/community-flocks" className="text-secondary/80 hover:text-btn01 transition-colors">
+                <Link to="/communities/all-communities" className="text-secondary/80 hover:text-btn01 transition-colors">
                   Explore Communities
                 </Link>
               </li>
@@ -148,7 +148,7 @@ const Footer = () => {
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm">
               <li>
-                <Link to="/flocks/location/pune" className="text-secondary/80 hover:text-btn01 transition-colors">
+                <Link to="/communities/location/pune" className="text-secondary/80 hover:text-btn01 transition-colors">
                   Communities in Pune
                 </Link>
               </li>

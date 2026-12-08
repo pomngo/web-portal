@@ -142,7 +142,7 @@ const Activities = () => {
         schemaData={{
           items: filteredNearbyActivities.map((act: any) => ({
             name: act.name || act.activity_name || act.title || "Activity",
-            url: `https://events.flockngo.com/flocks/${encodeId(act.flock_id || 1)}/activities/${encodeId(act.id || act.activity_id)}/detail`,
+            url: `https://events.flockngo.com/communities/${encodeId(act.flock_id || 1)}/activities/${encodeId(act.id || act.activity_id)}/detail`,
           })),
         }}
       />
@@ -174,7 +174,7 @@ const Activities = () => {
             <div className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:hidden">
               {filteredNearbyActivities.map((activity) => (
                 <div key={activity.id} className="w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
-                  <Link to={`/flocks/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`} className="block h-full">
+                  <Link to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`} className="block h-full">
                     <NearbyActivities activity={activity} />
                   </Link>
                 </div>
@@ -184,7 +184,7 @@ const Activities = () => {
             {/* Activities List */}
             <div className="hidden gap-8 md:gap-4 lg:grid lg:grid-cols-5">
               {filteredNearbyActivities.slice(0, 5).map((activity) => (
-                <Link key={activity.id} to={`/flocks/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}>
+                <Link key={activity.id} to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}>
                   <NearbyActivities activity={activity} />
                 </Link>
               ))}
@@ -205,7 +205,7 @@ const Activities = () => {
           <div className="">
             <TitleText title="Explore Activities" />
             <p className="text-secondary text-xs sm:text-sm md:text-base">
-              Explore these amazing flocks and fetch your interest
+              Explore these amazing communities and fetch your interest
             </p>
           </div>
           <div className="">
@@ -222,7 +222,7 @@ const Activities = () => {
             <div className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:hidden">
               {filteredExploreActivities.slice(0, 5).map((activity) => (
                 <div key={activity.id} className="w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
-                  <Link to={`/flocks/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`} className="block h-full">
+                  <Link to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`} className="block h-full">
                     <ExploreActivitiesCard activity={activity} />
                   </Link>
                 </div>
@@ -232,7 +232,7 @@ const Activities = () => {
             {/* Desktop Grid */}
             <div className="hidden gap-8 md:gap-4 lg:grid lg:grid-cols-5">
               {filteredExploreActivities.slice(0, 5).map((activity) => (
-                <Link key={activity.id} to={`/flocks/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}>
+                <Link key={activity.id} to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}>
                   <ExploreActivitiesCard activity={activity} />
                 </Link>
               ))}
