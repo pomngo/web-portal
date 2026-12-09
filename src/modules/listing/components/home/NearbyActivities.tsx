@@ -28,7 +28,10 @@ type NearbyActivitiesProps = {
     flock_members_count?: number;
     joined_member_count?: number;
     is_inactive?: boolean;
-    [key: string]: any;
+    invite_link?: string;
+    dynamic_url?: string;
+    flock?: { id?: number | string; name?: string };
+    [key: string]: unknown;
   };
 };
 

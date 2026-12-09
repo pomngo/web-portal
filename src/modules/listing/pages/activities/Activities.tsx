@@ -81,7 +81,7 @@ const Activities = () => {
   }
 
   // Fallback Logic
-  const isNearbyActivitiesFallback = nearbyActivitiesList.some((act: any) => act.is_fallback);
+  const isNearbyActivitiesFallback = nearbyActivitiesList.some((act) => act.is_fallback);
   const filteredNearbyActivities = nearbyActivitiesList;
 
   const filteredExploreActivities = exploreActivitiesList;
@@ -140,7 +140,7 @@ const Activities = () => {
         domain="events"
         schemaType="ItemList"
         schemaData={{
-          items: filteredNearbyActivities.map((act: any) => ({
+          items: filteredNearbyActivities.map((act) => ({
             name: act.name || act.activity_name || act.title || "Activity",
             url: `https://events.flockngo.com/communities/${encodeId(act.flock_id || 1)}/activities/${encodeId(act.id || act.activity_id)}/detail`,
           })),

@@ -14,7 +14,9 @@ type NearbyCommunityProps = {
     about?: string;
     member_count?: number;
     cover_image_s3key?: string | null;
-    [key: string]: any;
+    invite_link?: string;
+    dynamic_url?: string;
+    [key: string]: unknown;
   };
 };
 

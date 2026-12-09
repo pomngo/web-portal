@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { AxiosError } from "axios";
 import dayjs from "dayjs";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import {
@@ -86,7 +87,7 @@ const ActivitiesDetails = () => {
   }
 
   if (error && !selected_activities) {
-    const axiosError = error as any;
+    const axiosError = error as AxiosError<{ message?: string }>;
     const errorStatus = axiosError?.response?.status;
     const errorMsg = axiosError?.response?.data?.message || axiosError?.message || "";
 
