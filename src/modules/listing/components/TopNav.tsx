@@ -18,7 +18,7 @@ const TopNav = () => {
 
   useEffect(() => {
     const activeIndex = navItems.findIndex((item) => {
-      if ((item as any).isExternal) {
+      if (item.isExternal) {
         return false;
       }
       if (item.path === "/") {
@@ -74,7 +74,7 @@ const TopNav = () => {
           <div className="relative hidden items-center gap-2 sm:flex">
             {navItems.map((item, index) => {
               const Icon = item.icon;
-              const isExternal = (item as any).isExternal;
+              const isExternal = item.isExternal;
 
               if (isExternal) {
                 return (

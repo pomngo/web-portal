@@ -14,6 +14,7 @@ import { useCommunities } from "../../../../hooks/useCommunitiesQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSyncFilters, evictFilterFromCache } from "../../../../utils/filter";
 import { encodeId } from "../../../../utils/idEncoder";
+import { SITE_URL } from "../../../../constants/urls";
 
 const Communities = () => {
   useSyncFilters();
@@ -84,10 +85,10 @@ const Communities = () => {
   }
 
   // Fallback Logic
-  const isNearbyCommunitiesFallback = nearbyCommunityList.some((community: any) => community.is_fallback);
+  const isNearbyCommunitiesFallback = nearbyCommunityList.some((community) => community.is_fallback);
   const filteredNearbyCommunities = nearbyCommunityList;
 
-  const isCommunitiesFallback = allCommunitiesList.some((community: any) => community.is_fallback);
+  const isCommunitiesFallback = allCommunitiesList.some((community) => community.is_fallback);
   const filteredCommunities = allCommunitiesList;
 
   const isCommunityFiltered = !!selectedFilter || !!searchParams.get("interest") || !!searchParams.get("location") || !!searchParams.get("created_date");
@@ -122,9 +123,9 @@ const Communities = () => {
         domain="events"
         schemaType="ItemList"
         schemaData={{
-          items: filteredNearbyCommunities.map((f: any) => ({
+          items: filteredNearbyCommunities.map((f) => ({
             name: f.name || f.flock_name || f.title || "Community",
-            url: `https://events.flockngo.com/communities/${encodeId(f.id || f.flock_id)}/detail`,
+            url: `${SITE_URL}/communities/${encodeId(f.id || f.flock_id)}/detail`,
           })),
         }}
       />

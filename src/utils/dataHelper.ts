@@ -4,10 +4,33 @@
  */
 
 /**
+ * Loose shape of a community or activity payload as read by these helpers.
+ * Every field is optional because the backend endpoints are not consistent.
+ */
+export interface ApiItem {
+  location?: string;
+  campaign_location?: string;
+  flock_location?: string;
+  city?: string;
+  address?: string;
+  name?: string;
+  title?: string;
+  activity_name?: string;
+  flock_name?: string;
+  last_cover_image?: string | null;
+  cover_image_s3key?: string | null;
+  cover_image?: string | string[];
+  image?: string;
+  banner?: string;
+  s3_key?: string;
+  [key: string]: unknown;
+}
+
+/**
  * Safely extracts total member / participant count from any community or activity payload.
  * Handles all backend property variants (numbers, numeric strings, or member arrays).
  */
-export const getMemberCount = (item: any): number => {
+export const getMemberCount = (item: ApiItem | null | undefined): number => {
   if (!item || typeof item !== "object") return 0;
 
   // Candidate numeric property keys across all backend endpoints
@@ -45,7 +68,7 @@ export const getMemberCount = (item: any): number => {
 /**
  * Safely extracts location string from community or activity object.
  */
-export const getLocation = (item: any, fallback = "Location N/A"): string => {
+export const getLocation = (item: ApiItem | null | undefined, fallback = "Location N/A"): string => {
   if (!item || typeof item !== "object") return fallback;
   return (
     item.location ||
@@ -60,7 +83,7 @@ export const getLocation = (item: any, fallback = "Location N/A"): string => {
 /**
  * Safely extracts title/name string from community or activity object.
  */
-export const getItemName = (item: any, fallback = "Community Item"): string => {
+export const getItemName = (item: ApiItem | null | undefined, fallback = "Community Item"): string => {
   if (!item || typeof item !== "object") return fallback;
   return (
     item.name ||
@@ -74,7 +97,7 @@ export const getItemName = (item: any, fallback = "Community Item"): string => {
 /**
  * Safely extracts image URL or S3 key from community or activity object.
  */
-export const getImageUrl = (item: any, getS3Url?: (key: string) => string): string | undefined => {
+export const getImageUrl = (item: ApiItem | null | undefined, getS3Url?: (key: string) => string): string | undefined => {
   if (!item || typeof item !== "object") return undefined;
 
   const key =

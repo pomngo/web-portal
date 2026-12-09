@@ -14,6 +14,7 @@ import { useActivities } from "../../../../hooks/useActivitiesQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSyncFilters, evictFilterFromCache } from "../../../../utils/filter";
 import { encodeId } from "../../../../utils/idEncoder";
+import { SITE_URL } from "../../../../constants/urls";
 
 const Activities = () => {
   useSyncFilters();
@@ -81,7 +82,7 @@ const Activities = () => {
   }
 
   // Fallback Logic
-  const isNearbyActivitiesFallback = nearbyActivitiesList.some((act: any) => act.is_fallback);
+  const isNearbyActivitiesFallback = nearbyActivitiesList.some((act) => act.is_fallback);
   const filteredNearbyActivities = nearbyActivitiesList;
 
   const filteredExploreActivities = exploreActivitiesList;
@@ -140,9 +141,9 @@ const Activities = () => {
         domain="events"
         schemaType="ItemList"
         schemaData={{
-          items: filteredNearbyActivities.map((act: any) => ({
+          items: filteredNearbyActivities.map((act) => ({
             name: act.name || act.activity_name || act.title || "Activity",
-            url: `https://events.flockngo.com/communities/${encodeId(act.flock_id || 1)}/activities/${encodeId(act.id || act.activity_id)}/detail`,
+            url: `${SITE_URL}/communities/${encodeId(act.flock_id || 1)}/activities/${encodeId(act.id || act.activity_id)}/detail`,
           })),
         }}
       />

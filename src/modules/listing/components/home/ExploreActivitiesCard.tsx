@@ -26,7 +26,10 @@ export type ExploreActivity = {
   price?: string | number;
   entry_fee?: string | number;
   is_inactive?: boolean;
-  [key: string]: any;
+  invite_link?: string;
+  dynamic_url?: string;
+  flock?: { id?: number | string; name?: string };
+  [key: string]: unknown;
 };
 
 type ExploreActivitiesCardProps = {

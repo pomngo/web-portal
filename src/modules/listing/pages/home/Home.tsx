@@ -136,10 +136,10 @@ const Home = () => {
   const isCommunityFiltered = !!selectedFilter || !!searchParams.get("interest") || !!searchParams.get("location") || !!searchParams.get("created_date");
 
   // Fallback Logic
-  const isNearbyActivitiesFallback = nearbyActivities.some((act: any) => act.is_fallback);
+  const isNearbyActivitiesFallback = nearbyActivities.some((act) => act.is_fallback);
   const filteredNearbyActivities = nearbyActivities;
 
-  const isCommunitiesFallback = communityList.some((community: any) => community.is_fallback);
+  const isCommunitiesFallback = communityList.some((community) => community.is_fallback);
   const filteredCommunities = communityList;
 
   const filteredExploreActivities = exploreActivities;

@@ -2,6 +2,10 @@
 import { useSearchParams } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import { useQueryClient, QueryClient } from "@tanstack/react-query";
+import type { ApiItem } from "./dataHelper";
+
+// Community or activity payload fields read by the filters below
+type FilterableItem = ApiItem & { description?: string; created_at?: string };
 
 // Keyword mapping to make client-side interest filtering feel real and intelligent
 export const keywordMap: Record<string, string[]> = {
@@ -21,7 +25,7 @@ export const keywordMap: Record<string, string[]> = {
   nature: ["nature", "trees", "lake", "sunset", "river", "park", "garden", "outdoor"]
 };
 
-export const matchFilter = (item: any, filter: string): boolean => {
+export const matchFilter = (item: FilterableItem, filter: string): boolean => {
   if (!filter) return true;
   const normalizedFilter = filter.toLowerCase().trim();
   if (!normalizedFilter) return true;
@@ -34,14 +38,14 @@ export const matchFilter = (item: any, filter: string): boolean => {
     item.description,
     item.campaign_location,
     item.location
-  ].filter(Boolean).map(s => s.toLowerCase());
+  ].filter(Boolean).map(s => (s as string).toLowerCase());
 
   return searchFields.some(field =>
     keywords.some(keyword => field.includes(keyword))
   );
 };
 
-export const filterCommunity = (community: any, searchParams: URLSearchParams, selectedFilter = "") => {
+export const filterCommunity = (community: FilterableItem, searchParams: URLSearchParams, selectedFilter = "") => {
   const location = searchParams.get("location");
   const interest = selectedFilter || searchParams.get("interest");
   const date = searchParams.get("created_date");
@@ -64,7 +68,7 @@ export const filterCommunity = (community: any, searchParams: URLSearchParams, s
   return true;
 };
 
-export const filterActivity = (activity: any, searchParams: URLSearchParams, selectedFilter = "", ignoreInterest = false) => {
+export const filterActivity = (activity: FilterableItem, searchParams: URLSearchParams, selectedFilter = "", ignoreInterest = false) => {
   const location = searchParams.get("location");
   const interest = selectedFilter || searchParams.get("interest");
   const date = searchParams.get("created_date");
