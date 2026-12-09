@@ -14,6 +14,7 @@ import { useCommunities } from "../../../../hooks/useCommunitiesQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSyncFilters, evictFilterFromCache } from "../../../../utils/filter";
 import { encodeId } from "../../../../utils/idEncoder";
+import { SITE_URL } from "../../../../constants/urls";
 
 const Communities = () => {
   useSyncFilters();
@@ -124,7 +125,7 @@ const Communities = () => {
         schemaData={{
           items: filteredNearbyCommunities.map((f) => ({
             name: f.name || f.flock_name || f.title || "Community",
-            url: `https://events.flockngo.com/communities/${encodeId(f.id || f.flock_id)}/detail`,
+            url: `${SITE_URL}/communities/${encodeId(f.id || f.flock_id)}/detail`,
           })),
         }}
       />

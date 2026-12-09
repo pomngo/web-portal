@@ -3,6 +3,10 @@ export const PROD_REDIRECT_URL = "https://web.flockngo.com";
 export const UAT_REDIRECT_URL = "https://uat.flockngo.com";
 export const DEV_REDIRECT_URL = "https://dev.flockngo.com";
 
+// The one public address of this site. events.flockngo.com redirects (301) here,
+// so canonical links, Open Graph, JSON-LD and the sitemap must all use it.
+export const SITE_URL = "https://flockngo.com";
+
 export const DEFAULT_REDIRECT_URL =
   import.meta.env.VITE_REDIRECT_URL ||
   (import.meta.env.MODE === "release" || import.meta.env.MODE === "staging" || import.meta.env.MODE === "uat"

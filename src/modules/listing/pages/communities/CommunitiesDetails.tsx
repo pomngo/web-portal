@@ -31,7 +31,7 @@ import { ENDPOINTS } from "../../../../services/api/endpoints";
 import SEOHead from "../../../../components/common/SEOHead";
 import { useCommunityDetails } from "../../../../hooks/useCommunitiesQuery";
 import JoinPromptPopup from "../../components/common/JoinPromptPopup";
-import { handleExternalRedirect } from "../../../../constants/urls";
+import { handleExternalRedirect, SITE_URL } from "../../../../constants/urls";
 import { encodeId, decodeId } from "../../../../utils/idEncoder";
 import { getMemberCount, getLocation, getItemName } from "../../../../utils/dataHelper";
 
@@ -353,6 +353,11 @@ const CommunitiesDetails = () => {
     if (isNotFound) {
       return (
         <>
+          <SEOHead
+            title="Community Not Found | FlocknGo Events"
+            description="This community may have been deleted, or the link you followed might be incorrect."
+            robots="noindex, nofollow"
+          />
           <DetailsTopNav />
           <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#FFF6EE] p-6">
             <div className="animate-fade-in mx-auto my-12 flex max-w-md flex-col items-center justify-center rounded-3xl border border-[#FEEBD9] bg-white p-8 text-center shadow-xs">
@@ -403,7 +408,7 @@ const CommunitiesDetails = () => {
         schemaType="SocialGroup"
         schemaData={{
           name: communityName,
-          url: `https://events.flockngo.com${communityCanonicalPath}`,
+          url: `${SITE_URL}${communityCanonicalPath}`,
           location: communityLocation,
         }}
       />

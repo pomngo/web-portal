@@ -21,7 +21,7 @@ import { useActivityDetails } from "../../../../hooks/useActivitiesQuery";
 import JoinPromptPopup from "../../components/common/JoinPromptPopup";
 import { ENDPOINTS } from "../../../../services/api/endpoints";
 import { images } from "../../../../constants/images";
-import { handleExternalRedirect } from "../../../../constants/urls";
+import { handleExternalRedirect, SITE_URL } from "../../../../constants/urls";
 import { encodeId, decodeId } from "../../../../utils/idEncoder";
 import { getMemberCount, getLocation, getItemName } from "../../../../utils/dataHelper";
 
@@ -99,6 +99,11 @@ const ActivitiesDetails = () => {
     if (isNotFound) {
       return (
         <>
+          <SEOHead
+            title="Activity Not Found | FlocknGo Events"
+            description="This activity may have been deleted, or the link you followed might be incorrect."
+            robots="noindex, nofollow"
+          />
           <DetailsTopNav />
           <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#FFF6EE] p-6">
             <div className="animate-fade-in mx-auto my-12 flex max-w-md flex-col items-center justify-center rounded-3xl border border-[#FEEBD9] bg-white p-8 text-center shadow-xs">
@@ -174,7 +179,7 @@ const ActivitiesDetails = () => {
           endDate: selected_activities?.end_date || actData?.end_date,
           price: actData?.price || actData?.entry_fee || "0",
           organizerName: communityName || "FlocknGo Events",
-          eventUrl: `https://events.flockngo.com${eventCanonicalPath}`,
+          eventUrl: `${SITE_URL}${eventCanonicalPath}`,
         }}
       />
       {/* Top Header Navbar */}

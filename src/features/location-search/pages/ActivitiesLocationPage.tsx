@@ -10,6 +10,7 @@ import SEOHead from "../../../components/common/SEOHead";
 import { useLocationActivities } from "../hooks/useLocationSearchQuery";
 import { normalizeLocationSlug } from "../utils/locationNormalizer";
 import { encodeId } from "../../../utils/idEncoder";
+import { SITE_URL } from "../../../constants/urls";
 
 const ActivitiesLocationPage: React.FC = () => {
   const { location: rawLocation } = useParams<{ location: string }>();
@@ -83,7 +84,7 @@ const ActivitiesLocationPage: React.FC = () => {
         schemaData={{
           items: activityList.map((act) => ({
             name: act.name || act.title || "Activity",
-            url: `https://events.flockngo.com/communities/${encodeId(act.flock_id || act.id)}/activities/${encodeId(act.id)}/detail`,
+            url: `${SITE_URL}/communities/${encodeId(act.flock_id || act.id)}/activities/${encodeId(act.id)}/detail`,
           })),
         }}
       />

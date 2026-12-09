@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { SITE_URL } from "../constants/urls";
 
 export type SEODomain = "main" | "events";
 
@@ -16,7 +17,7 @@ export interface SEOProps {
 }
 
 const DOMAIN_MAP: Record<SEODomain, string> = {
-  events: "https://events.flockngo.com",
+  events: SITE_URL,
   main: "https://flockngo.com",
 };
 

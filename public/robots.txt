@@ -39,4 +39,4 @@ Allow: /
 Disallow: /api/
 Disallow: /not-found
 
-Sitemap: https://events.flockngo.com/sitemap.xml
+Sitemap: https://flockngo.com/sitemap.xml
