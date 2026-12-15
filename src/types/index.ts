@@ -72,7 +72,8 @@ export interface ActivityDetailsData extends ActivityItem {
   is_private?: boolean;
   visibility?: string;
   max_participants?: number | string;
-  max_size?: number | string;
+  max_size?: number | string | null;
+  show_max_size?: boolean | null;
   ebd_date?: string;
 }
 

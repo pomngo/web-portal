@@ -1,5 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { getImageUrl, getItemName, getLocation, getMemberCount } from "./dataHelper";
+import { getImageUrl, getItemName, getLocation, getMaxParticipantsDisplay, getMemberCount } from "./dataHelper";
+
+describe("getMaxParticipantsDisplay (FLOC-2599)", () => {
+  it("shows the limit or Unlimited exactly as before when nothing is hidden", () => {
+    expect(getMaxParticipantsDisplay({ max_size: 25 }, undefined)).toBe(25);
+    expect(getMaxParticipantsDisplay({ max_size: 25, show_max_size: true }, undefined)).toBe(25);
+    expect(getMaxParticipantsDisplay(undefined, { max_size: "40" })).toBe("40");
+    expect(getMaxParticipantsDisplay({ max_participants: 10, max_size: 25 }, undefined)).toBe(10);
+    expect(getMaxParticipantsDisplay({ max_size: 999999 }, undefined)).toBe("Unlimited");
+    expect(getMaxParticipantsDisplay({ max_size: null }, undefined)).toBe("Unlimited");
+    expect(getMaxParticipantsDisplay({}, {})).toBe("Unlimited");
+    expect(getMaxParticipantsDisplay({ max_participants: "Open to all" }, undefined)).toBe("Unlimited");
+  });
+
+  it("hides the card when the organiser turned the limit off", () => {
+    expect(getMaxParticipantsDisplay({ max_size: null, show_max_size: false }, undefined)).toBeNull();
+    expect(getMaxParticipantsDisplay(undefined, { max_size: null, show_max_size: false })).toBeNull();
+    expect(getMaxParticipantsDisplay({ max_size: 25, show_max_size: false }, undefined)).toBeNull();
+  });
+});
 
 describe("getMemberCount", () => {
   it("reads the first usable numeric field, including numeric strings", () => {

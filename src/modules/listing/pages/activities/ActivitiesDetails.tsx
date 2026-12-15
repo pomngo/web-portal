@@ -23,7 +23,7 @@ import { ENDPOINTS } from "../../../../services/api/endpoints";
 import { images } from "../../../../constants/images";
 import { handleExternalRedirect, SITE_URL } from "../../../../constants/urls";
 import { encodeId, decodeId } from "../../../../utils/idEncoder";
-import { getMemberCount, getLocation, getItemName } from "../../../../utils/dataHelper";
+import { getMemberCount, getLocation, getItemName, getMaxParticipantsDisplay } from "../../../../utils/dataHelper";
 
 const ActivitiesDetails = () => {
   const { id } = useParams();
@@ -156,9 +156,8 @@ const ActivitiesDetails = () => {
   const eventSeoTitle = `${actName} in ${actLocation} | FlocknGo`;
   const eventSeoDesc = `${actName} in ${actLocation} by ${communityName}. ${actDesc.slice(0, 130).trim()}... Explore schedule, venue details, and participation info on FlocknGo.`;
 
-  const rawMaxParticipants = selected_activities?.max_participants ?? actData?.max_participants ?? selected_activities?.max_size ?? actData?.max_size;
-  const isUnlimitedParticipants = !rawMaxParticipants || Number(rawMaxParticipants) >= 99999 || String(rawMaxParticipants).trim() === "999999" || String(rawMaxParticipants).toLowerCase() === "open to all";
-  const maxParticipantsDisplay = isUnlimitedParticipants ? "Unlimited" : rawMaxParticipants;
+  // null when the organiser hid the limit: the card is then left out (FLOC-2599).
+  const maxParticipantsDisplay = getMaxParticipantsDisplay(selected_activities, actData);
 
   return (
     <div className="min-h-screen text-slate-800 flex flex-col font-sans pb-24 bg-[#F8FAFC]">
@@ -495,17 +494,19 @@ const ActivitiesDetails = () => {
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
-          <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-2xs flex items-center gap-4">
-            <div className="p-3 rounded-xl bg-orange-50 text-[#E75B28]">
-              <Users className="h-5 w-5" />
+          {maxParticipantsDisplay !== null && (
+            <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-2xs flex items-center gap-4">
+              <div className="p-3 rounded-xl bg-orange-50 text-[#E75B28]">
+                <Users className="h-5 w-5" />
+              </div>
+              <div>
+                <span className="text-slate-400 text-xs font-semibold block">Max Participants</span>
+                <p className="font-bold text-slate-800 text-sm sm:text-base mt-0.5">
+                  {maxParticipantsDisplay}
+                </p>
+              </div>
             </div>
-            <div>
-              <span className="text-slate-400 text-xs font-semibold block">Max Participants</span>
-              <p className="font-bold text-slate-800 text-sm sm:text-base mt-0.5">
-                {maxParticipantsDisplay}
-              </p>
-            </div>
-          </div>
+          )}
 
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-2xs flex items-center gap-4">
             <div className="p-3 rounded-xl bg-orange-50 text-[#E75B28]">
