@@ -61,9 +61,9 @@ const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
         : null;
 
   return (
-    <div className="group flex h-full gap-2 w-full cursor-pointer flex-col justify-between ">
+    <div className="group flex h-full gap-2 w-full cursor-pointer flex-col justify-between rounded-2xl sm:rounded-3xl border-2 border-white bg-white p-2 sm:p-3 shadow-app-float">
       {/* Full Size Image on Card - Strictly Uniform */}
-      <div className="relative h-28 sm:h-44 w-full shrink-0 overflow-hidden rounded-xl sm:rounded-2xl bg-slate-100">
+      <div className="relative h-28 sm:h-40 w-full shrink-0 overflow-hidden rounded-xl sm:rounded-2xl bg-app-bg">
         <img
           src={imageUrl}
           alt={activityName}
@@ -78,13 +78,13 @@ const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
 
         {/* Floating Badges */}
         {formattedDate && (
-          <div className="absolute top-2 left-2 z-10 rounded-md bg-black/55 backdrop-blur-md px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-white shadow-xs">
+          <div className="absolute top-2 left-2 z-10 rounded-full bg-white/90 backdrop-blur-md px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[11px] font-semibold text-app-ink">
             {formattedDate}
           </div>
         )}
 
         {priceDisplay && (
-          <div className="absolute top-2 right-2 z-10 rounded-md px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-bold shadow-xs bg-black/60 backdrop-blur-md text-white">
+          <div className="absolute top-2 right-2 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[11px] font-semibold bg-white/90 backdrop-blur-md text-app-ink">
             {priceDisplay}
           </div>
         )}
@@ -93,30 +93,30 @@ const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
       {/* Content */}
       <div className="flex flex-1 flex-col justify-between overflow-hidden pt-1.5">
         <div>
-          <span className="text-[10px] font-semibold text-[#EF7F23] truncate block max-w-full leading-none h-3">
+          <span className="text-[10px] sm:text-xs font-semibold text-app-link truncate block max-w-full leading-none h-3">
             {communityName || "\u00A0"}
           </span>
 
           <h2
-            className="line-clamp-1 text-xs sm:text-[14px] font-bold text-slate-800 transition-colors group-hover:text-btn01 leading-snug h-4.5 sm:h-5 mt-0.5"
+            className="line-clamp-1 text-xs sm:text-[14px] font-semibold text-app-ink transition-colors group-hover:text-app-link leading-snug h-4.5 sm:h-5 mt-0.5"
             title={activityName}
           >
             {activityName}
           </h2>
 
-          <p className="mt-0.5 line-clamp-2 text-[10px] sm:text-[11px] text-slate-500 leading-snug break-words h-7 sm:h-8">
+          <p className="mt-0.5 line-clamp-2 text-[10px] sm:text-xs text-app-muted leading-snug break-words h-7 sm:h-8">
             {description ? (description.length > 70 ? `${description.slice(0, 70)}...` : description) : "\u00A0"}
           </p>
         </div>
 
-        <div className="flex items-center justify-between gap-1 pt-1 border-t border-slate-100/70 text-[10px] sm:text-[11px] text-slate-500 h-5 shrink-0">
+        <div className="flex items-center justify-between gap-1 pt-1 border-t border-app-line/70 text-[10px] sm:text-xs text-app-muted h-5 shrink-0">
           <p className="flex items-center gap-1 truncate max-w-[55%]">
-            <Icons.map className="h-3 w-3 sm:h-[13px] sm:w-[13px] text-[#EF7F23] shrink-0" />
+            <Icons.map className="h-3 w-3 sm:h-[13px] sm:w-[13px] text-app-brand shrink-0" />
             <span className="truncate">{location}</span>
           </p>
 
           <p className="flex items-center gap-1 shrink-0">
-            <Icons.users className="h-3 w-3 sm:h-[13px] sm:w-[13px] text-[#EF7F23] shrink-0" />
+            <Icons.users className="h-3 w-3 sm:h-[13px] sm:w-[13px] text-app-brand shrink-0" />
             <span>{members}</span>
           </p>
         </div>
@@ -132,10 +132,10 @@ const ExploreActivitiesCard = ({ activity }: ExploreActivitiesCardProps) => {
           }
         }}
         disabled={isInactive}
-        className={`font-semibold text-[11px] sm:text-xs h-7 sm:h-8 shrink-0 mt-1 w-full flex items-center justify-center rounded-lg sm:rounded-xl px-2 transition-all duration-300 shadow-xs ${
+        className={`font-semibold text-[11px] sm:text-sm h-8 sm:h-10 shrink-0 mt-1 w-full flex items-center justify-center rounded-xl sm:rounded-2xl px-2 transition-colors ${
           isInactive
-            ? "bg-slate-100 text-slate-500 cursor-default"
-            : "text-white from-btn02 to-btn01 bg-linear-to-tr to-75% cursor-pointer"
+            ? "bg-app-disabled text-app-disabled-ink cursor-default"
+            : "text-white bg-app-brand hover:bg-app-brand-strong cursor-pointer"
         }`}
       >
         {isInactive ? "View Details" : "Join Now"}

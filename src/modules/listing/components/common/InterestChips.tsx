@@ -35,7 +35,7 @@ const InterestChips = ({ selectedFilter, setSelectedFilter }: InterestChipsProps
 
   return (
     <div className="mt-8 flex w-full flex-col px-1">
-      <span className="text-sm font-medium text-slate-500 mb-3 ml-1">
+      <span className="text-sm font-medium text-app-muted mb-3 ml-1">
         Filter by interest
       </span>
       {/* Horizontal Scrollable Container */}
@@ -52,10 +52,10 @@ const InterestChips = ({ selectedFilter, setSelectedFilter }: InterestChipsProps
             <button
               key={category.label}
               onClick={() => handleSelect(category.label)}
-              className={`flex snap-center items-center gap-2 rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-medium border transition-all duration-300 outline-hidden cursor-pointer select-none whitespace-nowrap ${
+              className={`flex h-10 sm:h-11 snap-center items-center gap-2 rounded-full px-4 sm:px-5 text-sm font-semibold border transition-colors outline-hidden cursor-pointer select-none whitespace-nowrap ${
                 isSelected
-                  ? "bg-btn01 text-white border-btn01 shadow-md shadow-orange-500/20"
-                  : "bg-white text-slate-700 border-slate-200/80 hover:border-slate-400"
+                  ? "bg-app-ink text-white border-app-ink"
+                  : "bg-white text-app-ink border-app-line hover:bg-app-bg"
               }`}
             >
               {category.icon && <span className="text-sm" aria-hidden="true">{category.icon}</span>}
