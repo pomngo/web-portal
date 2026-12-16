@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap");
 
 html {
   scroll-behavior: auto;
@@ -29,6 +29,28 @@ html {
   --color-btn-biget01: #88f2c5;
   --color-btn-biget02: #abacff;
   --color-btn-biget03: #ffdabc;
+
+  /* The FlocknGo web app's design tokens (flockngo-web src/index.css), used by the Discovery pages (FLOC-2680)
+     so they look like the app. Prefixed with "app-" so nothing that uses the older tokens above changes. */
+  --color-app-bg: #f7f6fc;
+  --color-app-line: #e0d9ce;
+  --color-app-ink: #191714;
+  --color-app-muted: #77716a;
+  --color-app-brand: #ff8000;
+  --color-app-brand-strong: #e67300;
+  --color-app-link: #c85800;
+  --color-app-disabled: #f3e7dc;
+  --color-app-disabled-ink: #83776a;
+  --font-app: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --shadow-app-float: 0 20px 60px 0 rgb(102 95 152 / 0.13);
+}
+
+/* The app's soft page background (lavender -> warm white -> sage), used behind the Discovery pages. */
+.app-canvas {
+  background-color: var(--color-app-bg);
+  background-image: linear-gradient(90deg, #f4f1fe 0%, #fbf6f2 45%, #e8f0ec 100%);
+  color: var(--color-app-ink);
+  font-family: var(--font-app);
 }
 
 

@@ -10,7 +10,7 @@ const ListingScreen = () => {
     location.pathname.startsWith("/communities");
 
   return (
-    <div className="min-h-screen relative flex flex-col justify-between">
+    <div className="app-canvas min-h-screen relative flex flex-col justify-between">
       <TopNav />
       <main className={`flex-1 ${hideFooter ? "pb-24 sm:pb-8" : ""}`}>
         <Outlet />

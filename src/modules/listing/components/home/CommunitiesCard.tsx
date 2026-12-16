@@ -66,7 +66,7 @@ const CommunitiesCard = ({ card, index = 1, isUniform = false }: CommunitiesCard
   return (
     <Link
       to={`/communities/${encodeId(card.id)}/detail`}
-      className={`group relative block w-full cursor-pointer overflow-hidden rounded-2xl sm:rounded-3xl transition-all duration-300 hover:z-auto ${classes} `}
+      className={`group relative block w-full cursor-pointer overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-white shadow-app-float transition-all duration-300 hover:z-auto ${classes} `}
     >
       <img
         src={
@@ -90,7 +90,7 @@ const CommunitiesCard = ({ card, index = 1, isUniform = false }: CommunitiesCard
       <div className="relative z-10 flex h-full items-end p-3 sm:p-6 text-white w-full">
         <div className="flex flex-col w-full">
           <div className="flex items-center gap-1.5 mb-1 sm:mb-2">
-            <h3 className="text-sm sm:text-xl lg:text-2xl leading-tight font-bold line-clamp-1">{card?.name || card?.title}</h3>
+            <h3 className="text-sm sm:text-xl lg:text-2xl leading-tight font-semibold line-clamp-1">{card?.name || card?.title}</h3>
           </div>
 
           {description && (
@@ -106,7 +106,7 @@ const CommunitiesCard = ({ card, index = 1, isUniform = false }: CommunitiesCard
               e.stopPropagation();
               handleExternalRedirect(card?.dynamic_url || card?.invite_link);
             }}
-            className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white cursor-pointer rounded-lg sm:rounded-xl px-3 py-1 sm:px-4 sm:py-2 text-[10px] sm:text-xs lg:text-sm font-semibold transition-colors duration-300 w-fit"
+            className="bg-app-brand hover:bg-app-brand-strong text-white cursor-pointer rounded-xl sm:rounded-2xl px-3 py-1.5 sm:px-5 sm:py-2.5 text-[10px] sm:text-xs lg:text-sm font-semibold transition-colors duration-300 w-fit"
           >
             Join Community
           </button>

@@ -160,7 +160,7 @@ const Home = () => {
         <div className="mb-4 flex items-center justify-between">
           <div>
             <TitleText title={isCommunityFiltered ? "Filtered Communities" : "Communities"} />
-            <p className="text-secondary text-xs sm:text-sm md:text-base mt-0.5">
+            <p className="text-app-muted text-sm sm:text-[15px] mt-1">
               Groups built around a shared interest, meeting on a regular schedule.
             </p>
           </div>
@@ -171,7 +171,7 @@ const Home = () => {
         </div>
 
         {isCommunitiesFallback && (
-          <p className="text-btn01 text-xs font-semibold mb-4 bg-orange-50/50 border border-orange-100 rounded-xl px-4 py-2.5 w-fit">
+          <p className="text-app-link text-sm font-medium mb-4 bg-white border border-app-line rounded-2xl px-4 py-2.5 w-fit">
             No communities match your current search/location. Showing recommendations:
           </p>
         )}
@@ -207,7 +207,7 @@ const Home = () => {
         <div className="mb-4 flex justify-between">
           <div className="">
             <TitleText title={isActivityFiltered ? "Filtered Activities" : "Nearby Activities"} />
-            <p className="text-secondary text-xs sm:text-sm md:text-base mt-0.5">Upcoming activities close to where you are.</p>
+            <p className="text-app-muted text-sm sm:text-[15px] mt-1">Upcoming activities close to where you are.</p>
           </div>
           <div className="">
             <GradientLinkButton to="/activities/nearby-activities" />
@@ -215,7 +215,7 @@ const Home = () => {
         </div>
 
         {isNearbyActivitiesFallback && (
-          <p className="text-btn01 text-xs font-semibold mb-4 bg-orange-50/50 border border-orange-100 rounded-xl px-4 py-2.5 w-fit">
+          <p className="text-app-link text-sm font-medium mb-4 bg-white border border-app-line rounded-2xl px-4 py-2.5 w-fit">
             No activities match your current search/location. Showing recommendations:
           </p>
         )}
@@ -259,7 +259,7 @@ const Home = () => {
         <div className="mb-4 flex justify-between">
           <div className="">
             <TitleText title="Explore Activities" />
-            <p className="text-secondary text-xs sm:text-sm md:text-base mt-0.5">
+            <p className="text-app-muted text-sm sm:text-[15px] mt-1">
               Everything coming up on FlocknGo, across all cities.
             </p>
           </div>
