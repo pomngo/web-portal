@@ -68,12 +68,40 @@ export const pastActivities = <T extends TimedActivity>(
   windowDays: number = PAST_ACTIVITY_WINDOW_DAYS
 ): T[] => list.filter((a) => isRecentPastActivity(a, now, windowDays));
 
-// "Took place on 2 Dec 2026", the day in India time.
+// The last day (YYYY-MM-DD, India time) of an activity with a known end: its end time, or its end date.
+const endDay = (a: TimedActivity): string | null => {
+  const end = toDate(a.end_date_time);
+  if (end) return istDay(end);
+  const raw = typeof a.end_date === "string" ? a.end_date.slice(0, 10) : "";
+  return /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : null;
+};
+
+const dayLabel = (isoDay: string, withYear: boolean) => {
+  const [year, month, day] = isoDay.split("-").map(Number);
+  return withYear ? `${day} ${MONTHS[month - 1]} ${year}` : `${day} ${MONTHS[month - 1]}`;
+};
+
+// "Took place on 2 Dec 2026", the day in India time. An activity over several days gives its range
+// ("Took place from 2 Dec to 4 Dec 2026"), so it never reads as if it ended on its first day.
 export const formatTookPlaceOn = (a: TimedActivity): string | null => {
   const start = getActivityStart(a);
   if (!start) return null;
-  const [year, month, day] = istDay(start).split("-").map(Number);
-  return `Took place on ${day} ${MONTHS[month - 1]} ${year}`;
+  const first = istDay(start);
+  const last = endDay(a);
+  if (!last || last <= first) return `Took place on ${dayLabel(first, true)}`;
+  const sameYear = first.slice(0, 4) === last.slice(0, 4);
+  return `Took place from ${dayLabel(first, !sameYear)} to ${dayLabel(last, true)}`;
+};
+
+// True once an activity is over: after its end time, after its end date, or (with no end) after its start day.
+// An activity with no date at all is never treated as over.
+export const hasActivityEnded = (a: TimedActivity, now: Date = new Date()): boolean => {
+  const end = toDate(a.end_date_time);
+  if (end) return end.getTime() < now.getTime();
+  const last = endDay(a);
+  if (last) return last < istDay(now);
+  const start = getActivityStart(a);
+  return !!start && istDay(start) < istDay(now);
 };
 
 // Adds when=upcoming|past to a list query string such as "?location=pune" (or "").

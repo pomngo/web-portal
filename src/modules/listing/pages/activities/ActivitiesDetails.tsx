@@ -24,6 +24,7 @@ import { images } from "../../../../constants/images";
 import { handleExternalRedirect, SITE_URL } from "../../../../constants/urls";
 import { encodeId, decodeId } from "../../../../utils/idEncoder";
 import { getMemberCount, getLocation, getItemName, getMaxParticipantsDisplay } from "../../../../utils/dataHelper";
+import { hasActivityEnded } from "../../../../utils/activityTime";
 
 const ActivitiesDetails = () => {
   const { id } = useParams();
@@ -66,6 +67,13 @@ const ActivitiesDetails = () => {
   const isLongDesc = actDesc.length > MAX_DESC_CHARS;
   const displayDesc = isDescExpanded || !isLongDesc ? actDesc : `${actDesc.slice(0, MAX_DESC_CHARS).trim()}...`;
   const actLocation = getLocation(actData, "Location N/A");
+  // FLOC-2680: an activity that is over cannot be joined, so it shows "This activity has ended" instead of Join.
+  const hasEnded = hasActivityEnded({
+    start_date_time: selected_activities?.start_date_time ?? actData?.start_date_time,
+    start_date: selected_activities?.start_date ?? actData?.start_date,
+    end_date_time: selected_activities?.end_date_time ?? actData?.end_date_time,
+    end_date: selected_activities?.end_date ?? actData?.end_date,
+  });
   const actJoinedCount = getMemberCount(actData);
 
   const rawPrice = actData?.price ?? actData?.entry_fee;
@@ -376,13 +384,23 @@ const ActivitiesDetails = () => {
 
               {/* Action Buttons Row */}
               <div className="flex justify-between items-center gap-4 pt-4">
-                <button
-                  onClick={() => handleActionClick("Join Activity")}
-                  className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-md transition-all duration-300 cursor-pointer flex items-center gap-2"
-                >
-                  <Plus className="h-4 w-4 stroke-[3]" />
-                  <span>Join Activity</span>
-                </button>
+                {hasEnded ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="bg-slate-100 text-slate-500 font-bold text-sm px-6 py-3 rounded-2xl cursor-not-allowed"
+                  >
+                    This activity has ended
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => handleActionClick("Join Activity")}
+                    className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-md transition-all duration-300 cursor-pointer flex items-center gap-2"
+                  >
+                    <Plus className="h-4 w-4 stroke-[3]" />
+                    <span>Join Activity</span>
+                  </button>
+                )}
 
                 <div className="flex items-center gap-3">
                   {activityQuickActions.map((item) => (
@@ -468,12 +486,22 @@ const ActivitiesDetails = () => {
 
         {/* Action Buttons for Mobile (< lg) */}
         <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
-          <button
-            onClick={() => handleActionClick("Join Activity")}
-            className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-xs flex-1 py-3 rounded-2xl shadow-md cursor-pointer text-center"
-          >
-            Join Activity
-          </button>
+          {hasEnded ? (
+            <button
+              type="button"
+              disabled
+              className="bg-slate-100 text-slate-500 font-bold text-xs flex-1 py-3 rounded-2xl cursor-not-allowed text-center"
+            >
+              This activity has ended
+            </button>
+          ) : (
+            <button
+              onClick={() => handleActionClick("Join Activity")}
+              className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-xs flex-1 py-3 rounded-2xl shadow-md cursor-pointer text-center"
+            >
+              Join Activity
+            </button>
+          )}
           {activityQuickActions.map((item) => (
             <button
               key={item.label}

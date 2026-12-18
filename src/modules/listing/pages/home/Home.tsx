@@ -228,6 +228,9 @@ const Home = () => {
 
         {nearbyActivityLoading ? (
           <ResponsiveCardListSkeleton />
+        ) : nearbyActivityError && nearbyActivities.length === 0 ? (
+          // FLOC-2680: a failed request is not "no activities"; say so and offer a retry.
+          <ErrorState title="Unable to load activities" message="Please check your connection and try again." onRetry={() => refetchNearbyActivities()} />
         ) : filteredNearbyActivities.length === 0 ? (
           <EmptyState message="No upcoming activities found" />
         ) : (
@@ -310,6 +313,8 @@ const Home = () => {
         </div>
         {exploreActivityLoading ? (
           <ResponsiveCardListSkeleton />
+        ) : exploreActivityError && exploreActivities.length === 0 ? (
+          <ErrorState title="Unable to load activities" message="Please check your connection and try again." onRetry={() => refetchExploreActivities()} />
         ) : filteredExploreActivities.length === 0 ? (
           <EmptyState message="No activities found" />
         ) : (
