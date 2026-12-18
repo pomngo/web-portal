@@ -60,6 +60,17 @@ describe("Discovery cards in the app design", () => {
     expect(big).toContain("bg-app-brand");
   });
 
+  it("a past activity says when it took place and offers View, not Join (FLOC-2680)", () => {
+    const past = { ...activity, start_date_time: "2026-12-02T07:00:00+05:30" };
+    const t = text(renderToStaticMarkup(<NearbyActivities activity={past} past />));
+    expect(t).toContain("Took place on 2 Dec 2026");
+    expect(t).toContain("View");
+    expect(t).toContain("Sunday 5K");
+    expect(t).not.toContain("Join Now");
+    expect(t).not.toContain("₹199");
+    expect(renderToStaticMarkup(<NearbyActivities activity={past} past />)).not.toContain("<button");
+  });
+
   it("titles and empty states use the app colours", () => {
     expect(renderToStaticMarkup(<TitleText title="Communities" />)).toContain("text-app-ink");
     const empty = renderToStaticMarkup(<EmptyState message="No communities found" />);
