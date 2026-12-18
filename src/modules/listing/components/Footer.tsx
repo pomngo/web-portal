@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { images } from "../../../constants/images";
+import { LOGIN_URL, MARKETING_URL } from "../../../constants/urls";
 
 const SOCIAL_LINKS = [
   {
@@ -184,7 +185,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="https://new.flockngo.com/#how-it-works"
+                  href={`${MARKETING_URL}/#how-it-works`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-secondary/80 hover:text-btn01 transition-colors flex items-center gap-1"
@@ -195,7 +196,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="https://web.flockngo.com/login"
+                  href={LOGIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-secondary/80 hover:text-btn01 transition-colors flex items-center gap-1"

@@ -80,3 +80,30 @@ describe("Home: upcoming and past activities", () => {
     expect(t).toContain("No upcoming activities found");
   });
 });
+
+describe("Home: activities that fail to load (FLOC-2680)", () => {
+  it("shows an error with Retry, not \"No upcoming activities found\"", () => {
+    // retryOnMount off: the page shows the failed request as it is, instead of starting it again.
+    const client = new QueryClient({ defaultOptions: { queries: { retryOnMount: false } } });
+    client.setQueryData(["communities", ""], [{ id: 3, name: "Pune Runners", location: "Pune" }]);
+    client.setQueryData(["activities", "?when=past"], []);
+    client
+      .getQueryCache()
+      .build(client, { queryKey: ["activities", "?when=upcoming"] })
+      .setState({ status: "error", error: new Error("Network Error"), fetchStatus: "idle" });
+    const t = text(
+      renderToStaticMarkup(
+        <QueryClientProvider client={client}>
+          <MemoryRouter>
+            <Home />
+          </MemoryRouter>
+        </QueryClientProvider>
+      )
+    );
+    expect(t).toContain("Pune Runners");
+    expect(t).toContain("Unable to load activities");
+    expect(t).toContain("Retry");
+    expect(t).not.toContain("No upcoming activities found");
+  });
+});
+

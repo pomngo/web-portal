@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   PAST_ACTIVITY_WINDOW_DAYS,
   formatTookPlaceOn,
+  hasActivityEnded,
   isRecentPastActivity,
   isUpcomingActivity,
   pastActivities,
@@ -89,6 +90,28 @@ describe("labels and query", () => {
     // 1 Sep 00:30 IST is 31 Aug in UTC.
     expect(formatTookPlaceOn({ start_date_time: "2026-09-01T00:30:00+05:30" })).toBe("Took place on 1 Sep 2026");
     expect(formatTookPlaceOn({})).toBeNull();
+  });
+
+  it("gives the range of an activity over several days (FLOC-2680)", () => {
+    expect(formatTookPlaceOn({ start_date_time: "2026-12-02T07:00:00+05:30", end_date_time: "2026-12-04T18:00:00+05:30" })).toBe(
+      "Took place from 2 Dec to 4 Dec 2026"
+    );
+    expect(formatTookPlaceOn({ start_date_time: "2026-12-30T07:00:00+05:30", end_date_time: "2027-01-02T18:00:00+05:30" })).toBe(
+      "Took place from 30 Dec 2026 to 2 Jan 2027"
+    );
+    expect(formatTookPlaceOn({ start_date_time: "2026-12-02T07:00:00+05:30", end_date: "2026-12-03" })).toBe("Took place from 2 Dec to 3 Dec 2026");
+    // Same day: unchanged.
+    expect(formatTookPlaceOn({ start_date_time: "2026-12-02T07:00:00+05:30", end_date_time: "2026-12-02T10:00:00+05:30" })).toBe("Took place on 2 Dec 2026");
+  });
+
+  it("knows when an activity is over, never for one without a date (FLOC-2680)", () => {
+    expect(hasActivityEnded({ start_date_time: hours(-30), end_date_time: hours(-2) }, now)).toBe(true);
+    expect(hasActivityEnded({ start_date_time: hours(-30), end_date_time: hours(2) }, now)).toBe(false);
+    expect(hasActivityEnded({ start_date_time: hours(-48), end_date: "2026-12-17" }, now)).toBe(false);
+    expect(hasActivityEnded({ start_date_time: hours(-48), end_date: "2026-12-16" }, now)).toBe(true);
+    expect(hasActivityEnded({ start_date_time: hours(-2) }, now)).toBe(false);
+    expect(hasActivityEnded({ start_date_time: hours(-48) }, now)).toBe(true);
+    expect(hasActivityEnded({}, now)).toBe(false);
   });
 
   it("adds when to a query string", () => {
