@@ -42,3 +42,18 @@ describe("Activity page: Join only while the activity is on (FLOC-2680)", () => 
     expect(html).toContain("Join Activity");
   });
 });
+
+describe("Activity page: its date is when it starts (FLOC-2680)", () => {
+  // Activity 21768 on dev: 2 Dec 08:00 to 3 Dec 08:00. No offset, so it reads the same in any time zone.
+  const html = render({ start_date_time: "2026-12-02T08:00:00", end_date_time: "2026-12-03T08:00:00" });
+
+  it("the page and phone lines show the range from the start, not only the end", () => {
+    expect(html).toContain("Wed 2 Dec, 8:00 AM to Thu 3 Dec 2026, 8:00 AM");
+    expect(html).not.toContain(">Thu 3 Dec 2026, 8:00 AM<");
+    expect(html).not.toContain("3 Thu, Dec 2026");
+  });
+
+  it("the Activity Timing card shows the range too", () => {
+    expect(html).toContain("2 Dec, 8:00 AM to 3 Dec, 8:00 AM");
+  });
+});

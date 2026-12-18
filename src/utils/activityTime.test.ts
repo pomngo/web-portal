@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import {
   PAST_ACTIVITY_WINDOW_DAYS,
+  formatActivityTiming,
   formatTookPlaceOn,
   hasActivityEnded,
   isRecentPastActivity,
@@ -118,5 +119,42 @@ describe("labels and query", () => {
     expect(withWhen("", "upcoming")).toBe("?when=upcoming");
     expect(withWhen("?location=pune&interest=fitness", "past")).toBe("?location=pune&interest=fitness&when=past");
     expect(withWhen("location=pune", "upcoming")).toBe("?location=pune&when=upcoming");
+  });
+});
+
+// Times without an offset are read in the visitor's own time zone, as the page shows them, so these hold anywhere.
+describe("activity timing on the detail page (FLOC-2680)", () => {
+  it("shows the start, not the end, of an activity over two days, with both days (activity 21768)", () => {
+    const a = { start_date_time: "2026-12-02T08:00:00", end_date_time: "2026-12-03T08:00:00" };
+    expect(formatActivityTiming(a, "long")).toBe("Wed 2 Dec, 8:00 AM to Thu 3 Dec 2026, 8:00 AM");
+    expect(formatActivityTiming(a, "short")).toBe("2 Dec, 8:00 AM to 3 Dec, 8:00 AM");
+  });
+
+  it("an activity on one day shows its day once, from start to end time", () => {
+    const a = { start_date_time: "2026-12-02T08:00:00", end_date_time: "2026-12-02T10:30:00" };
+    expect(formatActivityTiming(a, "long")).toBe("Wed 2 Dec 2026, 8:00 AM to 10:30 AM");
+    expect(formatActivityTiming(a, "short")).toBe("2 Dec, 8:00 AM to 10:30 AM");
+  });
+
+  it("over a new year, both years are shown", () => {
+    const a = { start_date_time: "2026-12-31T20:00:00", end_date_time: "2027-01-01T02:00:00" };
+    expect(formatActivityTiming(a, "long")).toBe("Thu 31 Dec 2026, 8:00 PM to Fri 1 Jan 2027, 2:00 AM");
+  });
+
+  it("the day reads as a weekday, day, month and year (no more \"3 Thu, Dec 2026\")", () => {
+    expect(formatActivityTiming({ start_date_time: "2026-12-03T08:00:00" }, "long")).toBe("Thu 3 Dec 2026, 8:00 AM");
+    expect(formatActivityTiming({ start_date: "2026-12-03" }, "long")).toBe("Thu 3 Dec 2026");
+  });
+
+  it("without a start it shows the end as before, and nothing when there is neither", () => {
+    expect(formatActivityTiming({ end_date_time: "2026-12-03T08:00:00" }, "long")).toBe("Thu 3 Dec 2026, 8:00 AM");
+    expect(formatActivityTiming({ end_date_time: "2026-12-03T08:00:00" }, "short")).toBe("3 Dec, 8:00 AM");
+    expect(formatActivityTiming({}, "long")).toBeNull();
+    expect(formatActivityTiming({ start_date_time: "not a date" }, "short")).toBeNull();
+  });
+
+  it("an end at or before the start shows only the start", () => {
+    const a = { start_date_time: "2026-12-02T08:00:00", end_date_time: "2026-12-02T08:00:00" };
+    expect(formatActivityTiming(a, "short")).toBe("2 Dec, 8:00 AM");
   });
 });

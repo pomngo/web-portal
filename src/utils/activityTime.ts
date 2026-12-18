@@ -4,6 +4,8 @@
 // The API does the real filtering; these helpers are a guard so a card never lands in the wrong section, for example
 // while the site is newer than the API.
 
+import dayjs from "dayjs";
+
 export type ActivityWhen = "upcoming" | "past";
 
 // How far back "Past activities" goes. A display window only; the API uses the same number.
@@ -109,4 +111,24 @@ export const withWhen = (queryString: string, when: ActivityWhen): string => {
   const params = new URLSearchParams(queryString.replace(/^[?&]/, ""));
   params.set("when", when);
   return `?${params.toString()}`;
+};
+
+// When an activity happens, for its detail page (FLOC-2680): from its start, and up to its end when it has one, in the
+// visitor's time like the rest of the page. "long" is the page's main line ("Wed 2 Dec 2026, 8:00 AM to 10:00 AM",
+// over several days "Wed 2 Dec, 8:00 AM to Thu 3 Dec 2026, 8:00 AM"); "short" is the Activity Timing card ("2 Dec,
+// 8:00 AM to 3 Dec, 8:00 AM"). Without a start it falls back to the end, as before. Null when it has neither.
+export const formatActivityTiming = (a: TimedActivity, style: "long" | "short"): string | null => {
+  const day = style === "long" ? "ddd D MMM YYYY" : "D MMM";
+  const dayNoYear = style === "long" ? "ddd D MMM" : "D MMM";
+  const startRaw = a.start_date_time || a.start_date || a.activity_date || a.date;
+  const start = startRaw ? dayjs(startRaw) : null;
+  const end = a.end_date_time ? dayjs(a.end_date_time) : null;
+  const okStart = start && start.isValid() ? start : null;
+  const okEnd = end && end.isValid() ? end : null;
+  if (!okStart) return okEnd ? okEnd.format(`${day}, h:mm A`) : null;
+  const startTime = a.start_date_time ? ", h:mm A" : "";
+  if (!okEnd || !okEnd.isAfter(okStart)) return okStart.format(`${day}${startTime}`);
+  if (okStart.isSame(okEnd, "day")) return `${okStart.format(`${day}${startTime}`)} to ${okEnd.format("h:mm A")}`;
+  const first = okStart.format(`${okStart.isSame(okEnd, "year") ? dayNoYear : day}${startTime}`);
+  return `${first} to ${okEnd.format(`${day}, h:mm A`)}`;
 };
