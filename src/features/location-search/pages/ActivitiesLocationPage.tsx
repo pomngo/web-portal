@@ -11,6 +11,7 @@ import { useLocationActivities } from "../hooks/useLocationSearchQuery";
 import { normalizeLocationSlug } from "../utils/locationNormalizer";
 import { encodeId } from "../../../utils/idEncoder";
 import { SITE_URL } from "../../../constants/urls";
+import { upcomingActivities } from "../../../utils/activityTime";
 
 const ActivitiesLocationPage: React.FC = () => {
   const { location: rawLocation } = useParams<{ location: string }>();
@@ -26,7 +27,7 @@ const ActivitiesLocationPage: React.FC = () => {
     refetch,
   } = useLocationActivities(norm.query, 10);
 
-  const activityList = data?.pages.flatMap((page) => page.items) || [];
+  const activityList = upcomingActivities(data?.pages.flatMap((page) => page.items) || []);
   const isFallback = data?.pages.some((page) => page.isFallback) ?? false;
 
   // SEO metadata calculation

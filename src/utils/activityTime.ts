@@ -1,0 +1,84 @@
+// FLOC-2680: split public activities into "upcoming" and "past", the same way the API does for ?when=.
+// An activity is upcoming until it ends: its end date/time when it has one, otherwise the end of its start day in
+// India time (so one happening today stays upcoming all day). Past means it ended in the last PAST_ACTIVITY_WINDOW_DAYS.
+// The API does the real filtering; these helpers are a guard so a card never lands in the wrong section, for example
+// while the site is newer than the API.
+
+export type ActivityWhen = "upcoming" | "past";
+
+// How far back "Past activities" goes. A display window only; the API uses the same number.
+export const PAST_ACTIVITY_WINDOW_DAYS = 90;
+
+const IST = "Asia/Kolkata";
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+type TimedActivity = {
+  start_date_time?: string | null;
+  start_date?: string | null;
+  activity_date?: string | null;
+  date?: string | null;
+  end_date_time?: string | null;
+  [key: string]: unknown;
+};
+
+const toDate = (value?: string | null): Date | null => {
+  if (!value) return null;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d;
+};
+
+// Calendar day (YYYY-MM-DD) of a moment in India time, whatever the visitor's own time zone is.
+const istDay = (d: Date) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: IST, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+
+export const getActivityStart = (a: TimedActivity): Date | null =>
+  toDate(a.start_date_time) || toDate(a.start_date) || toDate(a.activity_date) || toDate(a.date);
+
+const daysBefore = (now: Date, days: number) => new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+
+export const isUpcomingActivity = (a: TimedActivity, now: Date = new Date()): boolean => {
+  const end = toDate(a.end_date_time);
+  if (end) return end.getTime() >= now.getTime();
+  const start = getActivityStart(a);
+  return !!start && istDay(start) >= istDay(now);
+};
+
+export const isRecentPastActivity = (
+  a: TimedActivity,
+  now: Date = new Date(),
+  windowDays: number = PAST_ACTIVITY_WINDOW_DAYS
+): boolean => {
+  const cutoff = daysBefore(now, windowDays);
+  const end = toDate(a.end_date_time);
+  if (end) return end.getTime() < now.getTime() && end.getTime() >= cutoff.getTime();
+  const start = getActivityStart(a);
+  if (!start) return false;
+  const day = istDay(start);
+  return day < istDay(now) && day >= istDay(cutoff);
+};
+
+// The lists keep the API's order (soonest first for upcoming, newest first for past, best interest match first when
+// an interest is chosen); these only drop cards that are in the wrong section.
+export const upcomingActivities = <T extends TimedActivity>(list: T[], now: Date = new Date()): T[] =>
+  list.filter((a) => isUpcomingActivity(a, now));
+
+export const pastActivities = <T extends TimedActivity>(
+  list: T[],
+  now: Date = new Date(),
+  windowDays: number = PAST_ACTIVITY_WINDOW_DAYS
+): T[] => list.filter((a) => isRecentPastActivity(a, now, windowDays));
+
+// "Took place on 2 Dec 2026", the day in India time.
+export const formatTookPlaceOn = (a: TimedActivity): string | null => {
+  const start = getActivityStart(a);
+  if (!start) return null;
+  const [year, month, day] = istDay(start).split("-").map(Number);
+  return `Took place on ${day} ${MONTHS[month - 1]} ${year}`;
+};
+
+// Adds when=upcoming|past to a list query string such as "?location=pune" (or "").
+export const withWhen = (queryString: string, when: ActivityWhen): string => {
+  const params = new URLSearchParams(queryString.replace(/^[?&]/, ""));
+  params.set("when", when);
+  return `?${params.toString()}`;
+};

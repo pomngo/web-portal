@@ -90,6 +90,7 @@ export const useLocationActivities = (locationQuery: string, offset = 6) => {
       const pageNum = Number(pageParam) || 1;
       const params = new URLSearchParams();
       params.set("location", cleanLoc);
+      params.set("when", "upcoming"); // FLOC-2680: the city page lists upcoming activities only
       params.set("page", String(pageNum));
       params.set("offset", String(offset));
 
