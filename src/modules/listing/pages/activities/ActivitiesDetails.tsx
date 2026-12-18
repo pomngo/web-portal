@@ -24,7 +24,7 @@ import { images } from "../../../../constants/images";
 import { handleExternalRedirect, SITE_URL } from "../../../../constants/urls";
 import { encodeId, decodeId } from "../../../../utils/idEncoder";
 import { getMemberCount, getLocation, getItemName, getMaxParticipantsDisplay } from "../../../../utils/dataHelper";
-import { hasActivityEnded } from "../../../../utils/activityTime";
+import { formatActivityTiming, hasActivityEnded } from "../../../../utils/activityTime";
 
 const ActivitiesDetails = () => {
   const { id } = useParams();
@@ -68,12 +68,20 @@ const ActivitiesDetails = () => {
   const displayDesc = isDescExpanded || !isLongDesc ? actDesc : `${actDesc.slice(0, MAX_DESC_CHARS).trim()}...`;
   const actLocation = getLocation(actData, "Location N/A");
   // FLOC-2680: an activity that is over cannot be joined, so it shows "This activity has ended" instead of Join.
-  const hasEnded = hasActivityEnded({
+  const timed = {
     start_date_time: selected_activities?.start_date_time ?? actData?.start_date_time,
     start_date: selected_activities?.start_date ?? actData?.start_date,
     end_date_time: selected_activities?.end_date_time ?? actData?.end_date_time,
     end_date: selected_activities?.end_date ?? actData?.end_date,
-  });
+  };
+  const hasEnded = hasActivityEnded(timed);
+  // FLOC-2680: the activity's date is when it starts (with its end for a range), not when it ends.
+  const timingLong =
+    formatActivityTiming(timed, "long") ??
+    dayjs(selected_activities?.end_date || selected_activities?.created_at).format("ddd D MMM YYYY");
+  const timingShort =
+    formatActivityTiming(timed, "short") ??
+    (selected_activities?.end_date ? dayjs(selected_activities.end_date).format("D MMM YYYY") : "TBD");
   const actJoinedCount = getMemberCount(actData);
 
   const rawPrice = actData?.price ?? actData?.entry_fee;
@@ -362,11 +370,7 @@ const ActivitiesDetails = () => {
                 <div className="flex items-center gap-2 text-slate-700">
                   <Clock className="h-4.5 w-4.5 text-[#E75B28] shrink-0" />
                   <span>
-                    {selected_activities?.end_date_time
-                      ? dayjs(selected_activities.end_date_time).format("ddd D MMM YYYY, h:mm A")
-                      : selected_activities?.end_date
-                        ? dayjs(selected_activities.end_date).format("D ddd, MMM YYYY")
-                        : dayjs(selected_activities?.created_at).format("D ddd, MMM YYYY")}
+                    {timingLong}
                   </span>
                 </div>
 
@@ -470,9 +474,7 @@ const ActivitiesDetails = () => {
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-[#E75B28] shrink-0" />
             <span>
-              {selected_activities?.end_date_time
-                ? dayjs(selected_activities.end_date_time).format("D ddd, MMM YYYY")
-                : dayjs(selected_activities?.created_at).format("D ddd, MMM YYYY")}
+              {timingLong}
             </span>
           </div>
 
@@ -557,11 +559,7 @@ const ActivitiesDetails = () => {
             <div>
               <span className="text-slate-400 text-xs font-semibold block">Activity Timing</span>
               <p className="font-bold text-slate-800 text-sm sm:text-base mt-0.5">
-                {selected_activities?.end_date_time
-                  ? dayjs(selected_activities.end_date_time).format("D MMM, h:mm A")
-                  : selected_activities?.end_date
-                    ? dayjs(selected_activities.end_date).format("D MMM YYYY")
-                    : "TBD"}
+                {timingShort}
               </p>
             </div>
           </div>
