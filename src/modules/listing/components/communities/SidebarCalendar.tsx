@@ -1,11 +1,13 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Eye } from "lucide-react";
-import { DayPicker } from "react-day-picker";
+import { DayPicker, type DayButtonProps } from "react-day-picker";
 import "react-day-picker/dist/style.css";
 import type { ActivityItem } from "../../../../types";
 import dayjs from "dayjs";
 
-const CustomDayButton = (props: any) => {
+const CustomDayButton = (props: DayButtonProps) => {
+  // `day` is pulled out so it is not spread onto the <button> element.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { day, modifiers, className, ...buttonProps } = props;
 
   const modifierClasses: string[] = [];

@@ -1,7 +1,7 @@
 import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
 import api from "../services/api/axios";
 import { ENDPOINTS } from "../services/api/endpoints";
-import type { CommunityItem } from "../types";
+import type { CommunityItem, CommunityDetailsResponse } from "../types";
 
 const buildListUrl = (filter?: string) => {
   const cleanFilter = (filter || "").trim();
@@ -75,7 +75,7 @@ export const useInfiniteCommunities = (filter = "", offset = 6) => {
 
 // 3. Hook for specific community details
 export const useCommunityDetails = (communityId: number) => {
-  return useQuery<any, Error>({
+  return useQuery<CommunityDetailsResponse, Error>({
     queryKey: ["communityDetails", communityId],
     queryFn: async ({ signal }) => {
       const res = await api.get(`${ENDPOINTS.CAMPAIGN.DETAILS(communityId)}`, { signal });

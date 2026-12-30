@@ -15,6 +15,7 @@ import { useActivities } from "../../../../hooks/useActivitiesQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSyncFilters, evictFilterFromCache } from "../../../../utils/filter";
 import { encodeId } from "../../../../utils/idEncoder";
+import { PAST_ACTIVITY_WINDOW_DAYS, pastActivities, upcomingActivities, withWhen } from "../../../../utils/activityTime";
 
 const HOME_FAQS = [
   {
@@ -100,14 +101,17 @@ const Home = () => {
     isLoading: nearbyActivityLoading,
     error: nearbyActivityError,
     refetch: refetchNearbyActivities,
-  } = useActivities(activityQueryString);
+  } = useActivities(withWhen(activityQueryString, "upcoming"));
+
+  // FLOC-2680: activities that already took place get their own section, with the same filters as Nearby.
+  const { data: recentPastActivities = [] } = useActivities(withWhen(activityQueryString, "past"));
 
   const {
     data: exploreActivities = [],
     isLoading: exploreActivityLoading,
     error: exploreActivityError,
     refetch: refetchExploreActivities,
-  } = useActivities("");
+  } = useActivities(withWhen("", "upcoming"));
 
   const handleRetry = () => {
     refetchCommunities();
@@ -136,13 +140,15 @@ const Home = () => {
   const isCommunityFiltered = !!selectedFilter || !!searchParams.get("interest") || !!searchParams.get("location") || !!searchParams.get("created_date");
 
   // Fallback Logic
-  const isNearbyActivitiesFallback = nearbyActivities.some((act: any) => act.is_fallback);
-  const filteredNearbyActivities = nearbyActivities;
+  const isNearbyActivitiesFallback = nearbyActivities.some((act) => act.is_fallback);
+  const filteredNearbyActivities = upcomingActivities(nearbyActivities);
+  // Recommendations (is_fallback) make no sense for past activities, so the section only shows real matches.
+  const pastActivityList = pastActivities(recentPastActivities.filter((act) => !act.is_fallback)).slice(0, 5);
 
-  const isCommunitiesFallback = communityList.some((community: any) => community.is_fallback);
+  const isCommunitiesFallback = communityList.some((community) => community.is_fallback);
   const filteredCommunities = communityList;
 
-  const filteredExploreActivities = exploreActivities;
+  const filteredExploreActivities = upcomingActivities(exploreActivities);
 
   return (
     <main className="flex min-h-screen flex-col gap-8 sm:gap-16 px-4 pt-4 pb-4 sm:px-6 sm:py-10 md:px-8 lg:px-12 xl:px-16">
@@ -160,7 +166,7 @@ const Home = () => {
         <div className="mb-4 flex items-center justify-between">
           <div>
             <TitleText title={isCommunityFiltered ? "Filtered Communities" : "Communities"} />
-            <p className="text-secondary text-xs sm:text-sm md:text-base mt-0.5">
+            <p className="text-app-muted text-sm sm:text-[15px] mt-1">
               Groups built around a shared interest, meeting on a regular schedule.
             </p>
           </div>
@@ -171,7 +177,7 @@ const Home = () => {
         </div>
 
         {isCommunitiesFallback && (
-          <p className="text-btn01 text-xs font-semibold mb-4 bg-orange-50/50 border border-orange-100 rounded-xl px-4 py-2.5 w-fit">
+          <p className="text-app-link text-sm font-medium mb-4 bg-white border border-app-line rounded-2xl px-4 py-2.5 w-fit">
             No communities match your current search/location. Showing recommendations:
           </p>
         )}
@@ -207,7 +213,7 @@ const Home = () => {
         <div className="mb-4 flex justify-between">
           <div className="">
             <TitleText title={isActivityFiltered ? "Filtered Activities" : "Nearby Activities"} />
-            <p className="text-secondary text-xs sm:text-sm md:text-base mt-0.5">Upcoming activities close to where you are.</p>
+            <p className="text-app-muted text-sm sm:text-[15px] mt-1">Upcoming activities close to where you are.</p>
           </div>
           <div className="">
             <GradientLinkButton to="/activities/nearby-activities" />
@@ -215,15 +221,18 @@ const Home = () => {
         </div>
 
         {isNearbyActivitiesFallback && (
-          <p className="text-btn01 text-xs font-semibold mb-4 bg-orange-50/50 border border-orange-100 rounded-xl px-4 py-2.5 w-fit">
+          <p className="text-app-link text-sm font-medium mb-4 bg-white border border-app-line rounded-2xl px-4 py-2.5 w-fit">
             No activities match your current search/location. Showing recommendations:
           </p>
         )}
 
         {nearbyActivityLoading ? (
           <ResponsiveCardListSkeleton />
+        ) : nearbyActivityError && nearbyActivities.length === 0 ? (
+          // FLOC-2680: a failed request is not "no activities"; say so and offer a retry.
+          <ErrorState title="Unable to load activities" message="Please check your connection and try again." onRetry={() => refetchNearbyActivities()} />
         ) : filteredNearbyActivities.length === 0 ? (
-          <EmptyState message="No nearby activities found" />
+          <EmptyState message="No upcoming activities found" />
         ) : (
           <>
             <div className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:hidden">
@@ -254,12 +263,47 @@ const Home = () => {
         />
       </section>
 
+      {/* Past Activities (hidden when there are none) */}
+      {pastActivityList.length > 0 && (
+        <section>
+          <div className="mb-4 flex justify-between">
+            <div>
+              <TitleText title="Past activities" />
+              <p className="text-app-muted text-sm sm:text-[15px] mt-1">
+                What took place in the last {PAST_ACTIVITY_WINDOW_DAYS} days.
+              </p>
+            </div>
+            <div>
+              <GradientLinkButton to="/activities/nearby-activities?when=past" />
+            </div>
+          </div>
+
+          <div className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:hidden">
+            {pastActivityList.map((activity) => (
+              <div key={activity.id} className="w-[calc(50%-6px)] min-w-[calc(50%-6px)] max-w-[calc(50%-6px)] flex-shrink-0 snap-start sm:w-auto sm:min-w-[240px] sm:max-w-[280px]">
+                <Link to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`} className="block h-full">
+                  <NearbyActivities activity={activity} past />
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden gap-8 md:gap-4 lg:grid lg:grid-cols-5">
+            {pastActivityList.map((activity) => (
+              <Link key={activity.id} to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}>
+                <NearbyActivities activity={activity} past />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Explore Activities */}
       <section className="mb-8 lg:mb-0">
         <div className="mb-4 flex justify-between">
           <div className="">
             <TitleText title="Explore Activities" />
-            <p className="text-secondary text-xs sm:text-sm md:text-base mt-0.5">
+            <p className="text-app-muted text-sm sm:text-[15px] mt-1">
               Everything coming up on FlocknGo, across all cities.
             </p>
           </div>
@@ -269,6 +313,8 @@ const Home = () => {
         </div>
         {exploreActivityLoading ? (
           <ResponsiveCardListSkeleton />
+        ) : exploreActivityError && exploreActivities.length === 0 ? (
+          <ErrorState title="Unable to load activities" message="Please check your connection and try again." onRetry={() => refetchExploreActivities()} />
         ) : filteredExploreActivities.length === 0 ? (
           <EmptyState message="No activities found" />
         ) : (

@@ -84,13 +84,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint
+        run: npm run lint
+
       - name: Build
         run: npm run build
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ env.AWS_DEPLOY_ROLE_ARN }}
+          # Each environment should sign in with its own AWS role. Until DevOps creates the
+          # AWS_ROLE_ARN_DEV / AWS_ROLE_ARN_PROD secrets, this falls back to the shared role above.
+          role-to-assume: ${{ (env.ENV_NAME == 'prod' && secrets.AWS_ROLE_ARN_PROD) || (env.ENV_NAME == 'dev' && secrets.AWS_ROLE_ARN_DEV) || env.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
       # Vite emits content-hashed files under dist/assets, so they are safe to

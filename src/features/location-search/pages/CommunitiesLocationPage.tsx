@@ -10,6 +10,7 @@ import SEOHead from "../../../components/common/SEOHead";
 import { useLocationCommunities } from "../hooks/useLocationSearchQuery";
 import { normalizeLocationSlug } from "../utils/locationNormalizer";
 import { encodeId } from "../../../utils/idEncoder";
+import { SITE_URL } from "../../../constants/urls";
 
 const CommunitiesLocationPage: React.FC = () => {
   const { location: rawLocation } = useParams<{ location: string }>();
@@ -83,7 +84,7 @@ const CommunitiesLocationPage: React.FC = () => {
         schemaData={{
           items: communityList.map((f) => ({
             name: f.name || f.flock_name || "Community",
-            url: `https://events.flockngo.com/communities/${encodeId(f.id)}/detail`,
+            url: `${SITE_URL}/communities/${encodeId(f.id)}/detail`,
           })),
         }}
       />

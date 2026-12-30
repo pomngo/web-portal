@@ -1,7 +1,7 @@
 import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
 import api from "../services/api/axios";
 import { ENDPOINTS } from "../services/api/endpoints";
-import type { ActivityItem } from "../types";
+import type { ActivityItem, ActivityDetailsResponse } from "../types";
 
 const buildListUrl = (filter?: string) => {
   const cleanFilter = (filter || "").trim();
@@ -11,9 +11,15 @@ const buildListUrl = (filter?: string) => {
   return `${ENDPOINTS.ACTIVITY.LIST}${separator}${query}`;
 };
 
-const normalizeActivityList = (payload: any): ActivityItem[] => {
+// Shape of an activities list response: the list can sit in data, result or results
+type ActivityListPayload =
+  | { data?: ActivityListPayload; result?: ActivityItem[]; results?: ActivityItem[] }
+  | null
+  | undefined;
+
+const normalizeActivityList = (payload: ActivityListPayload): ActivityItem[] => {
   const data = payload?.data ?? payload;
-  return data?.result ?? data?.results ?? data ?? [];
+  return (data?.result ?? data?.results ?? data ?? []) as ActivityItem[];
 };
 
 // 1. Hook for all activities list
@@ -55,7 +61,7 @@ export const useInfiniteActivities = (filter = "", offset = 6) => {
 
 // 3. Hook for specific activity details
 export const useActivityDetails = (activityId: number) => {
-  return useQuery<any, Error>({
+  return useQuery<ActivityDetailsResponse, Error>({
     queryKey: ["activityDetails", activityId],
     queryFn: async ({ signal }) => {
       const res = await api.get(`${ENDPOINTS.ACTIVITY.DETAILS(activityId)}`, { signal });

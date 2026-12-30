@@ -1,6 +1,7 @@
 import React from "react";
 import { useSEO } from "../../hooks/useSEO";
 import type { SEODomain } from "../../hooks/useSEO";
+import { SITE_URL } from "../../constants/urls";
 
 export interface SEOHeadProps {
   title: string;
@@ -33,7 +34,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   let computedSchema: Record<string, unknown> | Array<Record<string, unknown>> | undefined = undefined;
 
   const dataObj = (!Array.isArray(schemaData) && typeof schemaData === "object" ? schemaData : {}) as Record<string, unknown>;
-  const baseCanonicalUrl = `https://events.flockngo.com${canonicalPath ? (canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`) : ""}`;
+  const baseCanonicalUrl = `${SITE_URL}${canonicalPath ? (canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`) : ""}`;
 
   if (schemaData && schemaType === "Custom") {
     computedSchema = schemaData;
@@ -42,23 +43,23 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     const graph: Array<Record<string, unknown>> = [
       {
         "@type": "WebSite",
-        "@id": "https://events.flockngo.com/#website",
+        "@id": `${SITE_URL}/#website`,
         "name": "FlocknGo Events",
         "alternateName": "FlocknGo",
-        "url": "https://events.flockngo.com/",
+        "url": `${SITE_URL}/`,
         "description": description,
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://events.flockngo.com/activities?interest={search_term_string}",
+          "target": `${SITE_URL}/activities?interest={search_term_string}`,
           "query-input": "required name=search_term_string",
         },
       },
       {
         "@type": "Organization",
-        "@id": "https://events.flockngo.com/#organization",
+        "@id": `${SITE_URL}/#organization`,
         "name": "FlocknGo Events",
-        "url": "https://events.flockngo.com/",
-        "logo": "https://events.flockngo.com/flockgo_logo.png",
+        "url": `${SITE_URL}/`,
+        "logo": `${SITE_URL}/flockgo_logo.png`,
         "description": "FlocknGo Events is an event discovery and community platform helping people explore upcoming events, local activities, workshops, and gatherings across India.",
         "sameAs": [
           "https://flockngo.com",
@@ -72,7 +73,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     if (faqsList.length > 0) {
       graph.push({
         "@type": "FAQPage",
-        "@id": "https://events.flockngo.com/#faq",
+        "@id": `${SITE_URL}/#faq`,
         "mainEntity": faqsList.map((faq) => ({
           "@type": "Question",
           "name": faq.question,
@@ -94,8 +95,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       "@type": "Organization",
       "name": dataObj.name || "FlocknGo Events",
       "description": description,
-      "url": dataObj.url || "https://events.flockngo.com",
-      "logo": "https://events.flockngo.com/flockgo_logo.png",
+      "url": dataObj.url || SITE_URL,
+      "logo": `${SITE_URL}/flockgo_logo.png`,
       ...(dataObj.location ? { "address": dataObj.location } : {}),
       ...(ogImage ? { "image": ogImage } : {}),
     };
@@ -120,7 +121,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       "organizer": {
         "@type": "Organization",
         "name": dataObj.organizerName || "FlocknGo Events",
-        "url": "https://events.flockngo.com",
+        "url": SITE_URL,
       },
       "offers": {
         "@type": "Offer",
@@ -142,7 +143,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         "@type": "ListItem",
         "position": idx + 1,
         "name": (item.name || item.title || `Item ${idx + 1}`) as string,
-        "url": (item.url || "https://events.flockngo.com") as string,
+        "url": (item.url || SITE_URL) as string,
       })),
     };
   } else if (schemaType === "BreadcrumbList" && Array.isArray(dataObj.breadcrumbs)) {
