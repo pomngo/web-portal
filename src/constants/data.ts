@@ -4,6 +4,7 @@ import UsersIcon from "../components/icons/UsersIcon";
 import AboutIcon from "../components/icons/AboutIcon";
 import { Icons } from "./icons";
 import type { CardType } from "../types";
+import { MARKETING_URL } from "./urls";
 
 export const filterOptions = [
   {
@@ -85,7 +86,7 @@ export const navItems = [
   },
   {
     name: "About",
-    path: "https://new.flockngo.com/",
+    path: `${MARKETING_URL}/`,
     matchPaths: ["/about"],
     icon: AboutIcon,
     isExternal: true,

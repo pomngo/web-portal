@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { AxiosError } from "axios";
 import dayjs from "dayjs";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import {
@@ -20,9 +21,10 @@ import { useActivityDetails } from "../../../../hooks/useActivitiesQuery";
 import JoinPromptPopup from "../../components/common/JoinPromptPopup";
 import { ENDPOINTS } from "../../../../services/api/endpoints";
 import { images } from "../../../../constants/images";
-import { handleExternalRedirect } from "../../../../constants/urls";
+import { handleExternalRedirect, SITE_URL } from "../../../../constants/urls";
 import { encodeId, decodeId } from "../../../../utils/idEncoder";
-import { getMemberCount, getLocation, getItemName } from "../../../../utils/dataHelper";
+import { getMemberCount, getLocation, getItemName, getMaxParticipantsDisplay } from "../../../../utils/dataHelper";
+import { formatActivityTiming, hasActivityEnded } from "../../../../utils/activityTime";
 
 const ActivitiesDetails = () => {
   const { id } = useParams();
@@ -65,6 +67,21 @@ const ActivitiesDetails = () => {
   const isLongDesc = actDesc.length > MAX_DESC_CHARS;
   const displayDesc = isDescExpanded || !isLongDesc ? actDesc : `${actDesc.slice(0, MAX_DESC_CHARS).trim()}...`;
   const actLocation = getLocation(actData, "Location N/A");
+  // FLOC-2680: an activity that is over cannot be joined, so it shows "This activity has ended" instead of Join.
+  const timed = {
+    start_date_time: selected_activities?.start_date_time ?? actData?.start_date_time,
+    start_date: selected_activities?.start_date ?? actData?.start_date,
+    end_date_time: selected_activities?.end_date_time ?? actData?.end_date_time,
+    end_date: selected_activities?.end_date ?? actData?.end_date,
+  };
+  const hasEnded = hasActivityEnded(timed);
+  // FLOC-2680: the activity's date is when it starts (with its end for a range), not when it ends.
+  const timingLong =
+    formatActivityTiming(timed, "long") ??
+    dayjs(selected_activities?.end_date || selected_activities?.created_at).format("ddd D MMM YYYY");
+  const timingShort =
+    formatActivityTiming(timed, "short") ??
+    (selected_activities?.end_date ? dayjs(selected_activities.end_date).format("D MMM YYYY") : "TBD");
   const actJoinedCount = getMemberCount(actData);
 
   const rawPrice = actData?.price ?? actData?.entry_fee;
@@ -86,7 +103,7 @@ const ActivitiesDetails = () => {
   }
 
   if (error && !selected_activities) {
-    const axiosError = error as any;
+    const axiosError = error as AxiosError<{ message?: string }>;
     const errorStatus = axiosError?.response?.status;
     const errorMsg = axiosError?.response?.data?.message || axiosError?.message || "";
 
@@ -98,6 +115,11 @@ const ActivitiesDetails = () => {
     if (isNotFound) {
       return (
         <>
+          <SEOHead
+            title="Activity Not Found | FlocknGo Events"
+            description="This activity may have been deleted, or the link you followed might be incorrect."
+            robots="noindex, nofollow"
+          />
           <DetailsTopNav />
           <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#FFF6EE] p-6">
             <div className="animate-fade-in mx-auto my-12 flex max-w-md flex-col items-center justify-center rounded-3xl border border-[#FEEBD9] bg-white p-8 text-center shadow-xs">
@@ -150,9 +172,8 @@ const ActivitiesDetails = () => {
   const eventSeoTitle = `${actName} in ${actLocation} | FlocknGo`;
   const eventSeoDesc = `${actName} in ${actLocation} by ${communityName}. ${actDesc.slice(0, 130).trim()}... Explore schedule, venue details, and participation info on FlocknGo.`;
 
-  const rawMaxParticipants = selected_activities?.max_participants ?? actData?.max_participants ?? selected_activities?.max_size ?? actData?.max_size;
-  const isUnlimitedParticipants = !rawMaxParticipants || Number(rawMaxParticipants) >= 99999 || String(rawMaxParticipants).trim() === "999999" || String(rawMaxParticipants).toLowerCase() === "open to all";
-  const maxParticipantsDisplay = isUnlimitedParticipants ? "Unlimited" : rawMaxParticipants;
+  // null when the organiser hid the limit: the card is then left out (FLOC-2599).
+  const maxParticipantsDisplay = getMaxParticipantsDisplay(selected_activities, actData);
 
   return (
     <div className="min-h-screen text-slate-800 flex flex-col font-sans pb-24 bg-[#F8FAFC]">
@@ -173,7 +194,7 @@ const ActivitiesDetails = () => {
           endDate: selected_activities?.end_date || actData?.end_date,
           price: actData?.price || actData?.entry_fee || "0",
           organizerName: communityName || "FlocknGo Events",
-          eventUrl: `https://events.flockngo.com${eventCanonicalPath}`,
+          eventUrl: `${SITE_URL}${eventCanonicalPath}`,
         }}
       />
       {/* Top Header Navbar */}
@@ -349,11 +370,7 @@ const ActivitiesDetails = () => {
                 <div className="flex items-center gap-2 text-slate-700">
                   <Clock className="h-4.5 w-4.5 text-[#E75B28] shrink-0" />
                   <span>
-                    {selected_activities?.end_date_time
-                      ? dayjs(selected_activities.end_date_time).format("ddd D MMM YYYY, h:mm A")
-                      : selected_activities?.end_date
-                        ? dayjs(selected_activities.end_date).format("D ddd, MMM YYYY")
-                        : dayjs(selected_activities?.created_at).format("D ddd, MMM YYYY")}
+                    {timingLong}
                   </span>
                 </div>
 
@@ -371,13 +388,23 @@ const ActivitiesDetails = () => {
 
               {/* Action Buttons Row */}
               <div className="flex justify-between items-center gap-4 pt-4">
-                <button
-                  onClick={() => handleActionClick("Join Activity")}
-                  className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-md transition-all duration-300 cursor-pointer flex items-center gap-2"
-                >
-                  <Plus className="h-4 w-4 stroke-[3]" />
-                  <span>Join Activity</span>
-                </button>
+                {hasEnded ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="bg-slate-100 text-slate-500 font-bold text-sm px-6 py-3 rounded-2xl cursor-not-allowed"
+                  >
+                    This activity has ended
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => handleActionClick("Join Activity")}
+                    className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-md transition-all duration-300 cursor-pointer flex items-center gap-2"
+                  >
+                    <Plus className="h-4 w-4 stroke-[3]" />
+                    <span>Join Activity</span>
+                  </button>
+                )}
 
                 <div className="flex items-center gap-3">
                   {activityQuickActions.map((item) => (
@@ -447,9 +474,7 @@ const ActivitiesDetails = () => {
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-[#E75B28] shrink-0" />
             <span>
-              {selected_activities?.end_date_time
-                ? dayjs(selected_activities.end_date_time).format("D ddd, MMM YYYY")
-                : dayjs(selected_activities?.created_at).format("D ddd, MMM YYYY")}
+              {timingLong}
             </span>
           </div>
 
@@ -463,12 +488,22 @@ const ActivitiesDetails = () => {
 
         {/* Action Buttons for Mobile (< lg) */}
         <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
-          <button
-            onClick={() => handleActionClick("Join Activity")}
-            className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-xs flex-1 py-3 rounded-2xl shadow-md cursor-pointer text-center"
-          >
-            Join Activity
-          </button>
+          {hasEnded ? (
+            <button
+              type="button"
+              disabled
+              className="bg-slate-100 text-slate-500 font-bold text-xs flex-1 py-3 rounded-2xl cursor-not-allowed text-center"
+            >
+              This activity has ended
+            </button>
+          ) : (
+            <button
+              onClick={() => handleActionClick("Join Activity")}
+              className="from-btn02 to-btn01 bg-linear-to-tr to-75% text-white font-bold text-xs flex-1 py-3 rounded-2xl shadow-md cursor-pointer text-center"
+            >
+              Join Activity
+            </button>
+          )}
           {activityQuickActions.map((item) => (
             <button
               key={item.label}
@@ -489,17 +524,19 @@ const ActivitiesDetails = () => {
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
-          <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-2xs flex items-center gap-4">
-            <div className="p-3 rounded-xl bg-orange-50 text-[#E75B28]">
-              <Users className="h-5 w-5" />
+          {maxParticipantsDisplay !== null && (
+            <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-2xs flex items-center gap-4">
+              <div className="p-3 rounded-xl bg-orange-50 text-[#E75B28]">
+                <Users className="h-5 w-5" />
+              </div>
+              <div>
+                <span className="text-slate-400 text-xs font-semibold block">Max Participants</span>
+                <p className="font-bold text-slate-800 text-sm sm:text-base mt-0.5">
+                  {maxParticipantsDisplay}
+                </p>
+              </div>
             </div>
-            <div>
-              <span className="text-slate-400 text-xs font-semibold block">Max Participants</span>
-              <p className="font-bold text-slate-800 text-sm sm:text-base mt-0.5">
-                {maxParticipantsDisplay}
-              </p>
-            </div>
-          </div>
+          )}
 
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-2xs flex items-center gap-4">
             <div className="p-3 rounded-xl bg-orange-50 text-[#E75B28]">
@@ -522,11 +559,7 @@ const ActivitiesDetails = () => {
             <div>
               <span className="text-slate-400 text-xs font-semibold block">Activity Timing</span>
               <p className="font-bold text-slate-800 text-sm sm:text-base mt-0.5">
-                {selected_activities?.end_date_time
-                  ? dayjs(selected_activities.end_date_time).format("D MMM, h:mm A")
-                  : selected_activities?.end_date
-                    ? dayjs(selected_activities.end_date).format("D MMM YYYY")
-                    : "TBD"}
+                {timingShort}
               </p>
             </div>
           </div>

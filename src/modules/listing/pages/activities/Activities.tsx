@@ -14,6 +14,8 @@ import { useActivities } from "../../../../hooks/useActivitiesQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSyncFilters, evictFilterFromCache } from "../../../../utils/filter";
 import { encodeId } from "../../../../utils/idEncoder";
+import { SITE_URL } from "../../../../constants/urls";
+import { upcomingActivities, withWhen } from "../../../../utils/activityTime";
 
 const Activities = () => {
   useSyncFilters();
@@ -54,14 +56,14 @@ const Activities = () => {
     isLoading: nearbyLoading,
     error: nearbyError,
     refetch: refetchNearby,
-  } = useActivities(activityQueryString);
+  } = useActivities(withWhen(activityQueryString, "upcoming"));
 
   const {
     data: exploreActivitiesList = [],
     isLoading: exploreLoading,
     error: exploreError,
     refetch: refetchExplore,
-  } = useActivities("");
+  } = useActivities(withWhen("", "upcoming"));
 
   const handleRetry = () => {
     refetchNearby();
@@ -81,10 +83,11 @@ const Activities = () => {
   }
 
   // Fallback Logic
-  const isNearbyActivitiesFallback = nearbyActivitiesList.some((act: any) => act.is_fallback);
-  const filteredNearbyActivities = nearbyActivitiesList;
+  const isNearbyActivitiesFallback = nearbyActivitiesList.some((act) => act.is_fallback);
+  // FLOC-2680: these sections list only activities that have not ended yet, soonest first.
+  const filteredNearbyActivities = upcomingActivities(nearbyActivitiesList);
 
-  const filteredExploreActivities = exploreActivitiesList;
+  const filteredExploreActivities = upcomingActivities(exploreActivitiesList);
 
   const isActivityFiltered = !!selectedFilter || !!searchParams.get("interest") || !!searchParams.get("location") || !!searchParams.get("created_date");
   const activeInterest = selectedFilter || searchParams.get("interest") || "";
@@ -140,9 +143,9 @@ const Activities = () => {
         domain="events"
         schemaType="ItemList"
         schemaData={{
-          items: filteredNearbyActivities.map((act: any) => ({
+          items: filteredNearbyActivities.map((act) => ({
             name: act.name || act.activity_name || act.title || "Activity",
-            url: `https://events.flockngo.com/communities/${encodeId(act.flock_id || 1)}/activities/${encodeId(act.id || act.activity_id)}/detail`,
+            url: `${SITE_URL}/communities/${encodeId(act.flock_id || 1)}/activities/${encodeId(act.id || act.activity_id)}/detail`,
           })),
         }}
       />
@@ -167,8 +170,11 @@ const Activities = () => {
 
         {nearbyLoading ? (
           <ResponsiveCardListSkeleton />
+        ) : nearbyError && nearbyActivitiesList.length === 0 ? (
+          // FLOC-2680: a failed request is not "no activities"; say so and offer a retry.
+          <ErrorState title="Unable to load activities" message="Please check your connection and try again." onRetry={() => refetchNearby()} />
         ) : filteredNearbyActivities.length === 0 ? (
-          <EmptyState message="No nearby activities found" />
+          <EmptyState message="No upcoming activities found" />
         ) : (
           <>
             <div className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:hidden">
@@ -214,6 +220,8 @@ const Activities = () => {
         </div>
         {exploreLoading ? (
           <ResponsiveCardListSkeleton />
+        ) : exploreError && exploreActivitiesList.length === 0 ? (
+          <ErrorState title="Unable to load activities" message="Please check your connection and try again." onRetry={() => refetchExplore()} />
         ) : filteredExploreActivities.length === 0 ? (
           <EmptyState message="No activities found" />
         ) : (

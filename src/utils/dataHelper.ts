@@ -4,10 +4,58 @@
  */
 
 /**
+ * Loose shape of a community or activity payload as read by these helpers.
+ * Every field is optional because the backend endpoints are not consistent.
+ */
+export interface ApiItem {
+  location?: string;
+  campaign_location?: string;
+  flock_location?: string;
+  city?: string;
+  address?: string;
+  name?: string;
+  title?: string;
+  activity_name?: string;
+  flock_name?: string;
+  last_cover_image?: string | null;
+  cover_image_s3key?: string | null;
+  cover_image?: string | string[];
+  image?: string;
+  banner?: string;
+  s3_key?: string;
+  [key: string]: unknown;
+}
+
+/** The fields of an activity payload that say how many people may join. */
+export interface MaxParticipantsSource {
+  max_participants?: number | string | null;
+  max_size?: number | string | null;
+  show_max_size?: boolean | null;
+}
+
+/**
+ * What the "Max Participants" card shows: the limit, "Unlimited", or null when the organiser chose to hide the
+ * limit (show_max_size false; the server then also blanks max_size). null means the card is not shown at all.
+ */
+export const getMaxParticipantsDisplay = (
+  outer: MaxParticipantsSource | null | undefined,
+  inner: MaxParticipantsSource | null | undefined
+): string | number | null => {
+  if (outer?.show_max_size === false || inner?.show_max_size === false) return null;
+  const raw = outer?.max_participants ?? inner?.max_participants ?? outer?.max_size ?? inner?.max_size;
+  const isUnlimited =
+    !raw ||
+    Number(raw) >= 99999 ||
+    String(raw).trim() === "999999" ||
+    String(raw).toLowerCase() === "open to all";
+  return isUnlimited ? "Unlimited" : raw;
+};
+
+/**
  * Safely extracts total member / participant count from any community or activity payload.
  * Handles all backend property variants (numbers, numeric strings, or member arrays).
  */
-export const getMemberCount = (item: any): number => {
+export const getMemberCount = (item: ApiItem | null | undefined): number => {
   if (!item || typeof item !== "object") return 0;
 
   // Candidate numeric property keys across all backend endpoints
@@ -45,7 +93,7 @@ export const getMemberCount = (item: any): number => {
 /**
  * Safely extracts location string from community or activity object.
  */
-export const getLocation = (item: any, fallback = "Location N/A"): string => {
+export const getLocation = (item: ApiItem | null | undefined, fallback = "Location N/A"): string => {
   if (!item || typeof item !== "object") return fallback;
   return (
     item.location ||
@@ -60,7 +108,7 @@ export const getLocation = (item: any, fallback = "Location N/A"): string => {
 /**
  * Safely extracts title/name string from community or activity object.
  */
-export const getItemName = (item: any, fallback = "Community Item"): string => {
+export const getItemName = (item: ApiItem | null | undefined, fallback = "Community Item"): string => {
   if (!item || typeof item !== "object") return fallback;
   return (
     item.name ||
@@ -74,7 +122,7 @@ export const getItemName = (item: any, fallback = "Community Item"): string => {
 /**
  * Safely extracts image URL or S3 key from community or activity object.
  */
-export const getImageUrl = (item: any, getS3Url?: (key: string) => string): string | undefined => {
+export const getImageUrl = (item: ApiItem | null | undefined, getS3Url?: (key: string) => string): string | undefined => {
   if (!item || typeof item !== "object") return undefined;
 
   const key =

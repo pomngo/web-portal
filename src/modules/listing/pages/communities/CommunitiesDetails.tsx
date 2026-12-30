@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import type { AxiosError } from "axios";
 import dayjs from "dayjs";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import {
@@ -30,7 +31,7 @@ import { ENDPOINTS } from "../../../../services/api/endpoints";
 import SEOHead from "../../../../components/common/SEOHead";
 import { useCommunityDetails } from "../../../../hooks/useCommunitiesQuery";
 import JoinPromptPopup from "../../components/common/JoinPromptPopup";
-import { handleExternalRedirect } from "../../../../constants/urls";
+import { handleExternalRedirect, SITE_URL } from "../../../../constants/urls";
 import { encodeId, decodeId } from "../../../../utils/idEncoder";
 import { getMemberCount, getLocation, getItemName } from "../../../../utils/dataHelper";
 
@@ -211,7 +212,7 @@ const CommunitiesDetails = () => {
     const result: string[] = [];
 
     if (Array.isArray(rawInterests)) {
-      rawInterests.forEach((item: any) => {
+      rawInterests.forEach((item) => {
         if (typeof item === "object" && item?.name) {
           result.push(item.name);
         } else if (typeof item === "string" && item.trim()) {
@@ -221,7 +222,7 @@ const CommunitiesDetails = () => {
     }
 
     if (Array.isArray(customInterests)) {
-      customInterests.forEach((c: any) => {
+      customInterests.forEach((c) => {
         if (typeof c === "object" && c?.name && !result.includes(c.name)) {
           result.push(c.name);
         } else if (typeof c === "string" && c.trim() && !result.includes(c.trim())) {
@@ -340,7 +341,7 @@ const CommunitiesDetails = () => {
   }
 
   if (error && !selected_community) {
-    const axiosError = error as any;
+    const axiosError = error as AxiosError<{ message?: string }>;
     const errorStatus = axiosError?.response?.status;
     const errorMsg = axiosError?.response?.data?.message || axiosError?.message || "";
 
@@ -352,6 +353,11 @@ const CommunitiesDetails = () => {
     if (isNotFound) {
       return (
         <>
+          <SEOHead
+            title="Community Not Found | FlocknGo Events"
+            description="This community may have been deleted, or the link you followed might be incorrect."
+            robots="noindex, nofollow"
+          />
           <DetailsTopNav />
           <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#FFF6EE] p-6">
             <div className="animate-fade-in mx-auto my-12 flex max-w-md flex-col items-center justify-center rounded-3xl border border-[#FEEBD9] bg-white p-8 text-center shadow-xs">
@@ -402,7 +408,7 @@ const CommunitiesDetails = () => {
         schemaType="SocialGroup"
         schemaData={{
           name: communityName,
-          url: `https://events.flockngo.com${communityCanonicalPath}`,
+          url: `${SITE_URL}${communityCanonicalPath}`,
           location: communityLocation,
         }}
       />

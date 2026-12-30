@@ -66,6 +66,8 @@ const SearchBar = () => {
 
   // Sync inputs with URL search parameters
   useEffect(() => {
+    // Existing behaviour kept as is: inputs are re-synced whenever the URL changes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLocInput(searchParams.get("location") || "");
     setInterestInput(searchParams.get("interest") || "");
     const dateParam = searchParams.get("created_date");

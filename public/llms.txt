@@ -2,18 +2,18 @@
 
 > Discover local communities, social groups, workshops, and upcoming activities in India.
 
-FlocknGo (https://events.flockngo.com) is an event and community discovery platform helping people explore interest-based social groups ("communities"), attend scheduled activities, and connect with local organizers across India.
+FlocknGo (https://flockngo.com) is an event and community discovery platform helping people explore interest-based social groups ("communities"), attend scheduled activities, and connect with local organizers across India.
 
 ## Key Sections
 
-- [Home](https://events.flockngo.com/): Discover nearby activities and featured communities.
-- [Communities & Communities](https://events.flockngo.com/communities): Explore interest-based social groups, clubs, and meetup communities.
-- [Activities & Events](https://events.flockngo.com/activities): Browse upcoming weekend events, workshops, treks, and social gatherings.
+- [Home](https://flockngo.com/): Discover nearby activities and featured communities.
+- [Communities & Communities](https://flockngo.com/communities): Explore interest-based social groups, clubs, and meetup communities.
+- [Activities & Events](https://flockngo.com/activities): Browse upcoming weekend events, workshops, treks, and social gatherings.
 
 ## Featured City Hubs
 
-- [Communities in Pune](https://events.flockngo.com/communities/location/pune): Active trekking, culture, crafts, and outdoor communities in Pune.
-- [Activities in Mumbai](https://events.flockngo.com/activities/location/mumbai): Upcoming activities, music sessions, and social events in Mumbai.
+- [Communities in Pune](https://flockngo.com/communities/location/pune): Active trekking, culture, crafts, and outdoor communities in Pune.
+- [Activities in Mumbai](https://flockngo.com/activities/location/mumbai): Upcoming activities, music sessions, and social events in Mumbai.
 
 ## Supported Categories
 

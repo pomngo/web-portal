@@ -8,6 +8,14 @@ import SEOHead from "../../../../components/common/SEOHead";
 import { useInfiniteActivities } from "../../../../hooks/useActivitiesQuery";
 import { useSyncFilters } from "../../../../utils/filter";
 import { encodeId } from "../../../../utils/idEncoder";
+import EmptyState from "../../../../components/common/EmptyState";
+import {
+  PAST_ACTIVITY_WINDOW_DAYS,
+  pastActivities,
+  upcomingActivities,
+  withWhen,
+  type ActivityWhen,
+} from "../../../../utils/activityTime";
 
 const getSlugMeta = (slug?: string) => {
   const s = (slug || "").toLowerCase();
@@ -67,7 +75,16 @@ const AllActivities = () => {
   useSyncFilters();
   const { search_by } = useParams();
   const slugMeta = getSlugMeta(search_by);
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  // FLOC-2680: the list shows upcoming activities unless ?when=past asks for the ones that already took place.
+  const when: ActivityWhen = searchParams.get("when") === "past" ? "past" : "upcoming";
+  const isPast = when === "past";
+  const showWhen = (next: ActivityWhen) => {
+    const params = new URLSearchParams(searchParams);
+    if (next === "past") params.set("when", "past");
+    else params.delete("when");
+    setSearchParams(params, { replace: true });
+  };
   const activityQueryString = (() => {
     const params = new URLSearchParams();
     const loc = searchParams.get("location");
@@ -76,7 +93,7 @@ const AllActivities = () => {
     if (loc) params.set("location", loc);
     if (interest) params.set("interest", interest);
     if (date) params.set("created_date", date);
-    return params.toString() ? `?${params.toString()}` : "";
+    return withWhen(params.toString(), when);
   })();
 
   const {
@@ -91,7 +108,11 @@ const AllActivities = () => {
 
   const activityList = data?.pages.flatMap((page) => page.items) || [];
 
-  const filteredActivityList = activityList;
+  const filteredActivityList = isPast
+    ? pastActivities(activityList.filter((act) => !act.is_fallback))
+    : upcomingActivities(activityList);
+  // Recommendations are not shown for past activities, so there is nothing more to load once they start.
+  const hasMore = Boolean(hasNextPage) && !(isPast && activityList.some((act) => act.is_fallback));
 
   const handleRetry = () => {
     refetch();
@@ -121,20 +142,41 @@ const AllActivities = () => {
         {/* Discovery Subtitle & Counter */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 text-xs sm:text-sm text-slate-500">
           <p>Discover spontaneous meetups, workshops, fitness runs, and gatherings hosted by trusted local communities.</p>
-          {filteredActivityList.length > 0 && (
-            <span className="font-semibold text-btn01 bg-orange-50 px-2.5 py-1 rounded-full text-xs">
-              {filteredActivityList.length}+ gatherings
-            </span>
-          )}
+          <div className="flex items-center gap-3">
+            {filteredActivityList.length > 0 && (
+              <span className="font-semibold text-btn01 bg-orange-50 px-2.5 py-1 rounded-full text-xs">
+                {filteredActivityList.length}+ gatherings
+              </span>
+            )}
+            <div role="group" aria-label="Show upcoming or past activities" className="flex rounded-full border border-app-line bg-white p-1">
+              {(["upcoming", "past"] as const).map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={when === option}
+                  onClick={() => showWhen(option)}
+                  className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-colors sm:text-sm ${
+                    when === option ? "bg-app-brand text-white" : "text-app-muted hover:text-app-ink"
+                  }`}
+                >
+                  {option === "upcoming" ? "Upcoming" : "Past"}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         {loading && activityList.length === 0 ? (
           <HomeLoader type="all-activities" />
+        ) : filteredActivityList.length === 0 && !hasMore ? (
+          <EmptyState
+            message={isPast ? `No activities took place in the last ${PAST_ACTIVITY_WINDOW_DAYS} days.` : "No upcoming activities found"}
+          />
         ) : (
           <InfiniteScroll
             dataLength={filteredActivityList.length}
             next={fetchNextPage}
-            hasMore={Boolean(hasNextPage)}
+            hasMore={hasMore}
             scrollThreshold={0.8}
             loader={
               <div className="my-8 flex justify-center items-center py-4">
@@ -152,7 +194,7 @@ const AllActivities = () => {
                   to={`/communities/${encodeId(activity.flock_id || activity.id)}/activities/${encodeId(activity.id)}/detail`}
                   className="block h-full"
                 >
-                  <NearbyActivities activity={activity} />
+                  <NearbyActivities activity={activity} past={isPast} />
                 </Link>
               ))}
               {isFetchingNextPage &&

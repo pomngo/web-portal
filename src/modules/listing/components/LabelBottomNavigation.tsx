@@ -15,7 +15,7 @@ export default function LabelBottomNavigation() {
   useEffect(() => {
     const updateSlider = () => {
       const activeIndex = navItems.findIndex((item) => {
-        if ((item as any).isExternal) return false;
+        if (item.isExternal) return false;
         if (item.path === "/") {
           return location.pathname === "/";
         }
@@ -57,7 +57,7 @@ export default function LabelBottomNavigation() {
         {/* Nav Items */}
         {navItems.map((item, index) => {
           const Icon = item.icon;
-          const isExternal = (item as any).isExternal;
+          const isExternal = item.isExternal;
           const isActive =
             !isExternal &&
             (item.path === "/"
